@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第13章 机械振动 · 大学物理讲义</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="本章目录"></nav>
+<article>
+<div class="eyebrow">第 13 章 · 课件 64 页</div>
+<h1>机械振动</h1>
+<p class="lead">物体在某一位置附近的往复运动叫振动。最简单、也最基本的是简谐振动：位移随时间按余弦规律变化。复杂的振动都可以分解为若干简谐振动的叠加，所以本章只研究简谐振动：怎样描述（三个参量、旋转矢量），哪些系统做简谐振动（弹簧振子、单摆、复摆），能量怎样，两个振动叠加会怎样。下一章的机械波，就是这样的振动在介质中一个接一个地传下去。</p>
+<div class="key"><b>本章学习目标</b> <a class="src" data-s="3"></a><br>① 掌握简谐振动的动力学特征（\(\ddot x+\omega^2x=0\)），会判断一个系统是否做简谐振动　② 理解振幅、角频率、初相，会由初始条件或振动曲线写出振动方程　③ 熟练使用旋转矢量法　④ 会求弹簧振子、单摆、复摆的周期　⑤ 理解简谐振动的能量　⑥ 掌握同方向同频率振动的合成，理解拍，会由李萨如图形求频率比</div>
+
+<h2 id="dyn"><span class="n">13.1.1</span>简谐振动的动力学特征</h2>
+<p>轻弹簧一端固定、一端连接质量为 \(m\) 的物体，放在光滑水平面上，这就是弹簧振子 <a class="src" data-s="6"></a>。以弹簧原长时物体的位置（平衡位置）为原点，物体偏离 \(x\) 时受弹力 \(F=-kx\)：大小与位移成正比，方向总指向平衡位置（线性回复力）。由牛顿第二定律 <a class="src" data-s="7"></a>：</p>
+<div class="formula boxed">\[ \frac{\mathrm d^2x}{\mathrm dt^2}+\omega^2x=0,\qquad \omega^2=\frac km,\qquad x=A\cos(\omega t+\varphi) \]</div>
+<p>第一个式子是<b>简谐振动的特征方程</b>：任何力学系统，只要运动方程能化成这个形式，而且 \(\omega\) 只由系统本身决定，它就做简谐振动。对 \(t\) 求导得速度和加速度 <a class="src" data-s="8"></a>：</p>
+<div class="formula">\[ v=-\omega A\sin(\omega t+\varphi)=\omega A\cos\left(\omega t+\varphi+\frac\pi2\right),\qquad a=-\omega^2A\cos(\omega t+\varphi)=-\omega^2x \]</div>
+<div class="grid2">
+<div class="panel"><svg id="springF" viewBox="0 0 320 210" role="img" aria-label="弹簧振子"></svg></div>
+<div class="panel"><svg id="xvaF" viewBox="0 0 320 210" role="img" aria-label="位移速度加速度"></svg></div>
+</div>
+<p class="muted">数值示例：\(k=20\,\mathrm{N/m}\)，\(m=0.2\,\mathrm{kg}\)，\(\omega=10\,\mathrm{rad/s}\)，\(A=5\,\mathrm{cm}\)。速度幅值 \(\omega A=0.5\,\mathrm{m/s}\)，加速度幅值 \(\omega^2A=5\,\mathrm{m/s^2}\)。速度比位移超前 \(\pi/2\)，加速度与位移反相。</p>
+<details class="deriv"><summary>推导过程：\(x=A\cos(\omega t+\varphi)\) 满足特征方程</summary>
+<div class="fig nofig"><div class="cap">配图见上方右图（三条曲线都按各自幅值归一化）。</div></div>
+<div class="step"><b>①</b><div>\(F=-kx=m\ddot x\)，两边除以 \(m\)：\(\ddot x+\dfrac kmx=0\)。\(\dfrac km\) 是正数，记为 \(\omega^2\)。</div></div>
+<div class="step"><b>②</b><div>验证：\(x=A\cos(\omega t+\varphi)\)，\(\dot x=-\omega A\sin(\omega t+\varphi)\)，\(\ddot x=-\omega^2A\cos(\omega t+\varphi)=-\omega^2x\)，代入成立。二阶方程的通解有两个任意常数，这里就是 \(A\) 和 \(\varphi\)，由初始条件确定。</div></div>
+<div class="step"><b>③</b><div>数值：\(\omega=\sqrt{20/0.2}=10\,\mathrm{rad/s}\)，\(T=2\pi/\omega=0.628\,\mathrm s\)。</div></div>
+</details>
+
+<h2 id="param"><span class="n">13.1.2</span>振幅、周期与相位</h2>
+<ul>
+<li><b>振幅</b> \(A\) <a class="src" data-s="9"></a>：离开平衡位置的最大位移的绝对值，只取正值。</li>
+<li><b>周期、频率、角频率</b> <a class="src" data-s="10"></a> <a class="src" data-s="11"></a>：\(T=\dfrac{2\pi}{\omega}\)，\(\nu=\dfrac1T\)，\(\omega=2\pi\nu\)。只由系统性质决定（弹簧振子 \(\omega=\sqrt{k/m}\)），称为固有周期、固有频率。</li>
+<li><b>相位</b> \(\omega t+\varphi\) 和<b>初相</b> \(\varphi\) <a class="src" data-s="12"></a>：相位决定某时刻的运动状态（位置和速度），初相是 \(t=0\) 时的相位。</li>
+</ul>
+<p>由初始位置 \(x_0\) 和初速度 \(v_0\) 求 \(A\)、\(\varphi\)：</p>
+<div class="formula boxed">\[ A=\sqrt{x_0^2+\frac{v_0^2}{\omega^2}},\qquad \cos\varphi=\frac{x_0}{A},\quad \sin\varphi=-\frac{v_0}{\omega A} \]</div>
+<details class="deriv"><summary>推导过程：由初始条件定 \(A\) 和 \(\varphi\)（\(\varphi\) 要用两个条件一起定象限）</summary>
+<div class="fig"><svg id="dvInit" class="wide" viewBox="0 0 640 230" role="img" aria-label="初始条件"></svg><div class="cap">数值示例：\(\omega=10\,\mathrm{rad/s}\)，\(x_0=3\,\mathrm{cm}\)，\(v_0=-40\,\mathrm{cm/s}\)。\(A=5\,\mathrm{cm}\)，\(\varphi=53.1°\)。</div></div>
+<div class="step"><b>①</b><div>\(t=0\)：\(x_0=A\cos\varphi\)，\(v_0=-\omega A\sin\varphi\)。两式平方相加：\(x_0^2+\dfrac{v_0^2}{\omega^2}=A^2\)。</div></div>
+<div class="step"><b>②</b><div>只用 \(\cos\varphi=x_0/A\) 得到两个角（\(\pm\)），必须再看 \(\sin\varphi\) 的符号：\(v_0\lt0\) 时 \(\sin\varphi\gt0\)，\(\varphi\) 在上半平面；\(v_0\gt0\) 时在下半平面。</div></div>
+<div class="step"><b>③</b><div>数值：\(A=\sqrt{3^2+(40/10)^2}=5\,\mathrm{cm}\)；\(\cos\varphi=0.6\)，\(v_0\lt0\) → \(\sin\varphi=0.8\)，\(\varphi=0.927\,\mathrm{rad}=53.1°\)。</div></div>
+</details>
+<p><b>相位差</b>：两个同频率振动的相位差就是初相差 \(\Delta\varphi=\varphi_2-\varphi_1\)。\(\Delta\varphi=0\)（或 \(2k\pi\)）同相，步调一致；\(\Delta\varphi=\pi\)（或 \((2k+1)\pi\)）反相，步调相反；\(\Delta\varphi\gt0\) 时说振动 2 超前振动 1。</p>
+
+<h2 id="phasor"><span class="n">13.1.3</span>旋转矢量法</h2>
+<p>从原点画一个长为 \(A\) 的矢量，\(t=0\) 时与 \(x\) 轴夹角为 \(\varphi\)，然后以角速度 \(\omega\) 逆时针匀速旋转。矢量端点在 \(x\) 轴上的投影 \(x=A\cos(\omega t+\varphi)\)，正好就是简谐振动 <a class="src" data-s="13"></a> <a class="src" data-s="14"></a>。对应关系：振幅 ↔ 半径，角频率 ↔ 角速度，相位 ↔ 矢量与 \(x\) 轴的夹角。</p>
+<div class="panel fig"><svg id="rotF" class="wide" viewBox="0 0 640 260" role="img" aria-label="旋转矢量"></svg>
+<div class="cap">\(A=4\,\mathrm{cm}\)，\(\omega=\pi\,\mathrm{rad/s}\)，\(\varphi=\pi/3\)。\(t=0\) 时矢量在 60° 方向，投影 \(x_0=2\,\mathrm{cm}\)；矢量在上半圆，端点投影向左运动，\(v_0\lt0\)。右图把投影随时间画出来就是振动曲线。</div></div>
+<div class="key"><b>判断速度方向的口诀</b>：矢量在上半圆（相位在 \(0\sim\pi\)）时投影向左走，\(v\lt0\)；在下半圆（相位在 \(\pi\sim2\pi\)）时向右走，\(v\gt0\)。由 \(x_0\) 和 \(v_0\) 的符号定初相，就是在圆上找对应的点。</div>
+<p>旋转矢量的用途 <a class="src" data-s="14"></a>：① 确定初相；② 比较相位差（两个矢量的夹角）<a class="src" data-s="15"></a>；③ 求从一个状态到另一个状态的时间：\(\Delta t=\Delta\varphi/\omega\)；④ 振动合成（13.4 节）。</p>
+<details class="figfold demo"><summary>交互演示：拖动参数，观察旋转矢量与振动曲线</summary>
+<div class="panel">
+<div class="ctl"><label for="dA">\(A\)</label><input type="range" id="dA" min="1" max="4" step="0.5" value="4"><output for="dA"></output></div>
+<div class="ctl"><label for="dPhi">\(\varphi\)</label><input type="range" id="dPhi" min="0" max="12" step="1" value="2"><output for="dPhi"></output></div>
+<div class="ctl"><label for="dT">\(t\)</label><input type="range" id="dT" min="0" max="2" step="0.05" value="0"><output for="dT"></output></div>
+<div class="fig"><svg id="demoRot" class="wide" viewBox="0 0 640 240" role="img" aria-label="旋转矢量演示"></svg></div>
+<div class="readout" id="demoRotOut"></div>
+</div>
+</details>
+
+<div class="ex">
+<div class="exh"><span class="tag">例 13-1</span>竖直弹簧振子 <a class="src" data-s="16"></a> <a class="src" data-s="17"></a></div>
+<p>质量为 \(m\) 的物体悬挂于轻弹簧下端，不计空气阻力，证明它在平衡位置附近的振动是简谐振动。</p>
+<details class="figfold"><summary>配图：以平衡位置为原点（含解答数值）</summary><div class="fig"><svg id="ex1F" class="wide" viewBox="0 0 640 240" role="img" aria-label="竖直弹簧"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>平衡位置：</b>物体静止时弹簧伸长 \(\Delta l\)：\(mg=k\Delta l\)。</div>
+<div class="rs"><b>选坐标：</b>以平衡位置为原点、向下为 \(x\) 正向。物体在 \(x\) 处时弹簧伸长 \(\Delta l+x\)，合力 \(F=mg-k(\Delta l+x)=-kx\)。</div>
+<div class="rs"><b>结论：</b>\(m\ddot x=-kx\)，\(\ddot x+\dfrac kmx=0\)，是简谐振动，\(\omega=\sqrt{k/m}\) 与水平放置时相同；重力只是把平衡位置下移了 \(\Delta l\)。数值：\(m=0.5\,\mathrm{kg}\)，\(k=50\,\mathrm{N/m}\)：\(\Delta l=9.8\,\mathrm{cm}\)，\(\omega=10\,\mathrm{rad/s}\)，\(T=0.63\,\mathrm s\)。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">例 13-2</span>由振动曲线写振动方程 <a class="src" data-s="18"></a>–<a class="src" data-s="20"></a></div>
+<p>已知简谐振动曲线：\(A=4\,\mathrm{cm}\)，\(t=0\) 时 \(x_0=-2\,\mathrm{cm}\) 且向负方向运动；\(t=1\,\mathrm s\) 时曲线经过 P 点（\(x=2\,\mathrm{cm}\)，向正方向运动）。写出振动方程。</p>
+<details class="figfold"><summary>配图：振动曲线与旋转矢量（含解答数值）</summary><div class="fig"><svg id="ex2F" class="wide" viewBox="0 0 640 250" role="img" aria-label="例13-2"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>初相（定义法）：</b>\(-2=4\cos\varphi\)，\(\cos\varphi=-\frac12\)，\(\varphi=\frac{2\pi}3\) 或 \(\frac{4\pi}3\)；\(v_0=-\omega A\sin\varphi\lt0\) 要求 \(\sin\varphi\gt0\)，取 \(\varphi=\dfrac{2\pi}{3}\)。</div>
+<div class="rs"><b>初相（旋转矢量法）：</b>投影为 \(-2\) 的点有上下两个，向负方向运动的在上半圆，夹角 120°。</div>
+<div class="rs"><b>求 \(\omega\)：</b>P 点 \(x=2\)、\(v\gt0\)，矢量在下半圆 300°（\(\frac{5\pi}3\)）处。从 \(\frac{2\pi}3\) 转到 \(\frac{5\pi}3\) 转过 \(\pi\)，用时 1 s：\(\omega=\pi\,\mathrm{rad/s}\)。</div>
+<div class="rs"><b>结果：</b>\[x=4\cos\left(\pi t+\frac{2\pi}{3}\right)\ \mathrm{cm}\]</div>
+</div>
+</div>
+<div class="q" data-a="3"><div class="qt">课件练习 <a class="src" data-s="21"></a>：劲度系数为 \(k\) 的轻弹簧截成三等份，取出其中的两根并联，下面挂一质量为 \(m\) 的物体，则振动系统的频率为（　）。</div><div class="opts"><button>(A) (1/2π)√(k/3m)</button><button>(B) (1/2π)√(k/m)</button><button>(C) (1/2π)√(3k/m)</button><button>(D) (1/2π)√(6k/m)</button></div>
+<div class="qex">✓ 正确。弹簧越短越硬，每份劲度系数 \(3k\)；两根并联相加得 \(6k\)，\(\nu=\frac1{2\pi}\sqrt{6k/m}\)。</div></div>
+<div class="q" data-a="3"><div class="qt">课件练习 <a class="src" data-s="22"></a>：质量为 \(m\) 的物体由劲度系数为 \(k_1\) 和 \(k_2\) 的两个轻弹簧串联后接到固定端，在光滑水平轨道上作微振动，则振动频率为（　）。</div><div class="opts"><button>(A) 2π√[(k₁+k₂)/m]</button><button>(B) (1/2π)√[(k₁+k₂)/m]</button><button>(C) (1/2π)√[(k₁+k₂)/(mk₁k₂)]</button><button>(D) (1/2π)√[k₁k₂/(m(k₁+k₂))]</button></div>
+<div class="qex">✓ 正确。串联时 \(\frac1k=\frac1{k_1}+\frac1{k_2}\)，\(k=\frac{k_1k_2}{k_1+k_2}\)。</div></div>
+
+<h2 id="pend"><span class="n">13.2</span>常见的简谐振动：单摆与复摆</h2>
+<h3>单摆 <a class="src" data-s="24"></a> <a class="src" data-s="25"></a></h3>
+<p>不可伸长的轻线挂一个小球，在竖直面内作小角度摆动。规定逆时针偏转的角位移 \(\theta\) 为正，重力沿切向的分力提供回复力：</p>
+<div class="formula boxed">\[ \frac{\mathrm d^2\theta}{\mathrm dt^2}+\frac gl\theta=0,\qquad \omega=\sqrt{\frac gl},\qquad T=2\pi\sqrt{\frac lg},\qquad \theta=\theta_m\cos(\omega t+\varphi) \]</div>
+<p>周期只由 \(l\) 和 \(g\) 决定，与摆球质量无关。\(\theta_m\) 是角振幅；摆角较大时周期略长：\(T\approx T_0\left(1+\frac14\sin^2\frac{\theta_m}2\right)\)。</p>
+<div class="grid2">
+<div class="panel"><h4>单摆</h4><svg id="pendF" viewBox="0 0 320 250" role="img" aria-label="单摆"></svg></div>
+<div class="panel"><h4>复摆（物理摆）<a class="src" data-s="26"></a></h4><svg id="compF" viewBox="0 0 320 250" role="img" aria-label="复摆"></svg></div>
+</div>
+<p><b>复摆</b> <a class="src" data-s="26"></a>–<a class="src" data-s="28"></a>：绕固定水平轴摆动的刚体。转轴到质心的距离为 \(h\)，对轴的转动惯量为 \(J\)：</p>
+<div class="formula boxed">\[ \frac{\mathrm d^2\theta}{\mathrm dt^2}+\frac{mgh}{J}\theta=0,\qquad \omega=\sqrt{\frac{mgh}{J}},\qquad T=2\pi\sqrt{\frac{J}{mgh}} \]</div>
+<details class="deriv"><summary>推导过程：小角度近似 \(\sin\theta\approx\theta\)</summary>
+<div class="fig nofig"><div class="cap">配图见上方两图：单摆 \(l=1\,\mathrm m\)，\(\theta=5°\)；复摆是长 1 m 的均匀细棒绕一端转动。</div></div>
+<div class="step"><b>单摆</b><div>切向：\(ml\ddot\theta=-mg\sin\theta\)。负号表示力矩总把摆拉回平衡位置。\(\theta\) 很小时 \(\sin\theta\approx\theta\)（5° 时误差仅 0.13%），得 \(\ddot\theta+\dfrac gl\theta=0\)。数值：\(T=2\pi\sqrt{1/9.8}=2.01\,\mathrm s\)。</div></div>
+<div class="step"><b>复摆</b><div>重力矩 \(M=-mgh\sin\theta\approx-mgh\theta\)，转动定律 \(J\ddot\theta=M\)，得 \(\ddot\theta+\dfrac{mgh}J\theta=0\)。细棒：\(J=\frac13ml^2\)，\(h=\frac l2\)，\(T=2\pi\sqrt{\dfrac{2l}{3g}}=1.64\,\mathrm s\)。单摆是复摆在 \(J=ml^2\)、\(h=l\) 时的特例。</div></div>
+<div class="step"><b>应用</b><div>测出复摆的周期，就能反算形状复杂物体的转动惯量 \(J=\dfrac{mghT^2}{4\pi^2}\)。</div></div>
+</details>
+<div class="tbl"><table>
+<thead><tr><th></th><th>弹簧振子</th><th>单摆</th><th>复摆</th></tr></thead>
+<tbody>
+<tr><td>回复力（矩）</td><td>\(F=-kx\)</td><td>\(M=-mgl\theta\)</td><td>\(M=-mgh\theta\)</td></tr>
+<tr><td>\(\omega\)</td><td>\(\sqrt{k/m}\)</td><td>\(\sqrt{g/l}\)</td><td>\(\sqrt{mgh/J}\)</td></tr>
+</tbody></table></div>
+<p class="muted">归纳 <a class="src" data-s="29"></a> <a class="src" data-s="30"></a>：动力学特征是线性回复力 \(F=-kx\) 或线性回复力矩 \(M=-k\theta\)；运动学特征是 \(\ddot x+\omega^2x=0\)。证明一个系统做简谐振动，就是把它的运动方程化成这个形式。</p>
+
+<div class="ex">
+<div class="exh"><span class="tag">例 13-3</span>弹簧、滑轮、物块组成的振动系统 <a class="src" data-s="31"></a> <a class="src" data-s="32"></a></div>
+<p>弹簧、滑轮和物块组成一振动系统：物块 \(m\) 放在倾角 30° 的光滑斜面上，通过绕过定滑轮（质量 \(M\)、半径 \(R\)，看作均匀圆盘）的轻绳与竖直弹簧相连。\(M=m=2\,\mathrm{kg}\)，\(k=98\,\mathrm{N/m}\)。从弹簧原长位置静止释放滑块，证明系统做简谐振动，并写出振动方程。</p>
+<details class="figfold"><summary>配图：受力与坐标（含解答数值）</summary><div class="fig"><svg id="ex3F" class="wide" viewBox="0 0 640 260" role="img" aria-label="例13-3"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>平衡位置：</b>\(mg\sin\theta=k\Delta x_0\)，\(\Delta x_0=\dfrac{2\times9.8\times0.5}{98}=0.1\,\mathrm m\)。以平衡位置为原点，沿斜面向下为 \(x\) 正向。</div>
+<div class="rs"><b>三个物体分别列方程：</b>物块 \(mg\sin\theta-T_1=m\ddot x\)；滑轮 \((T_1-T_2)R=J\dfrac{\ddot x}{R}\)，\(J=\frac12MR^2\)；弹簧端 \(T_2=k(\Delta x_0+x)\)。</div>
+<div class="rs"><b>联立：</b>消去 \(T_1, T_2\)：\(\left(m+\dfrac M2\right)\ddot x+kx=0\)，\(\omega^2=\dfrac{k}{m+M/2}=\dfrac{98}{3}\)，\(\omega=5.7\,\mathrm{rad/s}\)，是简谐振动。</div>
+<div class="rs"><b>振动方程：</b>\(t=0\) 时在弹簧原长处，即 \(x_0=-\Delta x_0=-0.1\,\mathrm m\)，\(v_0=0\)：\(A=0.1\,\mathrm m\)，\(\varphi=\pi\)。\[x=0.1\cos(5.7t+\pi)\ \mathrm m\]</div>
+</div>
+</div>
+
+<h2 id="energy"><span class="n">13.3</span>简谐振动的能量</h2>
+<p>以弹簧振子为例 <a class="src" data-s="35"></a> <a class="src" data-s="36"></a>，取平衡位置为势能零点：</p>
+<div class="formula boxed">\[ E_k=\frac12mv^2=\frac12kA^2\sin^2(\omega t+\varphi),\quad E_p=\frac12kx^2=\frac12kA^2\cos^2(\omega t+\varphi),\quad E=E_k+E_p=\frac12kA^2 \]</div>
+<p>总能量守恒，与振幅平方成正比。动能和势能不断相互转化，一个周期内的平均值相等：\(\overline{E_k}=\overline{E_p}=\frac14kA^2\)。</p>
+<div class="panel fig"><svg id="energyF" class="wide" viewBox="0 0 640 240" role="img" aria-label="振动能量"></svg>
+<div class="cap">\(k=20\,\mathrm{N/m}\)，\(A=5\,\mathrm{cm}\)：\(E=0.025\,\mathrm J\)。势能曲线是抛物线，动能是总能量减势能。\(x=\pm A/\sqrt2=\pm3.5\,\mathrm{cm}\) 处动能和势能相等。</div></div>
+<div class="q" data-a="3"><div class="qt">课件练习 <a class="src" data-s="37"></a>：在简谐振动过程中，动能和势能相等的位置的位移等于（　）。</div><div class="opts"><button>(A) ±A/4</button><button>(B) ±A/2</button><button>(C) ±√3A/2</button><button>(D) ±√2A/2</button></div>
+<div class="qex">✓ 正确。\(E_p=\frac12E\)：\(\frac12kx^2=\frac14kA^2\)，\(x=\pm\frac{\sqrt2}{2}A\)。</div></div>
+
+<h2 id="sum1"><span class="n">13.4.1</span>同方向同频率简谐振动的合成</h2>
+<p>质点同时参与两个同方向、同频率的振动 \(x_1=A_1\cos(\omega t+\varphi_1)\)，\(x_2=A_2\cos(\omega t+\varphi_2)\)，合振动仍是同频率的简谐振动 <a class="src" data-s="39"></a> <a class="src" data-s="40"></a>：</p>
+<div class="formula boxed">\[ A=\sqrt{A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1)},\qquad \tan\varphi=\frac{A_1\sin\varphi_1+A_2\sin\varphi_2}{A_1\cos\varphi_1+A_2\cos\varphi_2} \]</div>
+<p>用旋转矢量看最直观：两个矢量以相同角速度转动，夹角不变，它们的矢量和也以同一角速度转动，长度不变。合振幅就是平行四边形的对角线（余弦定理）。</p>
+<ul>
+<li>同相 \(\Delta\varphi=2k\pi\)：\(A=A_1+A_2\)，最大；</li>
+<li>反相 \(\Delta\varphi=(2k+1)\pi\)：\(A=|A_1-A_2|\)，最小 <a class="src" data-s="41"></a>。</li>
+</ul>
+<p>这条结论在下一章的波的干涉、第 16 章的光的干涉中反复使用。\(\tan\varphi\) 算出来后要根据分子分母的符号判断象限。</p>
+
+<div class="ex">
+<div class="exh"><span class="tag">例 13-4</span>两个振动的合成 <a class="src" data-s="46"></a></div>
+<p>两谐振动方程分别为 \(x_1=A\cos\left(\omega t+\frac\pi4\right)\)，\(x_2=\sqrt3A\cos\left(\omega t+\frac{3\pi}4\right)\)，求合振动。</p>
+<details class="figfold"><summary>配图：矢量合成（含解答数值）</summary><div class="fig"><svg id="ex4F" class="wide" viewBox="0 0 640 260" role="img" aria-label="例13-4"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>振幅：</b>\(\Delta\varphi=\frac{3\pi}4-\frac\pi4=\frac\pi2\)，两矢量垂直：\(A_0=\sqrt{A^2+3A^2}=2A\)。</div>
+<div class="rs"><b>初相：</b>\(\tan\varphi_0=\dfrac{A\sin\frac\pi4+\sqrt3A\sin\frac{3\pi}4}{A\cos\frac\pi4+\sqrt3A\cos\frac{3\pi}4}=\dfrac{1+\sqrt3}{1-\sqrt3}\)。分子正、分母负，在第二象限：\(\varphi_0=\pi-\arctan(2+\sqrt3)=\pi-\dfrac{5\pi}{12}=\dfrac{7\pi}{12}\)。</div>
+<div class="rs"><b>几何验证：</b>直角三角形中 \(\tan\alpha=\sqrt3\)，合矢量比 \(\vec A_1\) 多转 60°：\(\frac\pi4+\frac\pi3=\frac{7\pi}{12}\)（105°）。\[x=2A\cos\left(\omega t+\frac{7\pi}{12}\right)\]</div>
+</div>
+</div>
+<p><b>N 个同振幅、相位依次差 \(\delta\) 的振动</b> <a class="src" data-s="42"></a>–<a class="src" data-s="45"></a>：\(N\) 个等长矢量首尾相接，构成正多边形的一部分，外接圆半径 \(R\)：</p>
+<div class="formula">\[ A=a\frac{\sin(N\delta/2)}{\sin(\delta/2)};\qquad \delta=2k\pi\text{ 时 }A=Na\ (\text{最大}),\qquad N\delta=2k'\pi\ (\delta\ne2k\pi)\text{ 时 }A=0 \]</div>
+<details class="deriv"><summary>推导过程：多边形外接圆</summary>
+<div class="fig"><svg id="dvN" class="wide" viewBox="0 0 640 240" role="img" aria-label="N个振动合成"></svg><div class="cap">数值示例：\(N=5\)，\(a=1\)，\(\delta=30°\)：\(A=\dfrac{\sin75°}{\sin15°}=3.73\)，比同相时的 5 小。</div></div>
+<div class="step"><b>①</b><div>每个矢量是外接圆的一条弦，对应圆心角 \(\delta\)：\(a=2R\sin\dfrac\delta2\)。</div></div>
+<div class="step"><b>②</b><div>合矢量是从第一个起点到最后一个终点的弦，对应圆心角 \(N\delta\)：\(A=2R\sin\dfrac{N\delta}2\)。</div></div>
+<div class="step"><b>③</b><div>两式相除消去 \(R\)，得上式。三个等振幅、相位差 \(2\pi/3\) 的振动，\(N\delta=2\pi\)，首尾闭合，合振动为零（作业 5-11）。这正是下一册光栅衍射的数学基础。</div></div>
+</details>
+
+<h2 id="beat"><span class="n">13.4.2</span>频率相近的两个振动：拍</h2>
+<p>两个同方向、振幅相同、频率相近（\(|\omega_2-\omega_1|\ll\omega_1\)）的振动合成，合振动不再是简谐振动 <a class="src" data-s="47"></a>–<a class="src" data-s="49"></a>：</p>
+<div class="formula">\[ x=x_1+x_2=\underbrace{2A\cos\left(\frac{\omega_2-\omega_1}{2}t\right)}_{\text{缓慢变化的振幅}}\cos\left(\frac{\omega_2+\omega_1}{2}t\right) \]</div>
+<p>可以看成频率为平均值、振幅缓慢周期变化的“准谐振动”。合振幅时强时弱的现象叫<b>拍</b> <a class="src" data-s="50"></a>。单位时间内振幅变大的次数叫拍频 <a class="src" data-s="52"></a>：</p>
+<div class="formula boxed">\[ \nu_{\text{拍}}=|\nu_2-\nu_1| \]</div>
+<div class="panel fig"><svg id="beatF" class="wide" viewBox="0 0 640 230" role="img" aria-label="拍"></svg>
+<div class="cap">\(\nu_1=10\,\mathrm{Hz}\)，\(\nu_2=11\,\mathrm{Hz}\)，振幅都是 1。虚线是包络 \(2\cos(\pi t)\)，振幅每秒强一次，拍频 1 Hz。用旋转矢量理解：\(\vec A_2\) 比 \(\vec A_1\) 每秒多转一圈，两者每秒同向一次 <a class="src" data-s="51"></a>。</div></div>
+<details class="deriv"><summary>推导过程：拍频为什么是 \(|\nu_2-\nu_1|\) 而不是一半</summary>
+<div class="fig nofig"><div class="cap">配图见上方拍的图。</div></div>
+<div class="step"><b>①</b><div>和差化积：\(\cos\alpha+\cos\beta=2\cos\dfrac{\alpha-\beta}{2}\cos\dfrac{\alpha+\beta}{2}\)，取 \(\alpha=\omega_2t\)，\(\beta=\omega_1t\)（初相都取 0）。</div></div>
+<div class="step"><b>②</b><div>包络因子 \(\cos\dfrac{\omega_2-\omega_1}{2}t\) 的频率是 \(\dfrac{\nu_2-\nu_1}{2}\)，但我们听到的“强”对应它的绝对值最大，\(|\cos|\) 一个周期里出现两次最大，所以拍频是 \(\nu_2-\nu_1\)。</div></div>
+<div class="step"><b>③</b><div>数值：10 Hz 与 11 Hz 合成，包络 \(2\cos(\pi t)\) 周期 2 s，但每 1 s 就强一次。</div></div>
+</details>
+<p>应用 <a class="src" data-s="53"></a>：钢琴调音（与标准音叉一起响，拍消失就调准了）、测量未知频率。</p>
+<div class="q" data-a="2"><div class="qt">课件练习 <a class="src" data-s="54"></a>：分别敲击待测音叉和标准音叉，听到时强时弱的拍音，20 s 内测得拍的次数为 180 次，标准音叉的频率为 300 Hz，则待测音叉的频率为（　）。</div><div class="opts"><button>309 Hz</button><button>291 Hz</button><button>309 Hz 或 291 Hz</button><button>300 Hz</button></div>
+<div class="qex">✓ 正确。拍频 \(180/20=9\,\mathrm{Hz}=|\nu-300|\)，只凭拍频无法判断高还是低。实际做法：给待测音叉粘一点橡皮泥（频率降低），拍频变大说明原来比 300 Hz 低。</div></div>
+
+<h2 id="perp"><span class="n">13.4.3</span>相互垂直的两个振动：椭圆与李萨如图形</h2>
+<h3>同频率：轨迹一般是椭圆 <a class="src" data-s="55"></a>–<a class="src" data-s="60"></a></h3>
+<p>\(x=A_1\cos(\omega t+\varphi_1)\)，\(y=A_2\cos(\omega t+\varphi_2)\)，消去 \(t\)：</p>
+<div class="formula">\[ \frac{x^2}{A_1^2}+\frac{y^2}{A_2^2}-\frac{2xy}{A_1A_2}\cos(\varphi_2-\varphi_1)=\sin^2(\varphi_2-\varphi_1) \]</div>
+<div class="panel fig"><svg id="perpF" class="wide" viewBox="0 0 640 220" role="img" aria-label="垂直振动合成"></svg>
+<div class="cap">\(A_1=2\)，\(A_2=1\)。\(\Delta\varphi=\varphi_2-\varphi_1\)：0 时是一、三象限的直线 \(y=\frac{A_2}{A_1}x\)；\(\pi\) 时是二、四象限的直线；\(\pi/2\) 时是正椭圆，质点顺时针转（右旋）；\(3\pi/2\) 时逆时针转（左旋）。</div></div>
+<h3>频率成简单整数比：李萨如图形（必须会）<a class="src" data-s="61"></a> <a class="src" data-s="62"></a></h3>
+<p>两个垂直振动频率之比为整数比时，轨迹是稳定的封闭曲线，叫李萨如图形。从图形读频率比有两种方法：</p>
+<ul>
+<li><b>交点数法</b>：画一条水平线和一条竖直线，都不经过图形的交叉点，分别数出与图形的最多交点数 \(N_x\)（水平线）和 \(N_y\)（竖直线）：</li>
+</ul>
+<div class="formula boxed">\[ \frac{\nu_x}{\nu_y}=\frac{N_y}{N_x}=\frac{T_y}{T_x} \]</div>
+<ul>
+<li><b>数周期法</b>：沿图形走一圈回到起点，数 \(x\) 方向往返了几次、\(y\) 方向往返了几次，次数之比就是频率之比。</li>
+</ul>
+<div class="panel fig"><svg id="lissF" class="wide" viewBox="0 0 640 260" role="img" aria-label="李萨如图形"></svg>
+<div class="cap">左：\(\nu_x:\nu_y=3:2\)。水平线与图形最多交 4 点（\(N_x=4\)），竖直线最多交 6 点（\(N_y=6\)），\(\nu_x/\nu_y=6/4=3/2\)。记法：\(x\) 方向每来回一次，图形就两次穿过竖直线，所以竖直线上的交点数 \(N_y\) 反映的是 \(x\) 方向的振动次数，\(\nu_x\) 大，竖直线就交得多。右：另外三种频率比。</div></div>
+<details class="deriv"><summary>推导过程：交点数与频率比的关系</summary>
+<div class="fig nofig"><div class="cap">配图见上方左图（3:2）。</div></div>
+<div class="step"><b>①</b><div>在一个公共周期 \(T\)（图形正好闭合一次）内，\(x\) 振动完成 \(n_x=\nu_xT\) 次全振动，\(y\) 振动完成 \(n_y=\nu_yT\) 次。</div></div>
+<div class="step"><b>②</b><div>每完成一次全振动，\(x\) 坐标从左到右、再从右到左，经过某条竖直线 \(x=c\) 两次。所以竖直线与图形交 \(N_y=2n_x\) 点；同理水平线交 \(N_x=2n_y\) 点。</div></div>
+<div class="step"><b>③</b><div>\(\dfrac{\nu_x}{\nu_y}=\dfrac{n_x}{n_y}=\dfrac{N_y}{N_x}\)。图中 \(n_x=3\)，\(n_y=2\)：\(N_y=6\)，\(N_x=4\)。</div></div>
+</details>
+<details class="figfold demo"><summary>交互演示：改变频率比与相位差，观察李萨如图形</summary>
+<div class="panel">
+<div class="btns" id="lisBtns"><button type="button" data-r="1,1">1:1</button><button type="button" data-r="1,2">1:2</button><button type="button" data-r="2,3">2:3</button><button type="button" data-r="3,2">3:2</button><button type="button" data-r="3,4">3:4</button><button type="button" data-r="4,3">4:3</button></div>
+<div class="ctl"><label for="lisP">\(\Delta\varphi\)</label><input type="range" id="lisP" min="0" max="12" step="1" value="2"><output for="lisP"></output></div>
+<div class="fig"><svg id="demoLis" class="wide" viewBox="0 0 640 240" role="img" aria-label="李萨如演示"></svg></div>
+<div class="readout" id="demoLisOut"></div>
+</div>
+</details>
+<div class="q" data-a="2"><div class="qt">课件练习 <a class="src" data-s="63"></a>：两个互相垂直的不同频率谐振动合成后，在同一段时间内 \(x\) 方向完成 2 次全振动，\(y\) 方向完成 1.5 次全振动，则两振动的频率之比 \(\nu_x:\nu_y\) 为（　）。</div><div class="opts"><button>3:4</button><button>2:3</button><button>4:3</button><button>1:1</button></div>
+<div class="qex">✓ 正确。同样时间内 \(x\) 振动次数 : \(y\) 振动次数 \(=2:1.5=4:3\)，频率之比就是 4:3（周期之比 3:4）。</div></div>
+
+<h2 id="hw5"><span class="n">作业 5</span>机械振动</h2>
+<p class="muted">题目按作业参考答案编排。旋转矢量图中，粗箭头是起始位置，细箭头是终止位置。</p>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-1</span>单摆从最大摆角释放的初相</div>
+<p>把单摆摆球从平衡位置向位移正方向拉开，使摆线与竖直方向成一微小角度 \(\theta\)，然后由静止放手任其振动，从放手时开始计时。若用余弦函数表示其运动方程，则该单摆振动的初相为（　）。</p>
+<div class="q" data-a="2"><div class="opts"><button>(A) π</button><button>(B) π/2</button><button>(C) 0</button><button>(D) θ</button></div></div>
+<details class="figfold"><summary>配图：正最大位移对应旋转矢量在 0°（含解答数值）</summary><div class="fig"><svg id="h5_1" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业5-1"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>代入：</b>设 \(\alpha(t)=\theta\cos(\omega t+\varphi)\)。\(t=0\) 时 \(\alpha=\theta\)：\(\cos\varphi=1\)，\(\varphi=0\)，选 <b>C</b>。</div>
+<div class="rs"><b>注意：</b>\(\theta\) 是摆角（角振幅），初相是相位角，两者不是一回事。数值：\(\theta=5°\)，\(l=1\,\mathrm m\)：\(\alpha=5°\cos(3.13t)\)。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-2</span>细棒复摆的周期</div>
+<p>一长为 \(l\) 的均匀细棒悬于通过其一端的光滑水平固定轴上，作成一复摆。已知细棒绕通过其一端的轴的转动惯量 \(J=\frac13ml^2\)，此摆作微小振动的周期为（　）。</p>
+<div class="q" data-a="2"><div class="opts"><button>(A) 2π√(l/g)</button><button>(B) 2π√(l/2g)</button><button>(C) 2π√(2l/3g)</button><button>(D) π√(l/3g)</button></div></div>
+<details class="figfold"><summary>配图：质心在棒中点（含解答数值）</summary><div class="fig"><svg id="h5_2" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业5-2"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>复摆公式：</b>\(T=2\pi\sqrt{\dfrac{J}{mgh}}\)，\(h=\dfrac l2\)。</div>
+<div class="rs"><b>代入：</b>\(T=2\pi\sqrt{\dfrac{ml^2/3}{mgl/2}}=2\pi\sqrt{\dfrac{2l}{3g}}\)，选 <b>C</b>。\(l=1\,\mathrm m\)：1.64 s，比摆长 1 m 的单摆（2.01 s）短。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-3</span>从 A/2 到 A 的时间</div>
+<p>一质点作简谐振动，周期为 \(T\)。当它由平衡位置向 \(x\) 轴正方向运动时，从二分之一最大位移处到最大位移处这段路程所需要的时间为（　）。</p>
+<div class="q" data-a="2"><div class="opts"><button>(A) T/12</button><button>(B) T/8</button><button>(C) T/6</button><button>(D) T/4</button></div></div>
+<details class="figfold"><summary>配图：旋转矢量转过 60°（含解答数值）</summary><div class="fig"><svg id="h5_3" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业5-3"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>两个状态：</b>\(x=A/2\) 且向正方向运动：矢量在下半圆，相位 \(-\pi/3\)；\(x=A\)：相位 0。</div>
+<div class="rs"><b>时间：</b>\(\Delta\varphi=\pi/3\)，\(\Delta t=\dfrac{\Delta\varphi}{2\pi}T=\dfrac T6\)，选 <b>C</b>。注意不是 \(T/8\)：位移虽然走了一半路程，但越靠近端点越慢。\(T=1.2\,\mathrm s\) 时为 0.2 s。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-4</span>动能的变化频率</div>
+<p>当质点以频率 \(\nu\) 作简谐振动时，它的动能的变化频率为（　）。</p>
+<div class="q" data-a="1"><div class="opts"><button>(A) 4ν</button><button>(B) 2ν</button><button>(C) ν</button><button>(D) ν/2</button></div></div>
+<details class="figfold"><summary>配图：\(x\) 与 \(E_k\) 随时间变化（含解答数值）</summary><div class="fig"><svg id="h5_4" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业5-4"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>降幂：</b>\(E_k=\frac12m\omega^2A^2\sin^2(\omega t+\varphi)=\frac14m\omega^2A^2-\frac14m\omega^2A^2\cos(2\omega t+2\varphi)\)，角频率 \(2\omega\)，频率 \(2\nu\)，选 <b>B</b>。</div>
+<div class="rs"><b>直观：</b>一个周期内两次经过平衡位置（动能最大）、两次到达端点（动能为零）。\(\nu=1\,\mathrm{Hz}\) 时动能每秒变化两个周期。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-5</span>由振动曲线求周期</div>
+<p>简谐振动曲线：\(A=4\,\mathrm{cm}\)，\(t=0\) 时 \(x=2\,\mathrm{cm}\) 且向正方向运动，\(t=1\,\mathrm s\) 时第一次回到平衡位置。振动周期是（　）。</p>
+<div class="q" data-a="1"><div class="opts"><button>(A) 2.62 s</button><button>(B) 2.40 s</button><button>(C) 2.20 s</button><button>(D) 2.00 s</button></div></div>
+<details class="figfold"><summary>配图：曲线与旋转矢量（含解答数值）</summary><div class="fig"><svg id="h5_5" class="wide" viewBox="0 0 640 230" role="img" aria-label="作业5-5"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>初相：</b>\(x=A/2\)，\(v\gt0\)：\(\varphi=-\pi/3\)。</div>
+<div class="rs"><b>转角：</b>先到正最大位移（相位 0），再回到平衡位置时相位 \(\pi/2\)。共转过 \(\frac\pi3+\frac\pi2=\frac{5\pi}6\)，用时 1 s：\(\omega=\frac{5\pi}6\,\mathrm{rad/s}\)。</div>
+<div class="rs"><b>周期：</b>\(T=\dfrac{2\pi}\omega=2.40\,\mathrm s\)，选 <b>B</b>。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-6</span>第二次通过同一位置的时刻</div>
+<p>一质点在 \(x\) 轴上作简谐振动，\(A=4\,\mathrm{cm}\)，\(T=2\,\mathrm s\)，平衡位置为原点。若 \(t=0\) 时质点第一次通过 \(x=-2\,\mathrm{cm}\) 处且向 \(x\) 轴负方向运动，则质点第二次通过 \(x=-2\,\mathrm{cm}\) 处的时刻为（　）。</p>
+<div class="q" data-a="1"><div class="opts"><button>(A) 1 s</button><button>(B) 2/3 s</button><button>(C) 4/3 s</button><button>(D) 2 s</button></div></div>
+<details class="figfold"><summary>配图：从 120° 转到 240°（含解答数值）</summary><div class="fig"><svg id="h5_6" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业5-6"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>两个状态：</b>\(x=-2\)、\(v\lt0\)：相位 \(\frac{2\pi}3\)；下一次经过 \(x=-2\)（此时 \(v\gt0\)）：相位 \(\frac{4\pi}3\)。</div>
+<div class="rs"><b>时间：</b>\(\Delta\varphi=\frac{2\pi}3\)，\(\Delta t=\dfrac{\Delta\varphi}{2\pi}T=\dfrac23\,\mathrm s\)，选 <b>B</b>。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-7</span>由曲线读三个特征量</div>
+<p>简谐振动用余弦函数表示，振动曲线：\(A=10\,\mathrm{cm}\)，\(t=0\) 时 \(x=5\,\mathrm{cm}\) 且向下（负方向）运动，\(t=1\,\mathrm s\) 过平衡位置，\(t=4\,\mathrm s\) 到负最大，\(t=7, 13\,\mathrm s\) 过平衡位置，\(t=10\,\mathrm s\) 到正最大。求 \(A\)、\(\omega\)、\(\varphi\)。</p>
+<details class="figfold"><summary>配图：振动曲线（含解答数值）</summary><div class="fig"><svg id="h5_7" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业5-7"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>振幅：</b>\(A=10\,\mathrm{cm}\)。</div>
+<div class="rs"><b>初相：</b>\(x_0=A/2\)，\(v_0\lt0\)：\(\varphi=\dfrac\pi3\)。</div>
+<div class="rs"><b>角频率：</b>相邻两次同向过平衡位置（\(t=1\) 与 \(t=13\)）相隔一个周期：\(T=12\,\mathrm s\)，\(\omega=\dfrac{\pi}{6}\,\mathrm{rad/s}\)。检验：\(t=4\) 时相位 \(\frac{4\pi}6+\frac\pi3=\pi\)，负最大 ✓。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-8</span>两个振动的最大速率之比</div>
+<p>两个简谐振动的振动曲线：\(x_1\) 振幅 1 cm、周期 2 s；\(x_2\) 振幅 2 cm、周期 4 s。两简谐振动的最大速率之比为 ______。</p>
+<details class="figfold"><summary>配图：两条曲线（含解答数值）</summary><div class="fig"><svg id="h5_8" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业5-8"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>最大速率：</b>\(v_m=\omega A=\dfrac{2\pi}{T}A\)。</div>
+<div class="rs"><b>代入：</b>\(v_{1m}=\dfrac{2\pi}{2}\times1=\pi\,\mathrm{cm/s}\)，\(v_{2m}=\dfrac{2\pi}4\times2=\pi\,\mathrm{cm/s}\)，比值 <b>1∶1</b>。曲线在过平衡位置处的斜率就是速率，两条曲线在原点附近一样陡。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-9</span>加挂重物后的周期</div>
+<p>质量 \(M=1.2\,\mathrm{kg}\) 的物体挂在一个轻弹簧上振动，用秒表测得此系统在 45 s 内振动了 90 次。若在此弹簧上再加挂质量 \(m=0.6\,\mathrm{kg}\) 的物体，则该系统新的振动周期为 ______。</p>
+<details class="figfold"><summary>配图：\(T\propto\sqrt m\)（含解答数值）</summary><div class="fig"><svg id="h5_9" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业5-9"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>原周期：</b>\(T_0=\dfrac{45}{90}=0.5\,\mathrm s\)。</div>
+<div class="rs"><b>比例：</b>\(T=2\pi\sqrt{m/k}\propto\sqrt m\)：\(T=0.5\times\sqrt{\dfrac{1.8}{1.2}}=0.612\,\mathrm s\)。（\(k=4\pi^2M/T_0^2=190\,\mathrm{N/m}\)。）</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-10</span>由能量求劲度系数和频率</div>
+<p>一弹簧振子系统具有 1.0 J 的振动能量、0.10 m 的振幅和 1.0 m/s 的最大速率，则弹簧的劲度系数为 ______，振子的振动频率为 ______。</p>
+<details class="figfold"><summary>配图：能量与速度（含解答数值）</summary><div class="fig"><svg id="h5_10" class="wide" viewBox="0 0 640 200" role="img" aria-label="作业5-10"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>劲度系数：</b>\(E=\frac12kA^2\)，\(k=\dfrac{2E}{A^2}=\dfrac{2}{0.01}=200\,\mathrm{N/m}\)。</div>
+<div class="rs"><b>频率：</b>\(v_m=\omega A=2\pi\nu A\)，\(\nu=\dfrac{1.0}{2\pi\times0.1}=1.6\,\mathrm{Hz}\)。（由此 \(m=k/\omega^2=2\,\mathrm{kg}\)，\(\frac12mv_m^2=1\,\mathrm J\)，自洽。）</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-11</span>三个振动的合成</div>
+<p>一个质点同时参与三个简谐振动：\(x_1=A\cos(\omega t+\frac13\pi)\)，\(x_2=A\cos(\omega t+\frac53\pi)\)，\(x_3=A\cos(\omega t+\pi)\)。合振动的表达式为 ______。</p>
+<details class="figfold"><summary>配图：三个矢量首尾相接（含解答数值）</summary><div class="fig"><svg id="h5_11" class="wide" viewBox="0 0 640 230" role="img" aria-label="作业5-11"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>旋转矢量：</b>三个等长矢量方向分别为 60°、180°、300°，彼此相差 120°。</div>
+<div class="rs"><b>结论：</b>首尾相接构成正三角形，闭合，矢量和为零：\(x=0\)。用三角公式展开相加，结果相同。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-12</span>由振动方程求各量和能量</div>
+<p>质量为 10 g 的小球与轻弹簧组成的系统，按 \(x=0.5\cos\left(8\pi t+\frac\pi3\right)\) cm 的规律振动。求：（1）圆频率、周期、振幅、初相、速度及加速度的最大值；（2）\(t=1\,\mathrm s\) 时刻的动能、势能和总能量。</p>
+<details class="figfold"><summary>配图：\(t=1\) s 时的旋转矢量与能量分配（含解答数值）</summary><div class="fig"><svg id="h5_12" class="wide" viewBox="0 0 640 230" role="img" aria-label="作业5-12"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>(1) 对照标准式：</b>\(\omega=8\pi\,\mathrm{rad/s}\)，\(T=0.25\,\mathrm s\)，\(A=0.5\,\mathrm{cm}\)，\(\varphi=\frac\pi3\)；\(v_m=\omega A=4\pi\,\mathrm{cm/s}=12.6\,\mathrm{cm/s}\)，\(a_m=\omega^2A=32\pi^2\,\mathrm{cm/s^2}=3.16\,\mathrm{m/s^2}\)。</div>
+<div class="rs"><b>(2) 位置：</b>\(t=1\,\mathrm s\) 是 4 个整周期，相位又回到 \(\frac\pi3\)：\(x=0.5\cos\frac\pi3=0.25\,\mathrm{cm}=2.5\times10^{-3}\,\mathrm m\)。</div>
+<div class="rs"><b>能量：</b>\(E=\frac12m\omega^2A^2=\frac12\times0.01\times(8\pi)^2\times(0.005)^2=8\times10^{-6}\pi^2\,\mathrm J=7.9\times10^{-5}\,\mathrm J\)；\(E_p=\frac12m\omega^2x^2=\frac14E=2\times10^{-6}\pi^2\,\mathrm J\)；\(E_k=E-E_p=6\times10^{-6}\pi^2\,\mathrm J=5.9\times10^{-5}\,\mathrm J\)。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-13</span>由曲线求周期和初相</div>
+<p>简谐振动曲线：\(A=10\,\mathrm{cm}\)，\(t=0\) 时 \(x=5\,\mathrm{cm}\) 且向负方向运动；\(t=2\,\mathrm s\) 时曲线向上经过平衡位置（第一次）。求振动周期和初相（用余弦表示）。</p>
+<details class="figfold"><summary>配图：曲线与旋转矢量（含解答数值）</summary><div class="fig"><svg id="h5_13" class="wide" viewBox="0 0 640 230" role="img" aria-label="作业5-13"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>初相：</b>\(5=10\cos\varphi\)，向 \(-x\) 运动 → 上半圆：\(\varphi=\dfrac\pi3\)。</div>
+<div class="rs"><b>转角：</b>\(t=2\,\mathrm s\) 时在平衡位置且 \(v\gt0\)：相位 \(\frac{3\pi}2\)。转过 \(\frac{3\pi}2-\frac\pi3=\frac{7\pi}6\)：\(\omega=\dfrac{7\pi}{12}\,\mathrm{rad/s}\)。</div>
+<div class="rs"><b>周期：</b>\(T=\dfrac{2\pi}\omega=\dfrac{24}7\,\mathrm s=3.43\,\mathrm s\)。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-14</span>势能为总能量一半的位置</div>
+<p>一质点作简谐振动，振动方程为 \(x=6.0\times10^{-2}\cos\left(\frac13\pi t-\frac14\pi\right)\)（SI）。（1）当 \(x\) 为多大时，系统的势能为总能量的一半？（2）质点从平衡位置移动到上述位置所需最短时间为多少？</p>
+<details class="figfold"><summary>配图：旋转矢量转过 45°（含解答数值）</summary><div class="fig"><svg id="h5_14" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业5-14"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>(1)：</b>\(\frac12kx^2=\frac12\cdot\frac12kA^2\)，\(x=\pm\dfrac{\sqrt2}{2}A=\pm0.042\,\mathrm m\)。</div>
+<div class="rs"><b>(2)：</b>平衡位置对应相位 \(\pm\frac\pi2\)，\(x=\pm\frac{\sqrt2}2A\) 对应相位 \(\pm\frac\pi4, \pm\frac{3\pi}4\)。最近的两者之间转过 \(\frac\pi4\)：\(\Delta t=\dfrac{\pi/4}{\pi/3}=0.75\,\mathrm s\)。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-15</span>同方向振动的合成与极值条件</div>
+<p>两个同方向的简谐振动：\(x_1=0.05\cos\left(10t+\frac34\pi\right)\)，\(x_2=0.06\cos\left(10t+\frac14\pi\right)\)（SI）。（1）求合振动的振幅和初相；（2）另有一振动 \(x_3=0.07\cos(10t+\varphi)\)，在 \(0\le\varphi\lt2\pi\) 内，\(\varphi\) 为何值时 \(x_1+x_3\) 的振幅最大？为何值时 \(x_2+x_3\) 的振幅最小？</p>
+<details class="figfold"><summary>配图：两矢量垂直（含解答数值）</summary><div class="fig"><svg id="h5_15" class="wide" viewBox="0 0 640 240" role="img" aria-label="作业5-15"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>(1) 振幅：</b>\(\Delta\varphi=-\frac\pi2\)，\(\cos\Delta\varphi=0\)：\(A=\sqrt{0.05^2+0.06^2}=0.078\,\mathrm m\)。</div>
+<div class="rs"><b>(1) 初相：</b>\(\tan\varphi_0=\dfrac{0.05\sin\frac34\pi+0.06\sin\frac14\pi}{0.05\cos\frac34\pi+0.06\cos\frac14\pi}=\dfrac{0.0778}{0.00707}=11\)，分子分母都为正，第一象限：\(\varphi_0=\arctan11=84.8°=1.48\,\mathrm{rad}\)。</div>
+<div class="rs"><b>(2)：</b>\(x_1+x_3\) 最大要同相：\(\varphi=\frac34\pi\)；\(x_2+x_3\) 最小要反相：\(\varphi-\frac\pi4=\pi\)，\(\varphi=\frac54\pi\)（此时振幅 0.01 m）。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-16</span>经过同一位置、方向相反的两个振动</div>
+<p>两个物体作同方向、同频率、同振幅的简谐振动。每当第一个物体经过位移为 \(A/\sqrt2\) 的位置向平衡位置运动时，第二个物体也经过此位置，但向远离平衡位置的方向运动。用旋转矢量法求它们的相位差。</p>
+<details class="figfold"><summary>配图：上下两个对称矢量（含解答数值）</summary><div class="fig"><svg id="h5_16" class="wide" viewBox="0 0 640 230" role="img" aria-label="作业5-16"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>第一个：</b>投影 \(A/\sqrt2\)、向平衡位置（向左）运动，矢量在上半圆：相位 \(\frac\pi4\)。</div>
+<div class="rs"><b>第二个：</b>投影相同、向远离平衡位置（向右）运动，矢量在下半圆：相位 \(-\frac\pi4\)。</div>
+<div class="rs"><b>相位差：</b>\(\Delta\varphi=\frac\pi2\)，第一个超前第二个 \(\frac\pi2\)。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">作业 5-17</span>振动平板上物体的压力</div>
+<p>在平板上放一质量 \(m=2\,\mathrm{kg}\) 的物体，平板在竖直方向上作简谐振动，周期 \(T=\frac12\,\mathrm s\)，振幅 \(A=4\,\mathrm{cm}\)，求物体对平板的压力的表达式。</p>
+<details class="figfold"><summary>配图：压力随时间变化（含解答数值）</summary><div class="fig"><svg id="h5_17" class="wide" viewBox="0 0 640 230" role="img" aria-label="作业5-17"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>运动方程：</b>竖直向上为正：\(x=0.04\cos(4\pi t+\varphi_0)\)，初始条件未给，保留 \(\varphi_0\)。</div>
+<div class="rs"><b>牛顿第二定律：</b>\(N-mg=m\ddot x=-m\omega^2A\cos(4\pi t+\varphi_0)\)，\(N=mg-m\omega^2A\cos(4\pi t+\varphi_0)=19.6-1.28\pi^2\cos(4\pi t+\varphi_0)\ \mathrm N\)。</div>
+<div class="rs"><b>压力：</b>物体对平板的压力与 \(N\) 等大反向，竖直向下，大小在 \(19.6\pm12.6\,\mathrm N\) 之间变化：最低点（\(x=-A\)）最大 32.2 N，最高点最小 7.0 N。若 \(\omega^2A\gt g\)，物体会在最高点附近离开平板。</div>
+</div>
+</div>
+
+<h2 id="sum"><span class="n">小结</span>本章小结与自测</h2>
+<div class="tbl"><table><tbody>
+<tr><td><b>特征</b></td><td>\(\ddot x+\omega^2x=0\)；\(x=A\cos(\omega t+\varphi)\)，\(v\) 超前 \(\pi/2\)，\(a=-\omega^2x\)</td></tr>
+<tr><td><b>参量</b></td><td>\(A=\sqrt{x_0^2+v_0^2/\omega^2}\)；\(\varphi\) 由 \(x_0\) 和 \(v_0\) 的符号一起定；\(\Delta t=\Delta\varphi/\omega\)</td></tr>
+<tr><td><b>周期</b></td><td>弹簧 \(2\pi\sqrt{m/k}\)；单摆 \(2\pi\sqrt{l/g}\)；复摆 \(2\pi\sqrt{J/(mgh)}\)</td></tr>
+<tr><td><b>能量</b></td><td>\(E=\frac12kA^2\)；\(E_k=E_p\) 在 \(\pm A/\sqrt2\)；动能频率 \(2\nu\)</td></tr>
+<tr><td><b>合成</b></td><td>同频率：\(A^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi\)；拍频 \(|\nu_2-\nu_1|\)；李萨如 \(\nu_x/\nu_y=N_y/N_x\)</td></tr>
+</tbody></table></div>
+<div class="q" data-a="1"><div class="qt">1. 简谐振动 \(t=0\) 时 \(x_0=0\)，向正方向运动，初相为（　）。</div><div class="opts"><button>π/2</button><button>−π/2</button><button>0</button></div>
+<div class="qex">✓ 正确。平衡位置、\(v\gt0\)：矢量在下半圆的 \(-90°\) 处。</div></div>
+<div class="q" data-a="2"><div class="qt">2. 弹簧振子振幅加倍，周期和能量分别变为原来的（　）。</div><div class="opts"><button>2 倍和 2 倍</button><button>不变和 2 倍</button><button>不变和 4 倍</button></div>
+<div class="qex">✓ 正确。周期只由 \(k, m\) 决定；\(E\propto A^2\)。</div></div>
+<div class="q" data-a="0"><div class="qt">3. 振动 \(x_1=3\cos(\omega t)\) 与 \(x_2=4\cos(\omega t+\pi)\) 合成，合振幅为（　）。</div><div class="opts"><button>1</button><button>5</button><button>7</button></div>
+<div class="qex">✓ 正确。反相，\(|4-3|=1\)。</div></div>
+<div class="q" data-a="1"><div class="qt">4. 李萨如图形中，水平线最多交 2 点、竖直线最多交 4 点，\(\nu_x:\nu_y\) 为（　）。</div><div class="opts"><button>1:2</button><button>2:1</button><button>1:1</button></div>
+<div class="qex">✓ 正确。\(\nu_x/\nu_y=N_y/N_x=4/2\)。</div></div>
+
+<details class="gallery"><summary>浏览本章全部课件页（64 页，点击放大）</summary></details>
+</article>
+</div>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/ch13.js"></script>
+</body>
+</html>

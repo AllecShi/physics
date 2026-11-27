@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大学物理讲义 · 目录</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<article>
+<div class="eyebrow">大学物理 A(2) · 图解自学讲义</div>
+<h1>大学物理讲义</h1>
+<p class="lead">对照课件逐章讲解电磁学、振动与波、光的干涉。每个知识点配图，图上标出具体数值；公式的推导都放在可展开的“推导过程”里；课件例题和全部作业题按步骤展开。适合学过高中物理、高等数学和大学物理上册（力学、静电场）的同学，从第 11 章顺序往下学。</p>
+
+<div class="chgrid" id="chs"></div>
+
+<h2 id="how">使用说明</h2>
+<ul>
+<li>左侧目录列出全部章节，当前章会展开到各小节，点击即可跳转（手机上点左上角“目录”）。</li>
+<li>灰色的 <span class="src" style="cursor:default">课件 S48</span> 点开是对应的课件原页；紫色的 <b style="color:var(--violet)">▸ 推导过程</b> 点开是公式的完整推导，有些推导展开时上方的图会换成带数值的版本（紫色虚线框）。</li>
+<li>例题和作业题先在纸上做，再逐步展开答案对照；选择题可以先点选项。</li>
+<li>颜色约定全讲义统一：<span style="color:var(--blue)">蓝色</span>是磁场，<span style="color:var(--red)">红色</span>是电流，<span style="color:var(--amber)">琥珀色</span>是力，<span style="color:var(--violet)">紫色</span>是速度，<span style="color:var(--green)">绿色</span>是电场，青绿色的字是数值。</li>
+</ul>
+
+<h2 id="path">知识主线</h2>
+<div class="panel fig"><svg id="road" class="wide" viewBox="0 0 680 230" role="img" aria-label="知识主线"></svg>
+<div class="cap">第 11 章研究恒定电流产生的磁场；第 12 章让磁场变起来，得到电磁感应，最后由麦克斯韦方程组预言电磁波。第 13 章研究单个物体的振动，第 14 章研究振动在介质中的传播（机械波），两列波相遇产生干涉。第 16 章把干涉用到光波上，光正是第 12 章预言的电磁波。</div></div>
+
+<h2 id="tips">学习建议</h2>
+<ul>
+<li><b>电磁学（第 11、12 章）</b>：处处和上学期的静电场对照。求场的两条路——微元叠加（毕奥-萨伐尔）和对称性定理（安培环路）——与静电场的库仑定律、高斯定理一一对应。电动势、磁通量的正负号是最容易丢分的地方。</li>
+<li><b>振动与波（第 13、14 章）</b>：旋转矢量是核心工具，求初相、相位差、合成振动都靠它。波函数 \(y=A\cos[\omega(t\mp x/u)+\varphi]\) 一定要会自己从振动方程推出来。</li>
+<li><b>光的干涉（第 16 章）</b>：所有题目都归结为“算光程差，判断有没有半波损失，再套明暗条件”。</li>
+<li>作业题都放在对应章节末尾，按“作业 1-3”这样的编号排列，可以直接从目录跳过去。第 16 章没有作业参考答案，讲义只讲课件内容和课件例题。</li>
+</ul>
+</article>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+document.getElementById('chs').innerHTML = CHAPTERS.map(function(c){
+  return '<a class="chcard" href="' + c.file + '"><div class="no">第 ' + c.n + ' 章 · 课件 ' + c.slides + ' 页' + '</div><h3>' + c.title + '</h3><p>' + c.desc + '</p></a>'; }).join('');
+var s = new Sch('road');
+var nodes = [[80, 60, '第11章', '稳恒磁场'], [240, 60, '第12章', '电磁感应'], [80, 170, '第13章', '机械振动'], [240, 170, '第14章', '机械波'], [420, 115, '电磁波', '光是电磁波'], [590, 115, '第16章', '光的干涉']];
+s.arrow(134, 60, 184, 60, '', 'acc'); s.arrow(134, 170, 184, 170, '', 'acc');
+s.arrow(294, 72, 364, 102, '', 'ink'); s.arrow(294, 158, 364, 128, '', 'ink'); s.arrow(474, 115, 534, 115, '', 'acc');
+nodes.forEach(function(n){ mk('rect', {x:n[0] - 54, y:n[1] - 28, width:108, height:56, rx:8, class:'body'}, s.g); s.text(n[0], n[1] - 5, n[2], 'ts', 'middle'); s.text(n[0], n[1] + 16, n[3], 'tb', 'middle'); });
+s.text(330, 222, '麦克斯韦方程组预言电磁波；波的干涉条件同样适用于光', 'ts', 'middle');
+initPage(0);
+})();
+</script>
+</body>
+</html>
