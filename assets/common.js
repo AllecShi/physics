@@ -336,9 +336,13 @@ Plot.prototype = {
 };
 
 /* ===== Slider binding: <input type=range id=..> + <output for=..> ===== */
+/* text written by scripts that contains \( … \): typeset it like the rest of the page */
+var TEXOPT = {delimiters:[{left:'\\[', right:'\\]', display:true}, {left:'\\(', right:'\\)', display:false}], throwOnError:false, strict:false};
+function setTex(el, str){ el.textContent = str; if (window.renderMathInElement) renderMathInElement(el, TEXOPT); }
+/* slider readouts: fmt[id](value) returns TeX (without delimiters) */
 function bindSliders(ids, fmt, cb){
   function run(){ var v = {}; ids.forEach(function(id){ var el = document.getElementById(id); v[id] = parseFloat(el.value);
-      var out = document.querySelector('output[for="' + id + '"]'); if (out) out.textContent = fmt && fmt[id] ? fmt[id](v[id]) : el.value; });
+      var out = document.querySelector('output[for="' + id + '"]'); if (out) setTex(out, '\\(' + (fmt && fmt[id] ? fmt[id](v[id]) : el.value) + '\\)'); });
     cb(v); }
   ids.forEach(function(id){ document.getElementById(id).addEventListener('input', run); });
   run();
@@ -479,7 +483,7 @@ function initPage(chNum){
     var hint = document.createElement('div'); hint.className = 'qhint'; hint.hidden = true; q.appendChild(hint);
     if (ex) ex.hidden = true;
     bs.forEach(function(b, i){ b.type = 'button'; b.onclick = function(){ bs.forEach(function(x){ x.classList.remove('right', 'wrong'); });
-      if (i === a){ b.classList.add('right'); if (ex) ex.hidden = false; hint.hidden = true; }
+      if (i === a){ b.classList.add('right'); if (ex){ ex.hidden = false; setTimeout(function(){ wideMath(ex); }, 0); } hint.hidden = true; }
       else { b.classList.add('wrong'); hint.hidden = false; hint.textContent = '✗ 不对，再想想。' + (q.dataset.hint || '回到上面对应的图看看。'); if (ex) ex.hidden = true; } }; });
   });
   // KaTeX

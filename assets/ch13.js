@@ -24,7 +24,7 @@ function spring(s, x1, y1, x2, y2, n){
   pts.push([x2 - ux * 8, y2 - uy * 8]); pts.push([x2, y2]);
   mk('polyline', {points:pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '), class:'w'}, s.g);
 }
-var PH = ['0', 'π/6', 'π/3', 'π/2', '2π/3', '5π/6', 'π', '7π/6', '4π/3', '3π/2', '5π/3', '11π/6', '2π'];
+var PH = ['0', '\\pi/6', '\\pi/3', '\\pi/2', '2\\pi/3', '5\\pi/6', '\\pi', '7\\pi/6', '4\\pi/3', '3\\pi/2', '5\\pi/3', '11\\pi/6', '2\\pi'];   /* TeX, for slider readouts */
 
 /* ---------- spring oscillator ---------- */
 (function(){
@@ -81,12 +81,12 @@ function rotDraw(svg, A, phi, tNow, show){
 })();
 (function(){
   var svg = document.getElementById('demoRot'); svg.setAttribute('viewBox', '0 0 640 340');
-  bindSliders(['dA', 'dPhi', 'dT'], {dA:function(v){ return v + ' cm'; }, dPhi:function(v){ return PH[v]; }, dT:function(v){ return v.toFixed(2) + ' s'; }}, function(v){
+  bindSliders(['dA', 'dPhi', 'dT'], {dA:function(v){ return v + '\\,\\mathrm{cm}'; }, dPhi:function(v){ return PH[v]; }, dT:function(v){ return v.toFixed(2) + '\\,\\mathrm s'; }}, function(v){
     svg.innerHTML = ''; svg.__mk = null;
     var phi = v.dPhi * PI / 6, s = rotDraw(svg, v.dA, phi, v.dT), ph = (phi + PI * v.dT) % (2 * PI);
     var x = v.dA * cos(PI * v.dT + phi), vel = -PI * v.dA * sin(PI * v.dT + phi);
     rows(s, 300, 50, ['ω = π rad/s（T = 2 s）', '相位 ωt + φ = ' + (ph / D).toFixed(0) + '°', 'x = ' + nf(x, 2) + ' cm', 'v = ' + nf(vel, 2) + ' cm/s'], ['ts', 't', 'tval', 'tblue'], 'start', 30);
-    document.getElementById('demoRotOut').textContent = (ph / D < 180 ? '矢量在上半圆，投影向左运动（v < 0）' : '矢量在下半圆，投影向右运动（v > 0）') + (Math.abs(x) < 0.05 ? '；正在通过平衡位置，速率最大' : '');
+    setTex(document.getElementById('demoRotOut'), (ph / D < 180 ? '矢量在上半圆，投影向左运动（\\(v<0\\)）' : '矢量在下半圆，投影向右运动（\\(v>0\\)）') + (Math.abs(x) < 0.05 ? '；正在通过平衡位置，速率最大' : ''));
   });
 })();
 
@@ -244,7 +244,7 @@ function crossings(pts, axis, v){ var out = []; for (var i = 1; i < pts.length; 
     mk('rect', {x:C[0] - R, y:C[1] - R, width:2 * R, height:2 * R, class:'box-dash'}, s.g);
     lissPath(s, C[0], C[1], R, ratio[0], ratio[1], ph);
     rows(s, 330, 60, ['x = A sin(' + ratio[0] + 'ωt + Δφ)', 'y = A sin(' + ratio[1] + 'ωt)', 'ν_x : ν_y = ' + ratio[0] + ' : ' + ratio[1], '竖直线最多交 ' + 2 * ratio[0] + ' 点，水平线最多交 ' + 2 * ratio[1] + ' 点'], ['t', 't', 'tval', 'ts'], 'start', 30);
-    document.getElementById('demoLisOut').textContent = '改变 Δφ 只改变图形的形状，交点数（频率比）不变；1:1 时退化为椭圆或直线。';
+    setTex(document.getElementById('demoLisOut'), '改变 \\(\\Delta\\varphi\\) 只改变图形的形状，交点数（频率比）不变；\\(1:1\\) 时退化为椭圆或直线。');
   }
   document.querySelectorAll('#lisBtns button').forEach(function(b){ b.onclick = function(){ ratio = b.dataset.r.split(',').map(Number); draw(); }; });
   bindSliders(['lisP'], {lisP:function(v){ return PH[v]; }}, function(v){ dp = v.lisP; draw(); });
