@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第12章 电磁感应 · 大学物理讲义</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261129">
 </head>
 <body>
 <div class="layout">
@@ -34,14 +34,14 @@
 <div class="formula">\[ q=\int i\,\mathrm dt=\frac1R|\Phi_1-\Phi_2| \]</div>
 <p>只和磁通量的变化量有关，和变化得快还是慢无关。测出 \(q\) 和 \(R\) 就能求出 \(\Delta\Phi\)，这就是磁通计的原理（作业 3-10）。</p>
 <details class="deriv"><summary>推导过程：感应电量与变化快慢无关的原因</summary>
-<div class="fig"><svg id="dvQ" class="wide" viewBox="0 0 640 210" role="img" aria-label="感应电量"></svg><div class="cap">数值示例：\(R=0.5\,\Omega\)，\(\Phi\) 从 0 增到 \(0.01\,\mathrm{Wb}\)。0.1 s 内完成时电流 0.2 A，0.2 s 内完成时电流只有 0.1 A，但两条 \(i\)–\(t\) 曲线下的面积相同，都是 0.02 C。</div></div>
+<div class="fig"><svg id="dvQ" class="wide" viewBox="0 0 640 210" role="img" aria-label="感应电量"></svg><div class="cap">数值示例：\(R=0.5\,\Omega\)，\(\Phi\) 从 0 增到 \(0.01\,\mathrm{Wb}\)。\(0.1\,\mathrm{s}\) 内完成时电流 \(0.2\,\mathrm{A}\)，\(0.2\,\mathrm{s}\) 内完成时电流只有 \(0.1\,\mathrm{A}\)，但两条 \(i\)–\(t\) 曲线下的面积相同，都是 \(0.02\,\mathrm{C}\)。</div></div>
 <div class="step"><b>①</b><div>\(i\,\mathrm dt=-\dfrac1R\dfrac{\mathrm d\Phi}{\mathrm dt}\mathrm dt=-\dfrac1R\mathrm d\Phi\)，时间 \(\mathrm dt\) 被约掉了。</div></div>
 <div class="step"><b>②</b><div>积分：\(q=-\dfrac1R\displaystyle\int_{\Phi_1}^{\Phi_2}\mathrm d\Phi=\dfrac{\Phi_1-\Phi_2}{R}\)，取绝对值就是通过的电量。</div></div>
 </details>
 
 <div class="ex">
 <div class="exh"><span class="tag">例 12-1</span>交流电流旁的矩形线圈 <a class="src" data-s="16"></a></div>
-<p>无限长直导线载有交流电流 \(i=I_0\sin\omega t\)，旁边有一共面矩形线圈 abcd，ab 边长 \(l_1\) 与直导线平行且相距 \(d\)，bc 边长 \(l_2\)。求线圈中的感应电动势。</p>
+<p>无限长直导线载有交流电流 \(i=I_0\sin\omega t\)，旁边有一共面矩形线圈 \(abcd\)，\(ab\) 边长 \(l_1\) 与直导线平行且相距 \(d\)，\(bc\) 边长 \(l_2\)。求线圈中的感应电动势。</p>
 <details class="figfold"><summary>配图：取细条求磁通量（含解答数值）</summary><div class="fig"><svg id="ex1F" class="wide" viewBox="0 0 640 250" role="img" aria-label="例12-1"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>正绕向：</b>取顺时针 abcda 为正，法线垂直纸面向里，与导线右侧的 \(\vec B\) 同向，\(\Phi\gt0\)（当 \(i\gt0\)）。</div>
@@ -53,10 +53,10 @@
 
 <h2 id="motional"><span class="n">12.2</span>动生电动势</h2>
 <p>按磁通量变化的原因，感应电动势分两种 <a class="src" data-s="18"></a>：磁场不变、导体运动 → <b>动生电动势</b>；导体不动、磁场变化 → <b>感生电动势</b>（12.3 节）。</p>
-<p>导线 ab 在匀强磁场中以速度 \(\vec v\) 运动，导线里的自由电子随之运动，受洛伦兹力 \(-e\vec v\times\vec B\)，被推向一端，两端积累正负电荷——导线成了电源，非静电力就是洛伦兹力 <a class="src" data-s="19"></a> <a class="src" data-s="20"></a>。单位正电荷受的非静电力 \(\vec E_k=\vec v\times\vec B\)：</p>
+<p>导线 \(ab\) 在匀强磁场中以速度 \(\vec v\) 运动，导线里的自由电子随之运动，受洛伦兹力 \(-e\vec v\times\vec B\)，被推向一端，两端积累正负电荷——导线成了电源，非静电力就是洛伦兹力 <a class="src" data-s="19"></a> <a class="src" data-s="20"></a>。单位正电荷受的非静电力 \(\vec E_k=\vec v\times\vec B\)：</p>
 <div class="formula boxed">\[ \varepsilon_{ab}=\int_a^b(\vec v\times\vec B)\cdot\mathrm d\vec l,\qquad \text{直导线、}\vec v\perp\vec B\perp\vec l\text{：}\varepsilon=Blv \]</div>
 <div class="panel fig"><svg id="motF" class="wide" viewBox="0 0 640 260" role="img" aria-label="动生电动势"></svg>
-<div class="cap">导体棒 ab 在导轨上向右运动，\(\vec B\) 垂直纸面向里。\(\vec v\times\vec B\) 沿棒向上，所以电动势方向 b→a，a 端是电源正极。数值上 \(\varepsilon\) 等于单位时间内导线切割的磁感应线条数 \(Blv\)。</div></div>
+<div class="cap">导体棒 \(ab\) 在导轨上向右运动，\(\vec B\) 垂直纸面向里。\(\vec v\times\vec B\) 沿棒向上，所以电动势方向 \(b\to a\)，\(a\) 端是电源正极。数值上 \(\varepsilon\) 等于单位时间内导线切割的磁感应线条数 \(Blv\)。</div></div>
 <details class="deriv"><summary>推导过程：洛伦兹力作为非静电力，两种方法结果一致</summary>
 <div class="fig nofig"><div class="cap">数值示例（上图）：\(B=0.5\,\mathrm T\)，\(l=0.2\,\mathrm m\)，\(v=2\,\mathrm{m/s}\)。</div></div>
 <div class="step"><b>①</b><div>电动势定义为把单位正电荷从负极经电源内部移到正极时非静电力做的功：\(\varepsilon=\displaystyle\int_-^+\vec E_k\cdot\mathrm d\vec l\)。这里 \(\vec E_k=\dfrac{q\vec v\times\vec B}{q}=\vec v\times\vec B\)。</div></div>
@@ -67,13 +67,13 @@
 
 <div class="ex">
 <div class="exh"><span class="tag">例 12-2</span>转动铜棒与半圆弧中的电动势 <a class="src" data-s="21"></a>–<a class="src" data-s="26"></a></div>
-<p>长度为 \(L\) 的铜棒在磁感应强度为 \(\vec B\)（垂直纸面向里）的匀强磁场中，以角速度 \(\omega\) 绕过 O 点的轴沿逆时针方向转动。求：（1）棒中感应电动势的大小和方向；（2）以 OA 为直径的半圆弧导体 OCA 以同样角速度绕 O 转动时，OCA 上的感应电动势。</p>
+<p>长度为 \(L\) 的铜棒在磁感应强度为 \(\vec B\)（垂直纸面向里）的匀强磁场中，以角速度 \(\omega\) 绕过 \(O\) 点的轴沿逆时针方向转动。求：（1）棒中感应电动势的大小和方向；（2）以 \(OA\) 为直径的半圆弧导体 \(OCA\) 以同样角速度绕 \(O\) 转动时，\(OCA\) 上的感应电动势。</p>
 <details class="figfold"><summary>配图：各处速度不同，切成小段（含解答数值）</summary><div class="fig"><svg id="ex2F" class="wide" viewBox="0 0 640 260" role="img" aria-label="例12-2"></svg></div></details>
 <div class="reveal">
-<div class="rs"><b>方法一（动生公式）：</b>距 O 点 \(l\) 处的线元速度 \(v=\omega l\)，\(\vec v\perp\vec B\)，\(\mathrm d\varepsilon=vB\,\mathrm dl=B\omega l\,\mathrm dl\)。\(\varepsilon=\displaystyle\int_0^LB\omega l\,\mathrm dl=\frac12B\omega L^2\)。</div>
-<div class="rs"><b>方向：</b>\(\vec v\times\vec B\) 沿棒指向 O，电动势从 A 指向 O，O 点电势高。</div>
+<div class="rs"><b>方法一（动生公式）：</b>距 \(O\) 点 \(l\) 处的线元速度 \(v=\omega l\)，\(\vec v\perp\vec B\)，\(\mathrm d\varepsilon=vB\,\mathrm dl=B\omega l\,\mathrm dl\)。\(\varepsilon=\displaystyle\int_0^LB\omega l\,\mathrm dl=\frac12B\omega L^2\)。</div>
+<div class="rs"><b>方向：</b>\(\vec v\times\vec B\) 沿棒指向 \(O\)，电动势从 \(A\) 指向 \(O\)，\(O\) 点电势高。</div>
 <div class="rs"><b>方法二（法拉第定律）：</b>补一条虚拟导线构成扇形回路。\(\mathrm dt\) 内棒扫过面积 \(\frac12L^2\omega\,\mathrm dt\)，\(|\mathrm d\Phi|=\frac12BL^2\omega\,\mathrm dt\)，结果相同。</div>
-<div class="rs"><b>半圆弧：</b>OCA 与直径 OA 构成的闭合回路整体转动，回路内磁通量不变，总电动势为零：\(\varepsilon_{OCA}=\varepsilon_{OA}=\frac12B\omega L^2\)，方向也从 A 经 C 指向 O。</div>
+<div class="rs"><b>半圆弧：</b>\(OCA\) 与直径 \(OA\) 构成的闭合回路整体转动，回路内磁通量不变，总电动势为零：\(\varepsilon_{OCA}=\varepsilon_{OA}=\frac12B\omega L^2\)，方向也从 \(A\) 经 \(C\) 指向 \(O\)。</div>
 <div class="rs"><b>数值：</b>\(B=0.5\,\mathrm T\)，\(\omega=100\,\mathrm{rad/s}\)，\(L=0.2\,\mathrm m\)：\(\varepsilon=\frac12\times0.5\times100\times0.04=1.0\,\mathrm V\)。法拉第圆盘发电机就是无数根这样的铜棒并联 <a class="src" data-s="26"></a>。</div>
 </div>
 </div>
@@ -81,19 +81,19 @@
 
 <div class="ex">
 <div class="exh"><span class="tag">例 12-3</span>长直电流旁平行运动的导体棒 <a class="src" data-s="28"></a> <a class="src" data-s="29"></a></div>
-<p>无限长直导线中通有电流 \(I=10\,\mathrm A\)，另一长 \(l=0.20\,\mathrm m\) 的导体棒 ab 以速率 \(v=2.0\,\mathrm{m/s}\) 平行于长直导线做匀速运动。棒与长直导线共面且正交，a 端距长直导线 \(d=0.1\,\mathrm m\)。求棒中的动生电动势。</p>
+<p>无限长直导线中通有电流 \(I=10\,\mathrm A\)，另一长 \(l=0.20\,\mathrm m\) 的导体棒 \(ab\) 以速率 \(v=2.0\,\mathrm{m/s}\) 平行于长直导线做匀速运动。棒与长直导线共面且正交，\(a\) 端距长直导线 \(d=0.1\,\mathrm m\)。求棒中的动生电动势。</p>
 <details class="figfold"><summary>配图：非匀强磁场中的棒（含解答数值）</summary><div class="fig"><svg id="ex3F" class="wide" viewBox="0 0 640 230" role="img" aria-label="例12-3"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>线元：</b>棒上各处 \(B\) 不同。距导线 \(x\) 处取 \(\mathrm dx\)，\(B=\dfrac{\mu_0I}{2\pi x}\)（向里），\(\mathrm d\varepsilon=vB\,\mathrm dx\)。</div>
 <div class="rs"><b>积分：</b>\(\varepsilon=\displaystyle\int_d^{d+l}\frac{\mu_0Iv}{2\pi x}\mathrm dx=\frac{\mu_0Iv}{2\pi}\ln\frac{d+l}{d}=2\times10^{-7}\times10\times2\times\ln3=4.4\times10^{-6}\,\mathrm V\)。</div>
-<div class="rs"><b>方向：</b>\(\vec v\)（向上）\(\times\vec B\)（向里）指向左，即沿棒从 b 指向 a，a 端电势高。</div>
+<div class="rs"><b>方向：</b>\(\vec v\)（向上）\(\times\vec B\)（向里）指向左，即沿棒从 \(b\) 指向 \(a\)，\(a\) 端电势高。</div>
 </div>
 </div>
 <h3>在磁场中转动的线圈：交流发电机 <a class="src" data-s="30"></a> <a class="src" data-s="31"></a></h3>
 <p>\(N\) 匝、面积 \(S\) 的线圈在匀强磁场中绕垂直于 \(\vec B\) 的轴以 \(\omega\) 匀速转动，法线与 \(\vec B\) 的夹角 \(\theta=\omega t\)：\(\Psi=NBS\cos\omega t\)，</p>
 <div class="formula boxed">\[ \varepsilon=-\frac{\mathrm d\Psi}{\mathrm dt}=NBS\omega\sin\omega t=\varepsilon_m\sin\omega t \]</div>
 <div class="panel fig"><svg id="genF" class="wide" viewBox="0 0 640 230" role="img" aria-label="交流电动势"></svg>
-<div class="cap">\(N=100\)，\(B=0.5\,\mathrm T\)，\(S=0.01\,\mathrm{m^2}\)，\(\omega=100\pi\,\mathrm{rad/s}\)（50 Hz）：峰值 \(\varepsilon_m=157\,\mathrm V\)。线圈平面与 \(\vec B\) 平行（\(\theta=90°\)）时磁通量为零，但变化最快，电动势最大。</div></div>
+<div class="cap">\(N=100\)，\(B=0.5\,\mathrm T\)，\(S=0.01\,\mathrm{m^2}\)，\(\omega=100\pi\,\mathrm{rad/s}\)（\(50\,\mathrm{Hz}\)）：峰值 \(\varepsilon_m=157\,\mathrm V\)。线圈平面与 \(\vec B\) 平行（\(\theta=90°\)）时磁通量为零，但变化最快，电动势最大。</div></div>
 
 <h2 id="induced"><span class="n">12.3</span>感生电动势与感生电场</h2>
 <p>导体不动、磁场变化时，回路中也有电流。这时驱动电荷的既不是静电力（周围没有静电荷），也不是洛伦兹力（电荷原本不动）。麦克斯韦假设：<b>变化的磁场在周围空间激发一种电场</b>，叫感生电场（涡旋电场）\(\vec E_i\)，它对电荷有力的作用 <a class="src" data-s="34"></a> <a class="src" data-s="35"></a>：</p>
@@ -124,12 +124,12 @@
 
 <div class="ex">
 <div class="exh"><span class="tag">例 12-5</span>圆柱形磁场中金属棒的感生电动势 <a class="src" data-s="44"></a>–<a class="src" data-s="46"></a></div>
-<p>半径为 \(R\) 的圆柱形区域内充满垂直纸面向里的均匀磁场 \(B(t)\)，\(\dfrac{\mathrm dB}{\mathrm dt}\gt0\)。长为 \(L\) 的金属棒 ab 作为一条弦放在磁场中，求棒两端的感生电动势 \(\varepsilon_{ab}\)。</p>
+<p>半径为 \(R\) 的圆柱形区域内充满垂直纸面向里的均匀磁场 \(B(t)\)，\(\dfrac{\mathrm dB}{\mathrm dt}\gt0\)。长为 \(L\) 的金属棒 \(ab\) 作为一条弦放在磁场中，求棒两端的感生电动势 \(\varepsilon_{ab}\)。</p>
 <details class="figfold"><summary>配图：补成三角形回路（含解答数值）</summary><div class="fig"><svg id="ex5F" class="wide" viewBox="0 0 640 260" role="img" aria-label="例12-5"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>方法一（积分 \(E_i\)）：</b>棒上距圆心 \(r\) 处 \(E_i=\dfrac r2\dfrac{\mathrm dB}{\mathrm dt}\)，沿逆时针切向。它在棒方向的分量 \(E_i\cos\theta=\dfrac r2\dfrac{\mathrm dB}{\mathrm dt}\cdot\dfrac hr=\dfrac h2\dfrac{\mathrm dB}{\mathrm dt}\)，\(h\) 是圆心到棒的距离，处处相同。乘以棒长：\(\varepsilon_{ab}=\dfrac{hL}{2}\dfrac{\mathrm dB}{\mathrm dt}\)。</div>
-<div class="rs"><b>方法二（法拉第）：</b>连 Oa、Ob 构成三角形回路。Oa、Ob 沿半径，与 \(\vec E_i\) 垂直，电动势为零；所以整个回路的电动势就是 ab 的。\(|\varepsilon|=\dfrac{\mathrm d\Phi}{\mathrm dt}=S_{\triangle Oab}\dfrac{\mathrm dB}{\mathrm dt}=\dfrac L2\sqrt{R^2-\dfrac{L^2}{4}}\dfrac{\mathrm dB}{\mathrm dt}\)。</div>
-<div class="rs"><b>方向：</b>感生电场逆时针，在圆心下方的弦上从 a 指向 b，b 端电势高。</div>
+<div class="rs"><b>方法二（法拉第）：</b>连 Oa、Ob 构成三角形回路。Oa、Ob 沿半径，与 \(\vec E_i\) 垂直，电动势为零；所以整个回路的电动势就是 \(ab\) 的。\(|\varepsilon|=\dfrac{\mathrm d\Phi}{\mathrm dt}=S_{\triangle Oab}\dfrac{\mathrm dB}{\mathrm dt}=\dfrac L2\sqrt{R^2-\dfrac{L^2}{4}}\dfrac{\mathrm dB}{\mathrm dt}\)。</div>
+<div class="rs"><b>方向：</b>感生电场逆时针，在圆心下方的弦上从 \(a\) 指向 \(b\)，\(b\) 端电势高。</div>
 <div class="rs"><b>数值：</b>\(R=0.1\,\mathrm m\)，\(L=0.12\,\mathrm m\)，\(\mathrm dB/\mathrm dt=0.5\,\mathrm{T/s}\)：\(h=0.08\,\mathrm m\)，\(S=4.8\times10^{-3}\,\mathrm{m^2}\)，\(\varepsilon_{ab}=2.4\times10^{-3}\,\mathrm V\)。</div>
 </div>
 </div>
@@ -140,11 +140,11 @@
 <div class="formula boxed">\[ \Psi=LI,\qquad \varepsilon_L=-L\frac{\mathrm dI}{\mathrm dt}\qquad(L\text{ 单位 H，亨利}) \]</div>
 <p>负号：电流增大时 \(\varepsilon_L\) 与电流方向相反，阻碍增大；电流减小时 \(\varepsilon_L\) 与电流同向，阻碍减小 <a class="src" data-s="55"></a>。\(L\) 越大，电流越难改变，像力学中的质量（“电磁惯性”）。开关闭合时，串有线圈的灯泡慢慢亮起来；断开时慢慢熄灭 <a class="src" data-s="53"></a>：</p>
 <div class="panel fig"><svg id="rlF" class="wide" viewBox="0 0 640 240" role="img" aria-label="RL 电路"></svg>
-<div class="cap">\(\varepsilon=6\,\mathrm V\)，\(R=3\,\Omega\)，\(L=0.6\,\mathrm H\)。闭合开关后电流按 \(i=\dfrac{\varepsilon}{R}(1-e^{-t/\tau})\) 增长，时间常量 \(\tau=L/R=0.2\,\mathrm s\)，最终 2 A。刚闭合时电流为零、增长最快，自感电动势等于电源电动势 6 V。</div></div>
+<div class="cap">\(\varepsilon=6\,\mathrm V\)，\(R=3\,\Omega\)，\(L=0.6\,\mathrm H\)。闭合开关后电流按 \(i=\dfrac{\varepsilon}{R}(1-e^{-t/\tau})\) 增长，时间常量 \(\tau=L/R=0.2\,\mathrm s\)，最终 \(2\,\mathrm{A}\)。刚闭合时电流为零、增长最快，自感电动势等于电源电动势 \(6\,\mathrm{V}\)。</div></div>
 <p><b>长直螺线管的自感</b> <a class="src" data-s="54"></a> <a class="src" data-s="55"></a>：长 \(l\)、截面积 \(S\)、总匝数 \(N\)，\(n=N/l\)，体积 \(V=Sl\)：</p>
 <div class="formula boxed">\[ L=\mu n^2V=\frac{\mu N^2S}{l} \]</div>
 <details class="deriv"><summary>推导过程：螺线管的自感</summary>
-<div class="fig"><svg id="dvL" class="wide" viewBox="0 0 640 200" role="img" aria-label="螺线管自感"></svg><div class="cap">数值示例：\(N=1000\)，\(l=0.5\,\mathrm m\)，半径 2 cm，空心。</div></div>
+<div class="fig"><svg id="dvL" class="wide" viewBox="0 0 640 200" role="img" aria-label="螺线管自感"></svg><div class="cap">数值示例：\(N=1000\)，\(l=0.5\,\mathrm m\)，半径 \(2\,\mathrm{cm}\)，空心。</div></div>
 <div class="step"><b>①</b><div>管内 \(B=\mu nI\)，每匝磁通量 \(\Phi=BS=\mu nIS\)。</div></div>
 <div class="step"><b>②</b><div>磁通链 \(\Psi=N\Phi=\mu nNSI\)，\(L=\dfrac\Psi I=\mu nNS=\mu n^2(lS)=\mu n^2V\)。</div></div>
 <div class="step"><b>③</b><div>数值：\(S=\pi\times0.02^2=1.26\times10^{-3}\,\mathrm{m^2}\)，\(L=\dfrac{4\pi\times10^{-7}\times10^6\times1.26\times10^{-3}}{0.5}=3.2\times10^{-3}\,\mathrm H\)。\(L\) 只由几何形状、匝数和介质决定，与电流无关。</div></div>
@@ -202,7 +202,7 @@
 <div class="reveal">
 <div class="rs"><b>顺接：</b>每个线圈中，自感电动势和互感电动势同向：\(\varepsilon=-L_1\dfrac{\mathrm dI}{\mathrm dt}-M\dfrac{\mathrm dI}{\mathrm dt}-L_2\dfrac{\mathrm dI}{\mathrm dt}-M\dfrac{\mathrm dI}{\mathrm dt}\)，\(L=L_1+L_2+2M\)。</div>
 <div class="rs"><b>反接：</b>互感电动势与自感电动势反向，\(L=L_1+L_2-2M\)。</div>
-<div class="rs"><b>课件填空（S71）：</b>两个完全相同、紧密绕在同一圆柱面上的线圈，各自 \(L=0.05\,\mathrm H\)，全耦合 \(M=\sqrt{L_1L_2}=0.05\,\mathrm H\)：顺接 \(0.05+0.05+0.1=0.2\,\mathrm H\)；反接 \(0\)；两线圈并联（a、b 相连，a′、b′ 相连）后等效自感仍为 0.05 H <a class="src" data-s="71"></a>。</div>
+<div class="rs"><b>课件填空（S71）：</b>两个完全相同、紧密绕在同一圆柱面上的线圈，各自 \(L=0.05\,\mathrm H\)，全耦合 \(M=\sqrt{L_1L_2}=0.05\,\mathrm H\)：顺接 \(0.05+0.05+0.1=0.2\,\mathrm H\)；反接 \(0\)；两线圈并联（\(a\)、\(b\) 相连，\(a'\)、\(b'\) 相连）后等效自感仍为 \(0.05\,\mathrm{H}\) <a class="src" data-s="71"></a>。</div>
 <div class="rs"><b>应用：</b>标准电阻要求无自感，就把电阻丝对折成双线并排绕制，两股电流方向相反，回路包围的面积几乎为零 <a class="src" data-s="72"></a>。</div>
 </div>
 </div>
@@ -281,7 +281,7 @@
 <div class="ex">
 <div class="exh"><span class="tag">作业 3-1</span>两线圈之间的互通量</div>
 <p>面积为 \(S\) 和 \(2S\) 的两圆线圈 1、2 共轴放置，线圈 1 中通有电流 \(I\)，线圈 2 中通有电流 \(2I\)。线圈 1 的电流在线圈 2 中产生的磁通量为 \(\Phi_{21}\)，线圈 2 的电流在线圈 1 中产生的磁通量为 \(\Phi_{12}\)，则（　）。</p>
-<div class="q" data-a="1"><div class="opts"><button>(A) Φ₂₁ = 2Φ₁₂</button><button>(B) Φ₂₁ = Φ₁₂/2</button><button>(C) Φ₂₁ = Φ₁₂</button><button>(D) Φ₂₁ &gt; Φ₁₂</button></div></div>
+<div class="q" data-a="1"><div class="opts"><button>(A) \(\Phi_{21}=2\Phi_{12}\)</button><button>(B) \(\Phi_{21}=\Phi_{12}/2\)</button><button>(C) \(\Phi_{21}=\Phi_{12}\)</button><button>(D) \(\Phi_{21}>\Phi_{12}\)</button></div></div>
 <details class="figfold"><summary>配图：同一个 \(M\)（含解答数值）</summary><div class="fig"><svg id="h3_1" class="wide" viewBox="0 0 640 210" role="img" aria-label="作业3-1"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>互感相同：</b>\(\Phi_{21}=MI\)，\(\Phi_{12}=M\cdot2I\)。不必知道 \(M\) 是多少。</div>
@@ -296,36 +296,36 @@
 <details class="figfold"><summary>配图：\(I\)–\(t\) 与 \(\varepsilon\)–\(t\)（含解答数值）</summary><div class="fig"><svg id="h3_2" class="wide" viewBox="0 0 640 250" role="img" aria-label="作业3-2"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>每段斜率恒定：</b>\(\varepsilon_L=-L\dfrac{\mathrm dI}{\mathrm dt}\)，\(\dfrac{\mathrm dI}{\mathrm dt}\) 在每一段是常数，所以 \(\varepsilon\) 是方波。</div>
-<div class="rs"><b>符号：</b>电流上升段 \(\mathrm dI/\mathrm dt\gt0\)，\(\varepsilon\lt0\)；下降段 \(\varepsilon\gt0\)。先负后正，选 <b>D</b>。数值：\(L=0.1\,\mathrm H\)，电流在 5 ms 内从 0 升到 1 A，斜率 200 A/s，\(\varepsilon=\mp20\,\mathrm V\)。</div>
+<div class="rs"><b>符号：</b>电流上升段 \(\mathrm dI/\mathrm dt\gt0\)，\(\varepsilon\lt0\)；下降段 \(\varepsilon\gt0\)。先负后正，选 <b>D</b>。数值：\(L=0.1\,\mathrm H\)，电流在 \(5\,\mathrm{ms}\) 内从 0 升到 \(1\,\mathrm{A}\)，斜率 \(200\,\mathrm{A/s}\)，\(\varepsilon=\mp20\,\mathrm V\)。</div>
 </div>
 </div>
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 3-3</span>直导线与弯导线中的感生电动势</div>
-<p>圆柱形空间内有磁感应强度为 \(\vec B\) 的均匀磁场，\(B\) 以速率 \(\mathrm dB/\mathrm dt\) 变化。磁场中有 A、B 两点，其间可放直导线 \(\overline{AB}\) 和弯曲的导线 \(\overset\frown{AB}\)，则（　）。</p>
-<div class="q" data-a="3"><div class="opts"><button>(A) 电动势只在直导线 AB 中产生</button><button>(B) 电动势只在弯导线 AB 中产生</button><button>(C) 两者中都产生，且大小相等</button><button>(D) 直导线中的电动势小于弯导线中的电动势</button></div></div>
+<p>圆柱形空间内有磁感应强度为 \(\vec B\) 的均匀磁场，\(B\) 以速率 \(\mathrm dB/\mathrm dt\) 变化。磁场中有 \(A\)、\(B\) 两点，其间可放直导线 \(\overline{AB}\) 和弯曲的导线 \(\overset\frown{AB}\)，则（　）。</p>
+<div class="q" data-a="3"><div class="opts"><button>(A) 电动势只在直导线 \(AB\) 中产生</button><button>(B) 电动势只在弯导线 \(AB\) 中产生</button><button>(C) 两者中都产生，且大小相等</button><button>(D) 直导线中的电动势小于弯导线中的电动势</button></div></div>
 <details class="figfold"><summary>配图：补两条半径构成回路（含解答数值）</summary><div class="fig"><svg id="h3_3" class="wide" viewBox="0 0 640 240" role="img" aria-label="作业3-3"></svg></div></details>
 <div class="reveal">
-<div class="rs"><b>补回路：</b>连 OA、OB。半径方向与涡旋电场垂直，\(\varepsilon_{OA}=\varepsilon_{BO}=0\)，所以 \(|\varepsilon_{AB}|=S\dfrac{\mathrm dB}{\mathrm dt}\)，\(S\) 是 OA、OB 和导线围成的面积。</div>
+<div class="rs"><b>补回路：</b>连 \(OA\)、\(OB\)。半径方向与涡旋电场垂直，\(\varepsilon_{OA}=\varepsilon_{BO}=0\)，所以 \(|\varepsilon_{AB}|=S\dfrac{\mathrm dB}{\mathrm dt}\)，\(S\) 是 \(OA\)、\(OB\) 和导线围成的面积。</div>
 <div class="rs"><b>比较面积：</b>直导线围成三角形，弯导线围成的面积多了一块弓形：\(S_\triangle\lt S_{\text{弯}}\)，选 <b>D</b>。数值：\(R=0.1\,\mathrm m\)，\(\angle AOB=120°\)，弯导线沿圆弧，\(\mathrm dB/\mathrm dt=1\,\mathrm{T/s}\)：直 \(4.3\,\mathrm{mV}\)，弯 \(10.5\,\mathrm{mV}\)。</div>
 </div>
 </div>
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 3-4</span>绕直角边转动的三角形框架</div>
-<p>直角三角形金属框架 abc 放在匀强磁场中，\(\vec B\) 平行于 ab 边，bc 长为 \(l\)。框架绕 ab 边以角速度 \(\omega\) 转动时，回路中的感应电动势 \(\varepsilon\) 和 a、c 两点间的电势差 \(U_a-U_c\) 为（　）。</p>
-<div class="q" data-a="1"><div class="opts"><button>(A) ε = 0，Ua − Uc = Bωl²/2</button><button>(B) ε = 0，Ua − Uc = −Bωl²/2</button><button>(C) ε = Bωl²，Ua − Uc = Bωl²/2</button><button>(D) ε = Bωl²，Ua − Uc = −Bωl²/2</button></div></div>
-<details class="figfold"><summary>配图：bc 边切割磁感应线（含解答数值）</summary><div class="fig"><svg id="h3_4" class="wide" viewBox="0 0 640 240" role="img" aria-label="作业3-4"></svg></div></details>
+<p>直角三角形金属框架 \(abc\) 放在匀强磁场中，\(\vec B\) 平行于 \(ab\) 边，\(bc\) 长为 \(l\)。框架绕 \(ab\) 边以角速度 \(\omega\) 转动时，回路中的感应电动势 \(\varepsilon\) 和 \(a\)、\(c\) 两点间的电势差 \(U_a-U_c\) 为（　）。</p>
+<div class="q" data-a="1"><div class="opts"><button>(A) \(\varepsilon=0\)，\(U_a-U_c=\tfrac12B\omega l^2\)</button><button>(B) \(\varepsilon=0\)，\(U_a-U_c=-\tfrac12B\omega l^2\)</button><button>(C) \(\varepsilon=B\omega l^2\)，\(U_a-U_c=\tfrac12B\omega l^2\)</button><button>(D) \(\varepsilon=B\omega l^2\)，\(U_a-U_c=-\tfrac12B\omega l^2\)</button></div></div>
+<details class="figfold"><summary>配图：\(bc\) 边切割磁感应线（含解答数值）</summary><div class="fig"><svg id="h3_4" class="wide" viewBox="0 0 640 240" role="img" aria-label="作业3-4"></svg></div></details>
 <div class="reveal">
-<div class="rs"><b>回路：</b>\(\vec B\) 平行于转轴 ab，线圈平面始终与 \(\vec B\) 平行，磁通量恒为零，\(\varepsilon_{abca}=0\)。</div>
-<div class="rs"><b>bc 边：</b>bc 垂直于转轴，像例 12-2 的转动铜棒：\(|\varepsilon_{bc}|=\frac12B\omega l^2\)。ab 不动，\(U_a=U_b\)。ac 的电动势与 bc 等大，回路总和为零。</div>
+<div class="rs"><b>回路：</b>\(\vec B\) 平行于转轴 \(ab\)，线圈平面始终与 \(\vec B\) 平行，磁通量恒为零，\(\varepsilon_{abca}=0\)。</div>
+<div class="rs"><b>\(bc\) 边：</b>\(bc\) 垂直于转轴，像例 12-2 的转动铜棒：\(|\varepsilon_{bc}|=\frac12B\omega l^2\)。\(ab\) 不动，\(U_a=U_b\)。\(ac\) 的电动势与 \(bc\) 等大，回路总和为零。</div>
 <div class="rs"><b>符号：</b>\(U_a-U_c=U_b-U_c=-\displaystyle\int_b^c(\vec v\times\vec B)\cdot\mathrm d\vec l=-\int_0^l\omega lB\,\mathrm dl=-\frac12B\omega l^2\)，选 <b>B</b>。数值：\(B=0.5\,\mathrm T\)，\(\omega=100\,\mathrm{rad/s}\)，\(l=0.1\,\mathrm m\)：\(-0.25\,\mathrm V\)。</div>
 </div>
 </div>
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 3-5</span>同心双圆回路中的感应电流方向</div>
-<p>用导线围成的回路由两个以 O 为圆心、半径不同的同心圆组成，在一处用导线沿半径方向相连，放在轴线通过 O 点的圆柱形均匀磁场中，回路平面垂直于柱轴。磁场垂直纸面向里，大小随时间减小，判断感应电流的流向（参考答案选 B 图）。</p>
+<p>用导线围成的回路由两个以 \(O\) 为圆心、半径不同的同心圆组成，在一处用导线沿半径方向相连，放在轴线通过 \(O\) 点的圆柱形均匀磁场中，回路平面垂直于柱轴。磁场垂直纸面向里，大小随时间减小，判断感应电流的流向（参考答案选 B 图）。</p>
 <details class="figfold"><summary>配图：正确的流向（含解答数值）</summary><div class="fig"><svg id="h3_5" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业3-5"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>涡旋电场方向：</b>\(\vec B\) 向里且减小，\(\mathrm d\vec B/\mathrm dt\) 向外；感生电场与 \(\mathrm d\vec B/\mathrm dt\) 成左手螺旋，即沿圆周<b>顺时针</b>（感应电流的磁场向里，补偿减少）。</div>
@@ -336,8 +336,8 @@
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 3-6</span>同一根棒在两个位置的感生电动势</div>
-<p>圆柱形空间内有均匀磁场 \(\vec B\)，大小以 \(\mathrm dB/\mathrm dt\) 变化。长度为 \(l_0\) 的金属棒先后放在磁场中两个不同位置 1（ab，离圆心近）和 2（a′b′，离圆心远），则两个位置棒内感应电动势的大小关系为（　）。</p>
-<div class="q" data-a="1"><div class="opts"><button>(A) ε₂ = ε₁ ≠ 0</button><button>(B) ε₂ &gt; ε₁</button><button>(C) ε₂ &lt; ε₁</button><button>(D) ε₂ = ε₁ = 0</button></div></div>
+<p>圆柱形空间内有均匀磁场 \(\vec B\)，大小以 \(\mathrm dB/\mathrm dt\) 变化。长度为 \(l_0\) 的金属棒先后放在磁场中两个不同位置 1（\(ab\)，离圆心近）和 2（\(a'b'\)，离圆心远），则两个位置棒内感应电动势的大小关系为（　）。</p>
+<div class="q" data-a="1"><div class="opts"><button>(A) \(\varepsilon_2=\varepsilon_1\neq0\)</button><button>(B) \(\varepsilon_2>\varepsilon_1\)</button><button>(C) \(\varepsilon_2<\varepsilon_1\)</button><button>(D) \(\varepsilon_2=\varepsilon_1=0\)</button></div></div>
 <details class="figfold"><summary>配图：底一样长，高不同（含解答数值）</summary><div class="fig"><svg id="h3_6" class="wide" viewBox="0 0 640 240" role="img" aria-label="作业3-6"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>例 12-5 的结论：</b>\(|\varepsilon|=\frac12l_0h\dfrac{\mathrm dB}{\mathrm dt}\)，\(h\) 是圆心到棒的距离。</div>
@@ -347,7 +347,7 @@
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 3-7</span>由自感电动势求自感</div>
-<p>自感线圈中，电流在 0.002 s 内均匀地由 10 A 增加到 12 A，此过程中线圈内自感电动势为 400 V，则线圈的自感系数 \(L=\) ______。</p>
+<p>自感线圈中，电流在 \(0.002\,\mathrm{s}\) 内均匀地由 \(10\,\mathrm{A}\) 增加到 \(12\,\mathrm{A}\)，此过程中线圈内自感电动势为 \(400\,\mathrm{V}\)，则线圈的自感系数 \(L=\) ______。</p>
 <details class="figfold"><summary>配图：电流线性增加（含解答数值）</summary><div class="fig"><svg id="h3_7" class="wide" viewBox="0 0 640 210" role="img" aria-label="作业3-7"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>斜率：</b>\(\dfrac{\mathrm dI}{\mathrm dt}=\dfrac{12-10}{0.002}=1000\,\mathrm{A/s}\)。</div>
@@ -357,10 +357,10 @@
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 3-8</span>平移的半圆环</div>
-<p>载有恒定电流 \(I\) 的长直导线旁有一半圆环导线 cd，半径为 \(R\)，环面与直导线垂直，半圆环两端点连线的延长线与直导线相交，圆心到导线的距离为 \(a\)。当半圆环以速度 \(v\) 沿平行于直导线的方向平移时，半圆环上的感应电动势大小为 ______。</p>
+<p>载有恒定电流 \(I\) 的长直导线旁有一半圆环导线 \(cd\)，半径为 \(R\)，环面与直导线垂直，半圆环两端点连线的延长线与直导线相交，圆心到导线的距离为 \(a\)。当半圆环以速度 \(v\) 沿平行于直导线的方向平移时，半圆环上的感应电动势大小为 ______。</p>
 <details class="figfold"><summary>配图：俯视（沿导线方向看）（含解答数值）</summary><div class="fig"><svg id="h3_8" class="wide" viewBox="0 0 640 230" role="img" aria-label="作业3-8"></svg></div></details>
 <div class="reveal">
-<div class="rs"><b>换成直径：</b>半圆环与直径 cd 构成闭合回路，平移时磁通量（磁感应线平行于这个平面）始终为零，回路总电动势为零，所以 \(\varepsilon_{\text{半圆}}=\varepsilon_{\text{直径}}\)。</div>
+<div class="rs"><b>换成直径：</b>半圆环与直径 \(cd\) 构成闭合回路，平移时磁通量（磁感应线平行于这个平面）始终为零，回路总电动势为零，所以 \(\varepsilon_{\text{半圆}}=\varepsilon_{\text{直径}}\)。</div>
 <div class="rs"><b>直径上积分：</b>\(\vec v\) 平行于导线，\(\vec B\) 沿以导线为心的圆周切向，\(\vec v\times\vec B\) 沿径向（沿直径）：\(\varepsilon=\displaystyle\int_{a-R}^{a+R}v\frac{\mu_0I}{2\pi r}\mathrm dr=\frac{\mu_0Iv}{2\pi}\ln\frac{a+R}{a-R}\)。</div>
 <div class="rs"><b>数值：</b>\(I=10\,\mathrm A\)，\(v=2\,\mathrm{m/s}\)，\(a=0.2\,\mathrm m\)，\(R=0.1\,\mathrm m\)：\(\varepsilon=4\times10^{-6}\ln3=4.4\times10^{-6}\,\mathrm V\)。</div>
 </div>
@@ -368,11 +368,11 @@
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 3-9</span>自由下落的导线</div>
-<p>长度为 \(l\) 的直导线 MN 水平放置在载流为 \(I\) 的竖直长导线旁，与竖直导线共面，M 端距导线 \(a\)，从静止开始自由下落。则 \(t\) 秒末导线两端的电势差 \(U_M-U_N=\) ______。</p>
+<p>长度为 \(l\) 的直导线 \(MN\) 水平放置在载流为 \(I\) 的竖直长导线旁，与竖直导线共面，\(M\) 端距导线 \(a\)，从静止开始自由下落。则 \(t\) 秒末导线两端的电势差 \(U_M-U_N=\) ______。</p>
 <details class="figfold"><summary>配图：下落速度 \(v=gt\)（含解答数值）</summary><div class="fig"><svg id="h3_9" class="wide" viewBox="0 0 640 230" role="img" aria-label="作业3-9"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>磁场：</b>导线右侧 \(B=\dfrac{\mu_0I}{2\pi x}\)，垂直纸面向里。速度 \(v=gt\) 向下。</div>
-<div class="rs"><b>方向：</b>\(\vec v\)（向下）\(\times\vec B\)（向里）\(=\) 指向 \(+x\)（向右），电动势从 M 指向 N，N 端电势高。</div>
+<div class="rs"><b>方向：</b>\(\vec v\)（向下）\(\times\vec B\)（向里）\(=\) 指向 \(+x\)（向右），电动势从 \(M\) 指向 \(N\)，\(N\) 端电势高。</div>
 <div class="rs"><b>大小：</b>\(\varepsilon_{MN}=\displaystyle\int_a^{a+l}\frac{gt\mu_0I}{2\pi x}\mathrm dx=\frac{\mu_0Igt}{2\pi}\ln\frac{a+l}{a}\)，\(U_M-U_N=-\dfrac{\mu_0Igt}{2\pi}\ln\dfrac{a+l}{a}\)。数值：\(I=10\,\mathrm A\)，\(a=0.1\,\mathrm m\)，\(l=0.2\,\mathrm m\)，\(t=0.5\,\mathrm s\)：\(-1.1\times10^{-5}\,\mathrm V\)。</div>
 </div>
 </div>
@@ -411,43 +411,43 @@
 </div>
 
 <div class="ex">
-<div class="exh"><span class="tag">作业 3-13</span>长直导线旁运动的 N 匝矩形线圈</div>
-<p>长直导线通有电流 \(I\)，与其相距 \(d\) 处有一 \(N\) 匝矩形线圈 ABCD（AB = CD = \(a\) 为水平边，DA = BC = \(l\) 与导线平行）。线圈以速度 \(v\) 沿垂直于长直导线的方向向右运动，求：（1）图示位置时线圈中的感应电动势；（2）若线圈不动，而长导线通有交变电流 \(I=5\sin100\pi t\ (\mathrm A)\)，线圈中的感应电动势。</p>
+<div class="exh"><span class="tag">作业 3-13</span>长直导线旁运动的 \(N\) 匝矩形线圈</div>
+<p>长直导线通有电流 \(I\)，与其相距 \(d\) 处有一 \(N\) 匝矩形线圈 \(ABCD\)（\(AB = CD\) = \(a\) 为水平边，\(DA = BC\) = \(l\) 与导线平行）。线圈以速度 \(v\) 沿垂直于长直导线的方向向右运动，求：（1）图示位置时线圈中的感应电动势；（2）若线圈不动，而长导线通有交变电流 \(I=5\sin100\pi t\ (\mathrm A)\)，线圈中的感应电动势。</p>
 <details class="figfold"><summary>配图：两条竖边都在切割（含解答数值）</summary><div class="fig"><svg id="h3_13" class="wide" viewBox="0 0 640 240" role="img" aria-label="作业3-13"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>(1) 法拉第法：</b>左边距导线 \(x\) 时 \(\Phi=\dfrac{\mu_0Il}{2\pi}\ln\dfrac{x+a}{x}\)，\(\varepsilon=-N\dfrac{\mathrm d\Phi}{\mathrm dt}=N\dfrac{\mu_0Il}{2\pi}\cdot\dfrac{a}{x(x+a)}v\)；\(x=d\)：\(\varepsilon=\dfrac{N\mu_0Ilav}{2\pi d(d+a)}\)，沿顺时针 ABCDA。</div>
-<div class="rs"><b>(1) 动生法验证：</b>AB、CD 两边 \(\vec v\times\vec B\) 与边垂直，不贡献。DA 边 \(\varepsilon=vB(d)l\)，BC 边 \(vB(d+a)l\)，两者在回路中方向相反，相减得 \(\dfrac{N\mu_0Ilv}{2\pi}\left(\dfrac1d-\dfrac1{d+a}\right)\)，相同。</div>
+<div class="rs"><b>(1) 动生法验证：</b>\(AB\)、\(CD\) 两边 \(\vec v\times\vec B\) 与边垂直，不贡献。\(DA\) 边 \(\varepsilon=vB(d)l\)，\(BC\) 边 \(vB(d+a)l\)，两者在回路中方向相反，相减得 \(\dfrac{N\mu_0Ilv}{2\pi}\left(\dfrac1d-\dfrac1{d+a}\right)\)，相同。</div>
 <div class="rs"><b>(2) 线圈不动：</b>\(\Phi=\dfrac{\mu_0Il}{2\pi}\ln\dfrac{d+a}{d}\)，\(I=I_0\sin\omega t\)：\(\varepsilon=-\dfrac{N\mu_0I_0l\omega}{2\pi}\ln\dfrac{d+a}{d}\cos\omega t=-250N\mu_0l\ln\dfrac{d+a}{d}\cos100\pi t\)。</div>
 <div class="rs"><b>数值：</b>\(N=100\)，\(l=0.2\,\mathrm m\)，\(a=d=0.1\,\mathrm m\)；(1) \(I=5\,\mathrm A\)，\(v=2\,\mathrm{m/s}\)：\(2.0\times10^{-4}\,\mathrm V\)；(2) 振幅 \(4.4\times10^{-3}\,\mathrm V\)。</div>
 </div>
 </div>
 
 <div class="ex">
-<div class="exh"><span class="tag">作业 3-14</span>螺线管中跨出边界的导线 ac</div>
-<p>半径为 \(R\) 的长直螺线管中，均匀磁场随时间均匀增大（\(\mathrm dB/\mathrm dt\gt0\)，垂直纸面向里）。直导线 ac 中 ab 段是管内的一条弦，bc 段在管外，\(ab=bc=R\)，求导线 ac 上的感应电动势。</p>
+<div class="exh"><span class="tag">作业 3-14</span>螺线管中跨出边界的导线 \(ac\)</div>
+<p>半径为 \(R\) 的长直螺线管中，均匀磁场随时间均匀增大（\(\mathrm dB/\mathrm dt\gt0\)，垂直纸面向里）。直导线 \(ac\) 中 \(ab\) 段是管内的一条弦，\(bc\) 段在管外，\(ab=bc=R\)，求导线 \(ac\) 上的感应电动势。</p>
 <details class="figfold"><summary>配图：三角形加扇形（含解答数值）</summary><div class="fig"><svg id="h3_14" class="wide" viewBox="0 0 640 260" role="img" aria-label="作业3-14"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>补回路：</b>连 Oa、Oc，构成闭合回路 OacO。Oa、Oc 沿半径，\(\varepsilon_{Oa}=\varepsilon_{cO}=0\)，所以 \(\varepsilon_{ac}=\varepsilon_{\text{回路}}\)。</div>
-<div class="rs"><b>有磁场的面积：</b>回路 Oac 中只有管内部分有磁场：三角形 Oab（边长都是 \(R\) 的正三角形，面积 \(\frac{\sqrt3}{4}R^2\)），加上扇形 Obd（Oc 与圆交于 d，\(\angle bOd=30°\)，面积 \(\frac{1}{12}\pi R^2\)）。</div>
-<div class="rs"><b>结果：</b>\(\varepsilon_{ac}=\dfrac{\mathrm dB}{\mathrm dt}\left(\dfrac{\sqrt3R^2}{4}+\dfrac{\pi R^2}{12}\right)\)，方向由 a 指向 c。数值：\(R=0.1\,\mathrm m\)，\(\mathrm dB/\mathrm dt=1\,\mathrm{T/s}\)：\(4.33+2.62=6.9\,\mathrm{mV}\)。</div>
+<div class="rs"><b>有磁场的面积：</b>回路 Oac 中只有管内部分有磁场：三角形 Oab（边长都是 \(R\) 的正三角形，面积 \(\frac{\sqrt3}{4}R^2\)），加上扇形 Obd（Oc 与圆交于 \(d\)，\(\angle bOd=30°\)，面积 \(\frac{1}{12}\pi R^2\)）。</div>
+<div class="rs"><b>结果：</b>\(\varepsilon_{ac}=\dfrac{\mathrm dB}{\mathrm dt}\left(\dfrac{\sqrt3R^2}{4}+\dfrac{\pi R^2}{12}\right)\)，方向由 \(a\) 指向 \(c\)。数值：\(R=0.1\,\mathrm m\)，\(\mathrm dB/\mathrm dt=1\,\mathrm{T/s}\)：\(4.33+2.62=6.9\,\mathrm{mV}\)。</div>
 </div>
 </div>
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 3-15</span>平移的直角三角形线圈</div>
-<p>无限长直导线通以电流 \(I\)。与之共面的直角三角形线圈 ABC，AC 边长 \(b\) 与导线平行，BC 边长 \(a\) 与导线垂直。线圈以垂直导线方向的速度 \(\vec v\) 向右平移，当 B 点与长直导线距离为 \(d\) 时，求线圈 ABC 内的感应电动势大小和方向。</p>
+<p>无限长直导线通以电流 \(I\)。与之共面的直角三角形线圈 \(ABC\)，\(AC\) 边长 \(b\) 与导线平行，\(BC\) 边长 \(a\) 与导线垂直。线圈以垂直导线方向的速度 \(\vec v\) 向右平移，当 \(B\) 点与长直导线距离为 \(d\) 时，求线圈 \(ABC\) 内的感应电动势大小和方向。</p>
 <details class="figfold"><summary>配图：斜边上的面元（含解答数值）</summary><div class="fig"><svg id="h3_15" class="wide" viewBox="0 0 640 250" role="img" aria-label="作业3-15"></svg></div></details>
 <div class="reveal">
-<div class="rs"><b>磁通量：</b>B 距导线 \(x\)。距导线 \(r\) 处竖直细条高 \(\dfrac ba(r-x)\)：\(\Phi=\displaystyle\int_x^{x+a}\frac{\mu_0I}{2\pi r}\frac ba(r-x)\mathrm dr=\frac{\mu_0Ib}{2\pi}-\frac{\mu_0Ib}{2\pi a}x\ln\frac{x+a}{x}\)。</div>
-<div class="rs"><b>求导：</b>\(\varepsilon=-\dfrac{\mathrm d\Phi}{\mathrm dt}=\dfrac{\mu_0Ibv}{2\pi a}\ln\dfrac{x+a}{x}-\dfrac{\mu_0Ibv}{2\pi(x+a)}\)；\(x=d\)：\[\varepsilon=\frac{\mu_0Ibv}{2\pi a}\ln\frac{d+a}{d}-\frac{\mu_0Ibv}{2\pi(d+a)}\]（参考答案最后一项分母印成了 \(b+a\)，应为 \(d+a\)：它来自距导线 \(d+a\) 的 AC 边。）</div>
-<div class="rs"><b>动生法验证：</b>BC 平行于 \(\vec v\)，不贡献；AC 边 \(\varepsilon=vB(d+a)b\)；斜边 AB 上 \(\mathrm d\varepsilon=vB(r)\,\mathrm dr\cdot\dfrac ba\)。两者方向相反，结果同上。</div>
-<div class="rs"><b>方向与数值：</b>向右移动，向里的磁通量减少，感应电流顺时针（A→C→B→A）。\(I=10\,\mathrm A\)，\(v=2\,\mathrm{m/s}\)，\(a=0.2\,\mathrm m\)，\(b=d=0.1\,\mathrm m\)：\(2.20\times10^{-6}-1.33\times10^{-6}=8.6\times10^{-7}\,\mathrm V\)。</div>
+<div class="rs"><b>磁通量：</b>\(B\) 距导线 \(x\)。距导线 \(r\) 处竖直细条高 \(\dfrac ba(r-x)\)：\(\Phi=\displaystyle\int_x^{x+a}\frac{\mu_0I}{2\pi r}\frac ba(r-x)\mathrm dr=\frac{\mu_0Ib}{2\pi}-\frac{\mu_0Ib}{2\pi a}x\ln\frac{x+a}{x}\)。</div>
+<div class="rs"><b>求导：</b>\(\varepsilon=-\dfrac{\mathrm d\Phi}{\mathrm dt}=\dfrac{\mu_0Ibv}{2\pi a}\ln\dfrac{x+a}{x}-\dfrac{\mu_0Ibv}{2\pi(x+a)}\)；\(x=d\)：\[\varepsilon=\frac{\mu_0Ibv}{2\pi a}\ln\frac{d+a}{d}-\frac{\mu_0Ibv}{2\pi(d+a)}\]（参考答案最后一项分母印成了 \(b+a\)，应为 \(d+a\)：它来自距导线 \(d+a\) 的 \(AC\) 边。）</div>
+<div class="rs"><b>动生法验证：</b>\(BC\) 平行于 \(\vec v\)，不贡献；\(AC\) 边 \(\varepsilon=vB(d+a)b\)；斜边 \(AB\) 上 \(\mathrm d\varepsilon=vB(r)\,\mathrm dr\cdot\dfrac ba\)。两者方向相反，结果同上。</div>
+<div class="rs"><b>方向与数值：</b>向右移动，向里的磁通量减少，感应电流顺时针（\(A\to C\to B\to A\)）。\(I=10\,\mathrm A\)，\(v=2\,\mathrm{m/s}\)，\(a=0.2\,\mathrm m\)，\(b=d=0.1\,\mathrm m\)：\(2.20\times10^{-6}-1.33\times10^{-6}=8.6\times10^{-7}\,\mathrm V\)。</div>
 </div>
 </div>
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 3-16</span>斜导轨上下滑的导线的收尾速度</div>
-<p>很长的 U 形导轨与水平面成 \(\theta\) 角，裸导线 ab 可在导轨上无摩擦地下滑，导轨位于竖直向上的匀强磁场 \(\vec B\) 中。ab 质量为 \(m\)、电阻为 \(R\)、长度为 \(l\)，导轨电阻不计，求 ab 匀速下滑时的收尾速度 \(v_m\)。</p>
+<p>很长的 U 形导轨与水平面成 \(\theta\) 角，裸导线 \(ab\) 可在导轨上无摩擦地下滑，导轨位于竖直向上的匀强磁场 \(\vec B\) 中。\(ab\) 质量为 \(m\)、电阻为 \(R\)、长度为 \(l\)，导轨电阻不计，求 \(ab\) 匀速下滑时的收尾速度 \(v_m\)。</p>
 <details class="figfold"><summary>配图：侧视受力（含解答数值）</summary><div class="fig"><svg id="h3_16" class="wide" viewBox="0 0 640 250" role="img" aria-label="作业3-16"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>电动势：</b>\(\vec v\) 沿斜面向下，与竖直的 \(\vec B\) 夹角 \(90°+\theta\)，有效切割速度 \(v\cos\theta\)：\(\varepsilon=Blv\cos\theta\)，\(i=\dfrac{Blv\cos\theta}{R}\)。</div>
@@ -465,25 +465,25 @@
 <details class="figfold"><summary>配图：间距越大，回路面积越大（含解答数值）</summary><div class="fig"><svg id="h4_1" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业4-1"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>自感变大：</b>间距增大，回路包围的面积增大，同样电流下 \(\Phi\) 增大，\(L=\Phi/I\) 增大。</div>
-<div class="rs"><b>磁能：</b>\(W_m=\frac12LI^2\)，\(I\) 不变，\(W_m\) 增大，选 <b>A</b>。数值（每米，导线半径 1 mm，忽略导线内部）：\(L\approx\dfrac{\mu_0}{\pi}\ln\dfrac a{r_0}\)，\(a\) 从 1 cm 变到 2 cm，\(L\) 从 \(0.92\) 增到 \(1.20\,\mu\mathrm H\)；\(I=10\,\mathrm A\)，\(W\) 从 \(4.6\times10^{-5}\) 增到 \(6.0\times10^{-5}\,\mathrm J\)。</div>
+<div class="rs"><b>磁能：</b>\(W_m=\frac12LI^2\)，\(I\) 不变，\(W_m\) 增大，选 <b>A</b>。数值（每米，导线半径 \(1\,\mathrm{mm}\)，忽略导线内部）：\(L\approx\dfrac{\mu_0}{\pi}\ln\dfrac a{r_0}\)，\(a\) 从 \(1\,\mathrm{cm}\) 变到 \(2\,\mathrm{cm}\)，\(L\) 从 \(0.92\) 增到 \(1.20\,\mu\mathrm H\)；\(I=10\,\mathrm A\)，\(W\) 从 \(4.6\times10^{-5}\) 增到 \(6.0\times10^{-5}\,\mathrm J\)。</div>
 </div>
 </div>
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 4-2</span>充电电容器旁两个环路上的环流</div>
 <p>平行板电容器（忽略边缘效应）充电时，沿环路 \(L_1\)（在两极板之间，所围面积小于极板面积）的磁场强度 \(\vec H\) 的环流与沿环路 \(L_2\)（套在导线上）的环流，必有（　）。</p>
-<div class="q" data-a="2"><div class="opts"><button>(A) ∮_{L1} &gt; ∮_{L2}</button><button>(B) ∮_{L1} = ∮_{L2}</button><button>(C) ∮_{L1} &lt; ∮_{L2}</button><button>(D) ∮_{L1} = 0</button></div></div>
+<div class="q" data-a="2"><div class="opts"><button>(A) \(\oint_{L_1}>\oint_{L_2}\)</button><button>(B) \(\oint_{L_1}=\oint_{L_2}\)</button><button>(C) \(\oint_{L_1}<\oint_{L_2}\)</button><button>(D) \(\oint_{L_1}=0\)</button></div></div>
 <details class="figfold"><summary>配图：\(L_1\) 只包围一部分位移电流（含解答数值）</summary><div class="fig"><svg id="h4_2" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业4-2"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>\(L_2\)：</b>包围导线中的全部传导电流 \(I\)。</div>
-<div class="rs"><b>\(L_1\)：</b>位移电流总量等于 \(I\)，在极板间均匀分布；\(L_1\) 所围面积小于极板面积，只包围其中一部分：\(I_d'=I\dfrac{S_1}{S}\lt I\)。选 <b>C</b>。数值：极板半径 5 cm，\(L_1\) 半径 2 cm，\(I=1\,\mathrm A\)：\(\oint_{L_1}=0.16\,\mathrm A\)，\(\oint_{L_2}=1\,\mathrm A\)。</div>
+<div class="rs"><b>\(L_1\)：</b>位移电流总量等于 \(I\)，在极板间均匀分布；\(L_1\) 所围面积小于极板面积，只包围其中一部分：\(I_d'=I\dfrac{S_1}{S}\lt I\)。选 <b>C</b>。数值：极板半径 \(5\,\mathrm{cm}\)，\(L_1\) 半径 \(2\,\mathrm{cm}\)，\(I=1\,\mathrm A\)：\(\oint_{L_1}=0.16\,\mathrm A\)，\(\oint_{L_2}=1\,\mathrm A\)。</div>
 </div>
 </div>
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 4-3</span>直导线旁的磁能密度</div>
 <p>真空中一根无限长直细导线上通电流 \(I\)，则距导线垂直距离为 \(a\) 的空间某点处的磁能密度为（　）。</p>
-<div class="q" data-a="1"><div class="opts"><button>(A) ½μ₀(μ₀I/2πa)²</button><button>(B) (1/2μ₀)(μ₀I/2πa)²</button><button>(C) ½(2πa/μ₀I)²</button><button>(D) (1/2μ₀)(μ₀I/2a)²</button></div></div>
+<div class="q" data-a="1"><div class="opts"><button>(A) \(\dfrac12\mu_0\Big(\dfrac{\mu_0I}{2\pi a}\Big)^2\)</button><button>(B) \(\dfrac1{2\mu_0}\Big(\dfrac{\mu_0I}{2\pi a}\Big)^2\)</button><button>(C) \(\dfrac12\Big(\dfrac{2\pi a}{\mu_0I}\Big)^2\)</button><button>(D) \(\dfrac1{2\mu_0}\Big(\dfrac{\mu_0I}{2a}\Big)^2\)</button></div></div>
 <details class="figfold"><summary>配图：\(w=B^2/(2\mu_0)\)（含解答数值）</summary><div class="fig"><svg id="h4_3" class="wide" viewBox="0 0 640 200" role="img" aria-label="作业4-3"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>磁场：</b>\(B=\dfrac{\mu_0I}{2\pi a}\)。</div>
@@ -494,7 +494,7 @@
 <div class="ex">
 <div class="exh"><span class="tag">作业 4-4</span>两只螺线管的自感与磁能之比</div>
 <p>两个长直密绕螺线管长度及匝数均相同，半径分别为 \(r_1, r_2\)，管内充满均匀介质，磁导率分别为 \(\mu_1, \mu_2\)。设 \(r_1:r_2=1:2\)，\(\mu_1:\mu_2=2:1\)，两只螺线管串联在电路中通电稳定后，其自感之比 \(L_1:L_2\) 与磁能之比 \(W_{m1}:W_{m2}\) 分别为（　）。</p>
-<div class="q" data-a="2"><div class="opts"><button>(A) 1∶1，1∶1</button><button>(B) 1∶2，1∶1</button><button>(C) 1∶2，1∶2</button><button>(D) 2∶1，2∶1</button></div></div>
+<div class="q" data-a="2"><div class="opts"><button>(A) \(1:1\)，\(1:1\)</button><button>(B) \(1:2\)，\(1:1\)</button><button>(C) \(1:2\)，\(1:2\)</button><button>(D) \(2:1\)，\(2:1\)</button></div></div>
 <details class="figfold"><summary>配图：\(L=\mu n^2V\)（含解答数值）</summary><div class="fig"><svg id="h4_4" class="wide" viewBox="0 0 640 220" role="img" aria-label="作业4-4"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>自感：</b>长度、匝数相同，\(n\) 相同；\(V\propto r^2\)。\(\dfrac{L_1}{L_2}=\dfrac{\mu_1r_1^2}{\mu_2r_2^2}=\dfrac{2\times1}{1\times4}=\dfrac12\)。</div>
@@ -546,11 +546,11 @@
 
 <div class="ex">
 <div class="exh"><span class="tag">作业 4-9</span>圆柱内均匀增大的电场</div>
-<p>圆柱体横截面内有一均匀电场 \(\vec E\)，方向垂直纸面向里，大小随时间线性增加，P 为柱体内与轴线相距 \(r\) 的一点。则（1）P 点位移电流密度的方向为 ______；（2）P 点感生磁场的方向为 ______。</p>
+<p>圆柱体横截面内有一均匀电场 \(\vec E\)，方向垂直纸面向里，大小随时间线性增加，\(P\) 为柱体内与轴线相距 \(r\) 的一点。则（1）\(P\) 点位移电流密度的方向为 ______；（2）\(P\) 点感生磁场的方向为 ______。</p>
 <details class="figfold"><summary>配图：位移电流向里，磁场顺时针（含解答数值）</summary><div class="fig"><svg id="h4_9" class="wide" viewBox="0 0 640 230" role="img" aria-label="作业4-9"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>(1)</b> \(\vec j_d=\varepsilon_0\dfrac{\mathrm d\vec E}{\mathrm dt}\)，\(E\) 增大，\(\mathrm d\vec E/\mathrm dt\) 与 \(\vec E\) 同向：<b>垂直纸面向里</b>。</div>
-<div class="rs"><b>(2)</b> 位移电流向里，磁感应线与它成右手螺旋，沿顺时针；P 在 O 的右侧，顺时针切向<b>垂直于 OP 向下</b>。数值：\(\mathrm dE/\mathrm dt=10^{12}\,\mathrm{V/(m\cdot s)}\)，\(r=5\,\mathrm{cm}\)：\(B=\dfrac{\mu_0\varepsilon_0r}{2}\dfrac{\mathrm dE}{\mathrm dt}=2.8\times10^{-7}\,\mathrm T\)。</div>
+<div class="rs"><b>(2)</b> 位移电流向里，磁感应线与它成右手螺旋，沿顺时针；\(P\) 在 \(O\) 的右侧，顺时针切向<b>垂直于 \(OP\) 向下</b>。数值：\(\mathrm dE/\mathrm dt=10^{12}\,\mathrm{V/(m\cdot s)}\)，\(r=5\,\mathrm{cm}\)：\(B=\dfrac{\mu_0\varepsilon_0r}{2}\dfrac{\mathrm dE}{\mathrm dt}=2.8\times10^{-7}\,\mathrm T\)。</div>
 </div>
 </div>
 
@@ -597,11 +597,11 @@
 </tbody></table></div>
 <div class="q" data-a="1"><div class="qt">1. 条形磁铁的 N 极插入闭合线圈时，线圈中感应电流的磁场在线圈内的方向与磁铁的磁场方向（　）。</div><div class="opts"><button>相同</button><button>相反</button><button>垂直</button></div>
 <div class="qex">✓ 正确。磁通量增加，感应电流的磁场反抗增加。</div></div>
-<div class="q" data-a="0"><div class="qt">2. 长 0.5 m 的导体棒在 0.4 T 的匀强磁场中以 3 m/s 垂直切割磁感应线，电动势为（　）。</div><div class="opts"><button>0.6 V</button><button>1.2 V</button><button>0.3 V</button></div>
+<div class="q" data-a="0"><div class="qt">2. 长 \(0.5\,\mathrm{m}\) 的导体棒在 \(0.4\,\mathrm{T}\) 的匀强磁场中以 \(3\,\mathrm{m/s}\) 垂直切割磁感应线，电动势为（　）。</div><div class="opts"><button>\(0.6\,\mathrm V\)</button><button>\(1.2\,\mathrm V\)</button><button>\(0.3\,\mathrm V\)</button></div>
 <div class="qex">✓ 正确。\(Blv=0.4\times0.5\times3=0.6\,\mathrm V\)。</div></div>
-<div class="q" data-a="2"><div class="qt">3. 两个 \(L=0.1\,\mathrm H\) 的线圈全耦合，反接后的等效自感为（　）。</div><div class="opts"><button>0.2 H</button><button>0.4 H</button><button>0</button></div>
+<div class="q" data-a="2"><div class="qt">3. 两个 \(L=0.1\,\mathrm H\) 的线圈全耦合，反接后的等效自感为（　）。</div><div class="opts"><button>\(0.2\,\mathrm H\)</button><button>\(0.4\,\mathrm H\)</button><button>\(0\)</button></div>
 <div class="qex">✓ 正确。\(M=\sqrt{L_1L_2}=0.1\,\mathrm H\)，\(L_1+L_2-2M=0\)。</div></div>
-<div class="q" data-a="1"><div class="qt">4. 自感 0.5 H 的线圈通 4 A 电流，储存的磁能为（　）。</div><div class="opts"><button>1 J</button><button>4 J</button><button>2 J</button></div>
+<div class="q" data-a="1"><div class="qt">4. 自感 \(0.5\,\mathrm{H}\) 的线圈通 \(4\,\mathrm{A}\) 电流，储存的磁能为（　）。</div><div class="opts"><button>\(1\,\mathrm J\)</button><button>\(4\,\mathrm J\)</button><button>\(2\,\mathrm J\)</button></div>
 <div class="qex">✓ 正确。\(\frac12\times0.5\times16=4\,\mathrm J\)。</div></div>
 <div class="q" data-a="0"><div class="qt">5. 位移电流的本质是（　）。</div><div class="opts"><button>变化的电场</button><button>电介质中电荷的移动</button><button>导体中自由电子的运动</button></div>
 <div class="qex">✓ 正确。真空中也可以有位移电流，它不产生焦耳热。</div></div>
@@ -612,7 +612,7 @@
 
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/auto-render.min.js"></script>
-<script src="assets/common.js"></script>
-<script src="assets/ch12.js"></script>
+<script src="assets/common.js?v=20261129"></script>
+<script src="assets/ch12.js?v=20261129"></script>
 </body>
 </html>

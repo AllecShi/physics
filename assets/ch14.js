@@ -12,7 +12,7 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 /* ---------- transverse & longitudinal ---------- */
 (function(){
   var p = new Plot('transF', {x:40, y:24, w:380, h:90}, [0, 8], [-0.14, 0.14]);
-  p.axes({xt:[2, 4, 6, 8], yt:[-0.1, 0, 0.1], xl:'x/m', yl:'y/m', grid:false});
+  p.axes({xt:[2, 4, 6, 8], yt:[-0.1, 0, 0.1], xl:'x/`m`', yl:'y/`m`', grid:false});
   p.fn(function(x){ return 0.1 * cos(PI * x / 2); }, 'cv'); p.fn(function(x){ return 0.1 * cos(PI * (x - 0.35) / 2); }, 'cvdash');
   [0.5, 1.5, 2.5, 3.5, 4.5, 5.5].forEach(function(x){ var y = 0.1 * cos(PI * x / 2), v = sin(PI * x / 2); p.dot(x, y); vArrow(p, x, y, v > 0 ? 1 : -1, 16); });
   var s = new Sch(p.svg);
@@ -27,7 +27,7 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 /* ---------- derivation of the wave function ---------- */
 (function(){
   var p = new Plot('derivF', {x:50, y:30, w:440, h:110}, [-1, 24], [-0.16, 0.13]);
-  p.axes({xt:[5, 10, 15, 20], yt:[-0.1, 0, 0.1], xl:'x/m', yl:'y/m', grid:false});
+  p.axes({xt:[5, 10, 15, 20], yt:[-0.1, 0, 0.1], xl:'x/`m`', yl:'y/`m`', grid:false});
   p.fn(function(x){ return 0.1 * cos(PI * x / 10); }, 'cv', 0, 24);
   p.dot(0, 0.1); p.dot(10, -0.1); p.text(-0.4, 0.1, 'O', 't', 'end'); p.text(11, -0.15, 'P（x = 10 m）', 't');
   var s = new Sch(p.svg); uArrow(s, p.X(15), 22, p.X(21), 'u = 25 m/s');
@@ -37,10 +37,10 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 /* ---------- meaning: y-t and y-x ---------- */
 (function(){
   var p = new Plot('meanF', {x:44, y:24, w:240, h:140}, [0, 1.7], [-0.13, 0.13]);
-  p.axes({xt:[0.4, 0.8, 1.2, 1.6], yt:[-0.1, 0, 0.1], xl:'t/s', yl:'y/m', grid:false});
+  p.axes({xt:[0.4, 0.8, 1.2, 1.6], yt:[-0.1, 0, 0.1], xl:'t/`s`', yl:'y/`m`', grid:false});
   p.fn(function(t){ return 0.1 * cos(2.5 * PI * t); }, 'cv'); p.text(0.83, 0.117, 'T = 0.8 s', 'tval');
   var q = new Plot(p.svg, {x:350, y:24, w:250, h:140}, [0, 25], [-0.13, 0.13]);
-  q.axes({xt:[5, 10, 15, 20], yt:[-0.1, 0, 0.1], xl:'x/m', yl:'y/m', grid:false, xAtBottom:true}); q.hline(0, 'cvthin');
+  q.axes({xt:[5, 10, 15, 20], yt:[-0.1, 0, 0.1], xl:'x/`m`', yl:'y/`m`', grid:false, xAtBottom:true}); q.hline(0, 'cvthin');
   q.fn(function(x){ return 0.1 * cos(PI * x / 10); }, 'cv'); q.fn(function(x){ return 0.1 * cos(PI * (x - 5) / 10); }, 'cvdash');
   var s = new Sch(p.svg); s.vec(q.X(20), q.Y(0.118), q.X(25), q.Y(0.118), 'acc', '5 m', q.X(22.5), q.Y(0.118) - 8, 'middle');
   s.text(164, 214, 'x = 0 处的振动曲线', 'ts', 'middle'); s.text(475, 214, 't = 0（实线）与 t = 0.2 s（虚线）的波形', 'ts', 'middle');
@@ -49,7 +49,7 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 /* ---------- example 14-1 ---------- */
 (function(){
   var p = new Plot('ex1F', {x:50, y:30, w:380, h:140}, [0, 24], [-0.16, 0.13]);
-  p.axes({xt:[4, 8, 12, 16, 20], yt:[-0.1, 0, 0.1], xl:'x/m', yl:'y/m', grid:false});
+  p.axes({xt:[4, 8, 12, 16, 20], yt:[-0.1, 0, 0.1], xl:'x/`m`', yl:'y/`m`', grid:false});
   p.fn(function(x){ return 0.1 * cos(PI * x / 10); }, 'cv');
   p.dot(8, 0.1 * cos(0.8 * PI)); p.dot(10, -0.1); p.text(8, -0.15, 'x = 8', 'ts', 'middle'); p.text(10.6, -0.15, 'x = 10', 'ts');
   var s = new Sch(p.svg); s.dim(p.X(0), 196, p.X(20), 196, 'λ = 20 m', 0, 16);
@@ -117,7 +117,7 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 /* ---------- example 14-4 ---------- */
 (function(){
   var p = new Plot('ex4F', {x:40, y:30, w:560, h:120}, [-6, 36], [0, 2.4]);
-  p.axes({xt:[0, 5, 10, 15, 20, 25, 30], yt:[0, 1, 2], xl:'r_B/m', yl:'振幅/A', grid:false, yAtLeft:true});
+  p.axes({xt:[0, 5, 10, 15, 20, 25, 30], yt:[0, 1, 2], xl:'r_B/`m`', yl:'振幅/A', grid:false, yAtLeft:true});
   p.fn(function(x){ return x < 0 || x > 30 ? 2 : 2 * Math.abs(cos(PI * x / 2)); }, 'cv', -6, 36, 1200);
   for (var r = 1; r <= 29; r += 2) mk('circle', {cx:p.X(r), cy:p.Y(0), r:3.5, class:'dot'}, p.g);
   p.vline(0); p.vline(30);
@@ -129,7 +129,7 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 /* ---------- standing wave ---------- */
 (function(){
   var p = new Plot('swF', {x:40, y:24, w:430, h:170}, [0, 6.5], [-2.4, 2.4]);
-  p.axes({xt:[1, 2, 3, 4, 5, 6], yt:[-2, 0, 2], xl:'x/m', yl:'y/cm', grid:false});
+  p.axes({xt:[1, 2, 3, 4, 5, 6], yt:[-2, 0, 2], xl:'x/`m`', yl:'y/cm', grid:false});
   p.fn(function(x){ return 2 * Math.abs(cos(PI * x / 2)); }, 'cvdash'); p.fn(function(x){ return -2 * Math.abs(cos(PI * x / 2)); }, 'cvdash');
   p.fn(function(x){ return 2 * cos(PI * x / 2); }, 'cv'); p.fn(function(x){ return 2 * cos(PI * x / 2) * 0.707; }, 'cv2'); p.fn(function(x){ return -2 * cos(PI * x / 2) * 0.707; }, 'cv3');
   [1, 3, 5].forEach(function(x){ mk('circle', {cx:p.X(x), cy:p.Y(0), r:4, class:'dot'}, p.g); });
@@ -140,12 +140,12 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 /* ---------- fixed and free end ---------- */
 (function(){
   var p = new Plot('halfF', {x:30, y:30, w:250, h:130}, [0, 6], [-2.4, 2.4]);
-  p.axes({xt:[2, 4, 6], yt:[], xl:'x/m', grid:false, yAtLeft:true});
+  p.axes({xt:[2, 4, 6], yt:[], xl:'x/`m`', grid:false, yAtLeft:true});
   p.fn(function(x){ return 2 * Math.abs(sin(PI * (6 - x) / 2)); }, 'cvdash'); p.fn(function(x){ return -2 * Math.abs(sin(PI * (6 - x) / 2)); }, 'cvdash');
   p.fn(function(x){ return 2 * sin(PI * (6 - x) / 2); }, 'cv');
   var s = new Sch(p.svg); wall(s, p.X(6) + 4, 40, 160, false); s.text(p.X(3), 22, '固定端（波密）：波节', 'tb', 'middle');
   var q = new Plot(p.svg, {x:350, y:30, w:250, h:130}, [0, 6], [-2.4, 2.4]);
-  q.axes({xt:[2, 4, 6], yt:[], xl:'x/m', grid:false, yAtLeft:true});
+  q.axes({xt:[2, 4, 6], yt:[], xl:'x/`m`', grid:false, yAtLeft:true});
   q.fn(function(x){ return 2 * Math.abs(cos(PI * (6 - x) / 2)); }, 'cvdash'); q.fn(function(x){ return -2 * Math.abs(cos(PI * (6 - x) / 2)); }, 'cvdash');
   q.fn(function(x){ return 2 * cos(PI * (6 - x) / 2); }, 'cv');
   s.text(q.X(3), 22, '自由端（波疏）：波腹', 'tb', 'middle');
@@ -172,7 +172,7 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 /* ---------- example 14-5 ---------- */
 (function(){
   var p = new Plot('ex5F', {x:50, y:30, w:470, h:150}, [-0.2, 6.4], [-0.48, 0.48]);
-  p.axes({xt:[1, 2, 3, 4, 5, 6], yt:[-0.4, 0, 0.4], xl:'x/m', yl:'y/m', grid:false, xAtBottom:true}); p.hline(0, 'cvthin');
+  p.axes({xt:[1, 2, 3, 4, 5, 6], yt:[-0.4, 0, 0.4], xl:'x/`m`', yl:'y/`m`', grid:false, xAtBottom:true}); p.hline(0, 'cvthin');
   p.fn(function(x){ return 0.4 * Math.abs(sin(PI * x)); }, 'cvdash', 0, 6); p.fn(function(x){ return -0.4 * Math.abs(sin(PI * x)); }, 'cvdash', 0, 6);
   p.fn(function(x){ return 0.4 * sin(PI * x); }, 'cv', 0, 6);
   for (var k = 0; k <= 6; k++) mk('circle', {cx:p.X(k), cy:p.Y(0), r:3.5, class:'dot'}, p.g);
@@ -207,7 +207,7 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 /* ================= homework 6 ================= */
 (function(){ /* 6-1 */
   var p = new Plot('h6_1', {x:50, y:30, w:360, h:140}, [0, 250], [-0.013, 0.013]);
-  p.axes({xt:[50, 100, 150, 200], yt:[-0.01, 0, 0.005, 0.01], xl:'x/m', yl:'y/m', grid:false});
+  p.axes({xt:[50, 100, 150, 200], yt:[-0.01, 0, 0.005, 0.01], xl:'x/`m`', yl:'y/`m`', grid:false});
   p.fn(function(x){ return 0.01 * cos(2 * PI * (x - 50) / 200 + PI / 3); }, 'cv');
   p.dot(50, 0.005); vArrow(p, 50, 0.005, -1, 16); p.text(54, 0.0088, 'P', 't');
   var s = new Sch(p.svg); uArrow(s, p.X(230), 18, p.X(160), 'u = 200 m/s');
@@ -255,7 +255,7 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 })();
 (function(){ /* 6-7 */
   var p = new Plot('h6_7', {x:50, y:30, w:380, h:140}, [0, 5], [-0.13, 0.13]);
-  p.axes({xt:[1, 2, 3, 4], yt:[-0.1, 0, 0.1], xl:'x/m', yl:'y/m', grid:false});
+  p.axes({xt:[1, 2, 3, 4], yt:[-0.1, 0, 0.1], xl:'x/`m`', yl:'y/`m`', grid:false});
   p.fn(function(x){ return 0.1 * cos(1.5 * PI - PI * x / 2); }, 'cv'); p.fn(function(x){ return 0.1 * cos(PI - PI * x / 2); }, 'cvdash');
   p.dot(0, 0); vArrow(p, 0, 0, 1, 16);
   var s = new Sch(p.svg); uArrow(s, p.X(3.6), 18, p.X(4.8), 'u = 330 m/s');
@@ -276,7 +276,7 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 })();
 (function(){ /* 6-10 */
   var p = new Plot('h6_10', {x:50, y:30, w:380, h:140}, [0, 8], [-2.6, 2.6]);
-  p.axes({xt:[2, 4, 6, 8], yt:[-2, 0, 2], xl:'x/m', yl:'y/mm', grid:false});
+  p.axes({xt:[2, 4, 6, 8], yt:[-2, 0, 2], xl:'x/`m`', yl:'y/mm', grid:false});
   p.fn(function(x){ return 2 * cos(-PI * x / 2 - PI / 2); }, 'cv'); p.dot(0, 0); vArrow(p, 0, 0, 1, 18);
   var s = new Sch(p.svg); uArrow(s, p.X(6), 18, p.X(7.8), 'u');
   rows(s, 480, 40, ['ω = 200π，λ = 4 m', '原点：平衡位置，v > 0', 'φ = −π/2', 'y = 2×10^{−3}cos(200πt − πx/2 − π/2)'], ['t', 't', 'tval', 'tval'], 'start', 30);
@@ -291,7 +291,7 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
 })();
 (function(){ /* 6-12 */
   var p = new Plot('h6_12', {x:50, y:30, w:380, h:140}, [0, 250], [-1.3, 1.3]);
-  p.axes({xt:[50, 100, 150, 200], yt:[-1, 0, 0.707, 1], xl:'x/m', yl:'y/A', grid:false, yf:function(v){ return v === 0.707 ? '√2/2' : String(v); }});
+  p.axes({xt:[50, 100, 150, 200], yt:[-1, 0, 0.707, 1], xl:'x/`m`', yl:'y/A', grid:false, yf:function(v){ return v === 0.707 ? '√2/2' : String(v); }});
   p.fn(function(x){ return cos(-2 * PI * x / 200 - PI / 4); }, 'cv');
   p.dot(0, 0.707); vArrow(p, 0, 0.707, 1, 16);
   var xp = 200 * (1 + 1 / 24); var yp = cos(-2 * PI * xp / 200 - PI / 4); p.dot(xp, yp); vArrow(p, xp, yp, 1, 16); p.text(xp + 6, yp - 0.18, 'P', 't');

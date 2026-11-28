@@ -19,8 +19,8 @@ function forceRing(s, x, y, dir){ s.omark(x, y, dir, 11, 'arr-amber'); }
   ell(s, 150, 100, 14, 40, 'film');
   s.arrow(50, 100, 128, 100, '', 'red'); s.arrow(172, 100, 262, 100, '', 'red');
   s.text(222, 92, 'j', 'tred'); s.text(150, 50, 'dS_⊥', 'ts', 'middle');
-  s.text(30, 172, 'I = ∫ j · dS', 't');
-  s.text(30, 196, 'j = 2.0×10^{6} A/m^{2}，S = 1.0 mm^{2} → I = 2.0 A', 'tval');
+  s.text(30, 172, 'I = ∫ j · dS = jS = 2.0 A', 't');
+  s.text(30, 196, 'j = 2.0×10^{6} A/m^{2}，S = 1.0 mm^{2}', 'tval');
   circLine(s, 480, 92, 55, 'cvdash');
   s.circ(480, 92, 3, 'node'); s.text(472, 108, 'O', 'ts', 'end');
   var q = P(480, 92, 55, 40); s.circ(q[0], q[1], 6, 'dot'); s.text(q[0] - 8, q[1] + 20, '+q', 't', 'end');
@@ -94,7 +94,7 @@ function forceRing(s, x, y, dir){ s.omark(x, y, dir, 11, 'arr-amber'); }
   s.vec(120, 150, 290, 52, 'ink', 'r', 196, 92, 'end');
   s.angle(120, 150, 30, 30, 90, 'θ');
   s.bmark(293, 50, 'in', 9); s.text(308, 46, 'P', 't'); s.text(308, 70, 'dB（向里）', 'tblue');
-  rows(s, 380, 40, ['I = 2.0 A，dl = 1.0 mm', 'r = 5.0 cm，θ = 60°', 'dB = (μ_0/4π)·I dl sinθ / r^{2}', '= 10^{−7}×2.0×10^{−3}×0.866 / 0.05^{2}', '= 6.9×10^{−8} T'], ['t', 't', 't', 'ts', 'tval'], 'start', 26);
+  rows(s, 394, 40, ['I = 2.0 A，dl = 1.0 mm', 'r = 5.0 cm，θ = 60°', 'dB = (μ_0/4π)·I dl sinθ / r^{2}', '= 10^{−7}×2.0×10^{−3}×0.866 / 0.05^{2}', '= 6.9×10^{−8} T'], ['t', 't', 't', 'ts', 'tval'], 'start', 26);
 })();
 
 /* ---------- moving charge ---------- */
@@ -571,7 +571,7 @@ cylFig('exCyl'); cylFig('h2_7');
 /* ---------- example 11-8 H-r and B-r ---------- */
 (function(){
   var p = new Plot('exHB', {x:50, y:24, w:230, h:180}, [0, 4], [0, 180]);
-  p.axes({xt:[0, 1, 2, 3, 4], yt:[0, 80, 160], xl:'r/cm', yl:'H/(A/m)'});
+  p.axes({xt:[0, 1, 2, 3, 4], yt:[0, 80, 160], xl:'r/cm', yl:'H/(`A/m`)'});
   p.fn(function(r){ return r < 1 ? 159 * r : 159 / r; }, 'cv', 0, 4); p.vline(1); p.vline(2);
   p.dot(1, 159); p.dot(2, 79.6); p.text(1.08, 168, '159', 'tval'); p.text(2.08, 92, '79.6', 'tval');
   var q = new Plot(p.svg, {x:380, y:24, w:230, h:180}, [0, 4], [0, 9]);

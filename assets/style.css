@@ -305,13 +305,14 @@ sub,sup{font-size:.72em;line-height:0}
   .grid3 > .panel > svg.sz:first-child{float:left;width:42%;margin:0 12px 4px 0}
   .grid3 > .panel > svg.sz:first-child + h4{margin-top:4px}
   .page-nav a{font-size:14px}
-  .katex-display .katex{white-space:normal}
   .lightbox{padding:8px}
   .lightbox .bar{flex-wrap:wrap;justify-content:center}
 }
 
-/* long inline formulas may break between terms instead of pushing the page wider */
-.katex{white-space:normal}
+/* a formula is never split across lines; one wider than its line gets a line of its own that scrolls sideways (common.js: wideMath) */
+.katex{white-space:nowrap}
+.katex.kwide{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:2px 0}
+.q .opts button{max-width:100%;min-width:0}
 .arr-ink{stroke:var(--ink);stroke-width:1.8;fill:none}
 .katex{position:relative}
 
@@ -387,3 +388,8 @@ svg.numon{outline:2px dashed var(--violet);outline-offset:4px;border-radius:4px}
 .legend .mkx{display:inline-block;vertical-align:middle;margin-right:4px}
 .lp{stroke:var(--ink);stroke-width:1.4;fill:none;stroke-dasharray:5 3}
 .ring{stroke:var(--ink);stroke-width:5;fill:none;opacity:.55}
+
+/* figure labels typeset like TeX with KaTeX's fonts (see mathRun in common.js) */
+svg .mi{font-family:KaTeX_Math,var(--f-body);font-style:italic;font-size:1.04em}
+svg .mn{font-family:KaTeX_Main,var(--f-body);font-size:1.04em}
+svg .mi .mi,svg .mi .mn,svg .mn .mi,svg .mn .mn{font-size:1em}

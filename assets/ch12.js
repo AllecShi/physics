@@ -33,7 +33,7 @@ function solenoidRows(s, x0, x1, yT, yB, step, r){ for (var x = x0; x <= x1; x +
 })();
 (function(){
   var p = new Plot('dvQ', {x:60, y:20, w:360, h:150}, [0, 0.25], [0, 0.25]);
-  p.axes({xt:[0, 0.1, 0.2], yt:[0, 0.1, 0.2], xl:'t/s', yl:'i/A'});
+  p.axes({xt:[0, 0.1, 0.2], yt:[0, 0.1, 0.2], xl:'t/`s`', yl:'i/`A`'});
   p.rect(0, 0, 0.1, 0.2, 'zone'); p.poly([[0, 0.2], [0.1, 0.2], [0.1, 0]], 'cv');
   p.rect(0.1, 0, 0.2, 0.1, 'zone-blue'); p.poly([[0, 0.1], [0.2, 0.1], [0.2, 0]], 'cv2');
   p.text(0.012, 0.215, '0.1 s 完成', 'tval'); p.text(0.13, 0.115, '0.2 s 完成', 'tblue');
@@ -76,7 +76,7 @@ function solenoidRows(s, x0, x1, yT, yB, step, r){ for (var x = x0; x <= x1; x +
   s.pt(O[0], O[1]); s.text(O[0] - 4, O[1] + 20, 'O', 't', 'end'); s.text(A[0] + 8, A[1] - 4, 'A', 't');
   var Cp = P(M[0], M[1], 60, -50); s.text(Cp[0] + 8, Cp[1] + 8, 'C', 't');
   var v = P(E[0], E[1], 40, 130); s.vec(E[0], E[1], v[0], v[1], 'violet', 'v = ωl', v[0] - 6, v[1] - 4, 'end');
-  s.arc(O[0], O[1], 30, 0, 60, 'ink'); s.text(O[0] + 30, O[1] + 18, 'ω', 't');
+  s.arc(O[0], O[1], 30, 0, 60, 'ink'); s.text(O[0] + 40, O[1] - 6, 'ω', 't');
   s.text(206, 146, 'l', 'ts');
   rows(s, 360, 40, ['B = 0.5 T（向里），ω = 100 rad/s', 'L = 0.2 m', 'dε = Bωl dl', 'ε = BωL^{2}/2 = 1.0 V', '方向 A → O，O 端电势高', '半圆 OCA：同样 1.0 V'], ['t', 't', 't', 'tval', 'ts', 'tval'], 'start', 28);
 })();
@@ -103,7 +103,7 @@ function solenoidRows(s, x0, x1, yT, yB, step, r){ for (var x = x0; x <= x1; x +
   var n = P(C[0], C[1], 54, 30); s.vec(C[0], C[1], n[0], n[1], 'ink', 'e_n', n[0] + 6, n[1] + 4);
   s.angle(C[0], C[1], 28, 0, 30, ''); s.text(C[0] + 38, C[1] + 6, 'ωt', 'ts');
   var p = new Plot(s.svg, {x:330, y:24, w:280, h:170}, [0, 0.04], [-180, 180]);
-  p.axes({xt:[0.01, 0.02, 0.03, 0.04], yt:[-157, 0, 157], xl:'t/s', yl:'ε/V', grid:true, xAtBottom:true}); p.hline(0);
+  p.axes({xt:[0.01, 0.02, 0.03, 0.04], yt:[-157, 0, 157], xl:'t/`s`', yl:'ε/`V`', grid:true, xAtBottom:true}); p.hline(0);
   p.fn(function(t){ return 157 * sin(100 * PI * t); }, 'cv');
   p.dot(0.005, 157); p.text(0.006, 168, 'ε_m = NBSω = 157 V', 'tval');
 })();
@@ -117,7 +117,7 @@ function solenoidRows(s, x0, x1, yT, yB, step, r){ for (var x = x0; x <= x1; x +
   s.text(C[0] + 82, C[1] - 82, 'E_i', 'tgreen'); s.text(C[0], 250, 'B 向里，dB/dt > 0：E_i 逆时针', 'ts', 'middle');
   s.line(C[0], C[1], C[0] + 80, C[1], 'dim'); s.text(C[0] + 58, C[1] + 16, 'R', 'ts');
   var p = new Plot(s.svg, {x:330, y:24, w:280, h:180}, [0, 0.3], [0, 6]);
-  p.axes({xt:[0, 0.1, 0.2, 0.3], yt:[0, 2.5, 5], xl:'r/m', yl:'E_i/(mV/m)'});
+  p.axes({xt:[0, 0.1, 0.2, 0.3], yt:[0, 2.5, 5], xl:'r/`m`', yl:'E_i/(`mV/m`)'});
   p.fn(function(r){ return r < 0.1 ? 50 * r : 0.5 / r; }, 'cv', 0, 0.3); p.vline(0.1);
   p.dot(0.1, 5); p.dot(0.2, 2.5); p.text(0.105, 5.4, '5.0', 'tval'); p.text(0.205, 2.9, '2.5', 'tval');
   p.text(0.15, 5.5, 'R = 0.1 m，dB/dt = 0.1 T/s', 'ts');
@@ -146,7 +146,7 @@ function solenoidRows(s, x0, x1, yT, yB, step, r){ for (var x = x0; x <= x1; x +
   s.wire(200, 60, 250, 60); s.L(250, 60, 250, 180, {lab:'L', val:'0.6 H'}); s.wire(250, 180, 40, 180);
   s.arrow(130, 196, 170, 196, '', 'red'); s.text(150, 214, 'i', 'tred', 'middle');
   var p = new Plot(s.svg, {x:340, y:24, w:270, h:170}, [0, 1], [0, 2.3]);
-  p.axes({xt:[0, 0.2, 0.4, 0.6, 0.8, 1], yt:[0, 1, 2], xl:'t/s', yl:'i/A'});
+  p.axes({xt:[0, 0.2, 0.4, 0.6, 0.8, 1], yt:[0, 1, 2], xl:'t/`s`', yl:'i/`A`'});
   p.hline(2); p.fn(function(t){ return 2 * (1 - Math.exp(-t / 0.2)); }, 'cv'); p.vline(0.2);
   p.dot(0.2, 1.264); p.text(0.23, 1.0, 'τ = L/R = 0.2 s，1.26 A', 'tval'); p.text(0.6, 2.08, '2 A', 'ts');
 })();
@@ -230,7 +230,7 @@ function solenoidRows(s, x0, x1, yT, yB, step, r){ for (var x = x0; x <= x1; x +
 /* ---------- magnetic energy ---------- */
 (function(){
   var p = new Plot('dvW', {x:60, y:24, w:280, h:170}, [0, 2.4], [0, 1.5]);
-  p.axes({xt:[0, 1, 2], yt:[0, 0.6, 1.2], xl:'i/A', yl:'Li/Wb'});
+  p.axes({xt:[0, 1, 2], yt:[0, 0.6, 1.2], xl:'i/`A`', yl:'Li/Wb'});
   p.svg.querySelector('g');
   mk('polygon', {points:[[p.X(0), p.Y(0)], [p.X(2), p.Y(1.2)], [p.X(2), p.Y(0)]].map(function(q){ return q.join(','); }).join(' '), class:'zone'}, p.g);
   p.fn(function(i){ return 0.6 * i; }, 'cv', 0, 2.2); p.vline(2);
@@ -269,7 +269,7 @@ function solenoidRows(s, x0, x1, yT, yB, step, r){ for (var x = x0; x <= x1; x +
 })();
 (function(){
   var p = new Plot('exDisp', {x:60, y:24, w:300, h:180}, [0, 0.3], [0, 6.5]);
-  p.axes({xt:[0, 0.1, 0.2, 0.3], yt:[0, 2, 4, 6], xl:'r/m', yl:'B/10^{−6} T'});
+  p.axes({xt:[0, 0.1, 0.2, 0.3], yt:[0, 2, 4, 6], xl:'r/`m`', yl:'B/10^{−6} T'});
   p.fn(function(r){ return r < 0.1 ? 55.6 * r : 0.556 / r; }, 'cv', 0, 0.3); p.vline(0.1);
   p.dot(0.1, 5.56); p.text(0.105, 5.95, '5.6（板边缘）', 'tval'); p.text(0.005, 4.2, 'B ∝ r', 'ts'); p.text(0.2, 3.4, 'B ∝ 1/r', 'ts');
   rows(new Sch(p.svg), 400, 40, ['R = 0.1 m', 'dE/dt = 10^{13} V/(m·s)', 'I_d = πR^{2}ε_0 dE/dt = 2.8 A', 'B_r = (μ_0ε_0r/2) dE/dt', 'B_R = μ_0I_d/(2πR) = 5.6×10^{−6} T'], ['t', 't', 'tval', 't', 'tval'], 'start', 28);
@@ -285,10 +285,10 @@ function solenoidRows(s, x0, x1, yT, yB, step, r){ for (var x = x0; x <= x1; x +
 })();
 (function(){ /* 3-2 */
   var p = new Plot('h3_2', {x:60, y:14, w:440, h:80}, [0, 0.03], [-1.3, 1.3]);
-  p.axes({xt:[], yt:[-1, 0, 1], xl:'t', yl:'I/A', grid:false});
+  p.axes({xt:[], yt:[-1, 0, 1], xl:'t', yl:'I/`A`', grid:false});
   p.poly([[0, 0], [0.005, 1], [0.015, -1], [0.025, 1], [0.03, 0]], 'cv');
   var q = new Plot(p.svg, {x:60, y:140, w:440, h:80}, [0, 0.03], [-26, 26]);
-  q.axes({xt:[0.005, 0.015, 0.025], yt:[-20, 0, 20], xl:'t/s', yl:'ε/V', grid:false, xtShift:true, xf:function(v){ return String(v * 1000) + ' ms'; }});
+  q.axes({xt:[0.005, 0.015, 0.025], yt:[-20, 0, 20], xl:'t/`s`', yl:'ε/`V`', grid:false, xtShift:true, xf:function(v){ return String(v * 1000) + ' ms'; }});
   q.poly([[0, -20], [0.005, -20], [0.005, 20], [0.015, 20], [0.015, -20], [0.025, -20], [0.025, 20], [0.03, 20]], 'cv3');
   rows(new Sch(p.svg), 550, 60, ['L = 0.1 H', '斜率 ±200 A/s', 'ε = ∓20 V', '先负后正：D'], ['t', 't', 'tval', 'tval'], 'start', 28);
 })();
@@ -332,7 +332,7 @@ function solenoidRows(s, x0, x1, yT, yB, step, r){ for (var x = x0; x <= x1; x +
 })();
 (function(){ /* 3-7 */
   var p = new Plot('h3_7', {x:60, y:20, w:300, h:150}, [0, 3], [0, 13]);
-  p.axes({xt:[0, 0.5, 2.5, 3], yt:[0, 10, 12], xl:'t/ms', yl:'I/A'});
+  p.axes({xt:[0, 0.5, 2.5, 3], yt:[0, 10, 12], xl:'t/ms', yl:'I/`A`'});
   p.poly([[0, 10], [0.5, 10], [2.5, 12], [3, 12]], 'cv');
   p.text(1.5, 8.5, '2 A / 2 ms = 1000 A/s', 'tval', 'middle');
   rows(new Sch(p.svg), 400, 50, ['|ε_L| = L dI/dt', '400 = L × 1000', 'L = 0.4 H'], ['t', 't', 'tval'], 'start', 30);

@@ -107,7 +107,7 @@ function rotDraw(svg, A, phi, tNow, show){
 /* ---------- example 13-2 ---------- */
 (function(){
   var p = new Plot('ex2F', {x:50, y:24, w:300, h:180}, [-0.1, 2.2], [-5, 5]);
-  p.axes({xt:[1, 2], yt:[-4, -2, 0, 2, 4], xl:'t/s', yl:'x/cm'});
+  p.axes({xt:[1, 2], yt:[-4, -2, 0, 2, 4], xl:'t/`s`', yl:'x/cm'});
   p.fn(function(t){ return 4 * cos(PI * t + 2 * PI / 3); }, 'cv', 0, 2.2);
   p.dot(0, -2); p.dot(1, 2); p.text(0.78, 2.6, 'P', 't'); p.text(0.06, -0.9, 't = 0', 'ts');
   var s = new Sch(p.svg), C = [510, 120], R = 70;
@@ -162,7 +162,7 @@ function rotDraw(svg, A, phi, tNow, show){
 /* ---------- energy ---------- */
 (function(){
   var p = new Plot('energyF', {x:60, y:24, w:340, h:170}, [-6, 6], [0, 0.03]);
-  p.axes({xt:[-5, -3.54, 0, 3.54, 5], yt:[0, 0.0125, 0.025], xl:'x/cm', yl:'E/J', xf:function(v){ return String(v); }, yf:function(v){ return String(v); }});
+  p.axes({xt:[-5, -3.54, 0, 3.54, 5], yt:[0, 0.0125, 0.025], xl:'x/cm', yl:'E/`J`', xf:function(v){ return String(v); }, yf:function(v){ return String(v); }});
   p.fn(function(x){ return 0.001 * x * x; }, 'cv3', -5.4, 5.4); p.fn(function(x){ return 0.025 - 0.001 * x * x; }, 'cv2', -5, 5);
   p.hline(0.025); p.dot(3.54, 0.0125); p.dot(-3.54, 0.0125);
   p.text(-1.5, 0.0275, 'E = 0.025 J', 'tval', 'middle'); p.text(-5.7, 0.016, 'E_p', 'tred'); p.text(0.3, 0.019, 'E_k', 'tblue');
@@ -196,7 +196,7 @@ function rotDraw(svg, A, phi, tNow, show){
 /* ---------- beats ---------- */
 (function(){
   var p = new Plot('beatF', {x:50, y:20, w:470, h:170}, [0, 2], [-2.3, 2.3]);
-  p.axes({xt:[0.5, 1, 1.5, 2], yt:[-2, 0, 2], xl:'t/s', grid:false, xAtBottom:true});
+  p.axes({xt:[0.5, 1, 1.5, 2], yt:[-2, 0, 2], xl:'t/`s`', grid:false, xAtBottom:true});
   p.fn(function(t){ return cos(2 * PI * 10 * t) + cos(2 * PI * 11 * t); }, 'cvthin', 0, 2, 2400);
   p.fn(function(t){ return 2 * Math.abs(cos(PI * t)); }, 'cv', 0, 2, 400); p.fn(function(t){ return -2 * Math.abs(cos(PI * t)); }, 'cv', 0, 2, 400);
   rows(new Sch(p.svg), 540, 50, ['ν_1 = 10 Hz', 'ν_2 = 11 Hz', '拍频 1 Hz', '每秒强一次'], ['t', 't', 'tval', 'ts'], 'start', 28);
@@ -277,14 +277,14 @@ function phasorFig(id, items, txt, o){
 phasorFig('h5_3', [{a:-60, lab:'x = A/2，v > 0', ly:18}, {a:0, thin:true, lab:'x = A', ly:-8}], [['转过 Δφ = π/3', 'Δt = (π/3)/(2π)·T = T/6', 'T = 1.2 s 时：0.2 s', '越靠近端点越慢，不是 T/8'], ['t', 'tval', 'ts', 'ts']], {arc:[-60, 0, 34]});
 (function(){ /* 5-4 */
   var p = new Plot('h5_4', {x:50, y:24, w:380, h:150}, [0, 2], [-1.2, 1.2]);
-  p.axes({xt:[0.5, 1, 1.5, 2], yt:[-1, 0, 1], xl:'t/s', grid:false});
+  p.axes({xt:[0.5, 1, 1.5, 2], yt:[-1, 0, 1], xl:'t/`s`', grid:false});
   p.fn(function(t){ return cos(2 * PI * t); }, 'cv'); p.fn(function(t){ return Math.pow(sin(2 * PI * t), 2); }, 'cv3');
-  p.text(0.02, 1.08, 'x/A（ν = 1 Hz）', 'tval'); p.text(0.6, 1.08, 'E_k/E（2 Hz）', 'tred');
+  p.text(0.02, 1.08, 'x/A（ν = 1 Hz）', 'tval'); p.text(0.74, 1.08, 'E_k/E（2 Hz）', 'tred');
   rows(new Sch(p.svg), 500, 60, ['E_k ∝ sin^{2}ωt', '= (1 − cos2ωt)/2', '频率 2ν'], ['t', 't', 'tval'], 'start', 30);
 })();
 (function(){ /* 5-5 */
   var p = new Plot('h5_5', {x:50, y:24, w:280, h:170}, [0, 3], [-5, 5]);
-  p.axes({xt:[2.4], yt:[-4, 0, 2, 4], xl:'t/s', yl:'x/cm', xtShift:true}); p.text(1.08, 1.2, '1 s', 'ts');
+  p.axes({xt:[2.4], yt:[-4, 0, 2, 4], xl:'t/`s`', yl:'x/cm', xtShift:true}); p.text(1.08, 1.2, '1 s', 'ts');
   p.fn(function(t){ return 4 * cos(5 * PI / 6 * t - PI / 3); }, 'cv'); p.dot(0, 2); p.dot(1, 0); p.dot(2.4, 2);
   var s = new Sch(p.svg), C = [500, 120], R = 70; frame(s, C[0], C[1], R);
   vecAt(s, C[0], C[1], R, -60, {lab:'t = 0：−60°', ly:16}); vecAt(s, C[0], C[1], R, 90, {thin:true, lab:'t = 1 s：90°', lx:6});
@@ -294,13 +294,13 @@ phasorFig('h5_3', [{a:-60, lab:'x = A/2，v > 0', ly:18}, {a:0, thin:true, lab:'
 phasorFig('h5_6', [{a:120, lab:'t = 0：x = −2，v < 0', lx:-8, ly:-6, an:'end'}, {a:240, thin:true, lab:'第二次：x = −2，v > 0', lx:-8, ly:16, an:'end'}], [['A = 4 cm，T = 2 s', 'Δφ = 4π/3 − 2π/3 = 2π/3', 'Δt = (2π/3)/(2π) × 2 s = 2/3 s'], ['t', 't', 'tval']], {C:[190, 115], arc:[120, 240, 30], tx:360, oPos:'br'});
 (function(){ /* 5-7 */
   var p = new Plot('h5_7', {x:50, y:24, w:380, h:160}, [0, 16], [-12, 12]);
-  p.axes({xt:[1, 4, 7, 10], yt:[-10, 0, 5, 10], xl:'t/s', yl:'x/cm', grid:false});
+  p.axes({xt:[1, 4, 7, 10], yt:[-10, 0, 5, 10], xl:'t/`s`', yl:'x/cm', grid:false});
   p.fn(function(t){ return 10 * cos(PI / 6 * t + PI / 3); }, 'cv'); p.dot(0, 5); p.dot(4, -10); p.dot(10, 10);
   rows(new Sch(p.svg), 470, 50, ['A = 10 cm', 'x_0 = A/2，v_0 < 0：φ = π/3', 't = 1 s 与 13 s 同向过零：T = 12 s', 'ω = π/6 rad/s'], ['tval', 'tval', 't', 'tval'], 'start', 30);
 })();
 (function(){ /* 5-8 */
   var p = new Plot('h5_8', {x:50, y:24, w:380, h:160}, [0, 4.4], [-2.4, 2.4]);
-  p.axes({xt:[1, 2, 3, 4], yt:[-2, -1, 0, 1, 2], xl:'t/s', yl:'x/cm', grid:false});
+  p.axes({xt:[1, 2, 3, 4], yt:[-2, -1, 0, 1, 2], xl:'t/`s`', yl:'x/cm', grid:false});
   p.fn(function(t){ return sin(PI * t); }, 'cv'); p.fn(function(t){ return 2 * sin(PI / 2 * t); }, 'cv2');
   p.text(2.62, 1.32, 'x_1', 'tval'); p.text(1.3, 2.25, 'x_2', 'tblue');
   rows(new Sch(p.svg), 470, 50, ['x_1：A = 1 cm，T = 2 s', 'x_2：A = 2 cm，T = 4 s', 'v_m = 2πA/T = π cm/s', '两者 1 : 1'], ['t', 't', 't', 'tval'], 'start', 30);
@@ -315,7 +315,7 @@ phasorFig('h5_6', [{a:120, lab:'t = 0：x = −2，v < 0', lx:-8, ly:-6, an:'end
 })();
 (function(){ /* 5-10 */
   var p = new Plot('h5_10', {x:50, y:20, w:300, h:150}, [-0.12, 0.12], [0, 1.2]);
-  p.axes({xt:[-0.1, 0, 0.1], yt:[0, 1], xl:'x/m', yl:'E/J'});
+  p.axes({xt:[-0.1, 0, 0.1], yt:[0, 1], xl:'x/`m`', yl:'E/`J`'});
   p.fn(function(x){ return 100 * x * x; }, 'cv3', -0.105, 0.105); p.hline(1);
   p.text(0.02, 1.08, 'E = 1.0 J', 'tval'); p.dot(0.1, 1);
   rows(new Sch(p.svg), 400, 50, ['k = 2E/A^{2} = 200 N/m', 'ω = v_m/A = 10 rad/s', 'ν = ω/2π = 1.6 Hz'], ['tval', 't', 'tval'], 'start', 30);
@@ -336,7 +336,7 @@ phasorFig('h5_6', [{a:120, lab:'t = 0：x = −2，v < 0', lx:-8, ly:-6, an:'end
 })();
 (function(){ /* 5-13 */
   var p = new Plot('h5_13', {x:50, y:24, w:280, h:170}, [0, 4], [-12, 12]);
-  p.axes({xt:[1, 3], yt:[-10, 0, 5, 10], xl:'t/s', yl:'x/cm', grid:false});
+  p.axes({xt:[1, 3], yt:[-10, 0, 5, 10], xl:'t/`s`', yl:'x/cm', grid:false});
   p.fn(function(t){ return 10 * cos(7 * PI / 12 * t + PI / 3); }, 'cv'); p.dot(0, 5); p.dot(2, 0); p.text(1.75, 3.2, 't = 2 s', 'ts', 'end');
   var s = new Sch(p.svg), C = [500, 120], R = 70; frame(s, C[0], C[1], R);
   vecAt(s, C[0], C[1], R, 60, {lab:'t = 0：60°', lx:4, ly:-6}); vecAt(s, C[0], C[1], R, 270, {thin:true, lab:'t = 2 s：270°', lx:6, ly:6});
@@ -358,7 +358,7 @@ phasorFig('h5_14', [{a:-90, lab:'平衡位置，v > 0', ly:16, lx:6}, {a:-45, th
 phasorFig('h5_16', [{a:45, lab:'1：π/4，向平衡位置', lx:4, ly:-6}, {a:-45, c:'blue', lab:'2：−π/4，远离', lc:'tblue', lx:4, ly:16}], [['两者投影都是 A/√2', '1 在上半圆：投影向左', '2 在下半圆：投影向右', '相位差 Δφ = π/2（1 超前 2）'], ['t', 't', 't', 'tval']], {C:[150, 115], arc:[-45, 45, 30], tx:430});
 (function(){ /* 5-17 */
   var p = new Plot('h5_17', {x:60, y:24, w:340, h:170}, [0, 1], [0, 36]);
-  p.axes({xt:[0.25, 0.5, 0.75, 1], yt:[0, 7, 19.6, 32.2], xl:'t/s', yl:'N/N', yf:function(v){ return String(v); }});
+  p.axes({xt:[0.25, 0.5, 0.75, 1], yt:[0, 7, 19.6, 32.2], xl:'t/`s`', yl:'N/`N`', yf:function(v){ return String(v); }});
   p.fn(function(t){ return 19.6 - 12.63 * cos(4 * PI * t); }, 'cv'); p.hline(19.6);
   p.dot(0, 7); p.dot(0.25, 32.2); p.text(0.03, 4, '最高点 7.0 N', 'ts'); p.text(0.28, 33.5, '最低点 32.2 N', 'ts');
   rows(new Sch(p.svg), 430, 50, ['m = 2 kg，T = 0.5 s，A = 4 cm', 'N = mg − mω^{2}A cos(4πt + φ_0)', '= 19.6 − 12.6cos(4πt + φ_0) N', '（图中取 φ_0 = 0）'], ['t', 't', 'tval', 'ts'], 'start', 30);

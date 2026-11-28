@@ -29,7 +29,7 @@ function fringes(s, x0, y0, w, h, f, n, vertical){
   s.text(102, 104, 'S_1', 't', 'end'); s.text(102, 164, 'S_2', 't', 'end');
   s.text(50, 134, 'S', 't', 'end'); s.circ(56, 130, 3, 'dot');
   s.line(380, 20, 380, 240, 'w2'); s.line(110, 130, 380, 130, 'cvdash'); s.text(372, 148, 'O', 't', 'end');
-  ray(s, [S1, Pp], 'ray'); ray(s, [S2, Pp], 'ray2'); s.circ(Pp[0], Pp[1], 3.5, 'node'); s.text(388, 76, 'P', 't');
+  ray(s, [S1, Pp], 'ray'); ray(s, [S2, Pp], 'ray2'); s.circ(Pp[0], Pp[1], 3.5, 'node'); s.text(384, 70, 'P', 't');
   var f = [S1[0] + 3.2, S1[1] + 59.9 - 60 + 3.2 * 58 / 270]; s.line(S1[0], S1[1], 113.8, 159.7, 'cvdash');
   s.text(118, 178, 'δ = d sinθ', 'ts');
   s.text(240, 74, 'r_1', 'tred', 'middle'); s.text(220, 142, 'r_2', 'tblue', 'middle');

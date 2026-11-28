@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第16章 光的干涉 · 大学物理讲义</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261129">
 </head>
 <body>
 <div class="layout">
@@ -28,7 +28,7 @@
 <p><b>获得相干光的方法</b> <a class="src" data-s="11"></a>：把同一点光源发出的同一个波列分成两部分，再让它们相遇。① <b>分波阵面法</b>：从同一波面上取两部分（杨氏双缝、劳埃德镜）；② <b>分振幅法</b>：利用薄膜上下表面的反射，把同一束光的振幅分成两份（薄膜、劈尖、牛顿环、迈克耳孙干涉仪）。单色光是只有单一频率的光，实际光源总有一定谱线宽度 <a class="src" data-s="8"></a>。</p>
 
 <h2 id="young"><span class="n">16.2</span>杨氏双缝干涉</h2>
-<p>单色光照射狭缝 S，再照到相距 \(d\) 的双缝 \(S_1, S_2\)，两缝是同一波面上的两部分，是相干光源。在距双缝 \(D\) 处的屏上观察，\(D\gg d\) <a class="src" data-s="13"></a>–<a class="src" data-s="15"></a>：</p>
+<p>单色光照射狭缝 \(S\)，再照到相距 \(d\) 的双缝 \(S_1, S_2\)，两缝是同一波面上的两部分，是相干光源。在距双缝 \(D\) 处的屏上观察，\(D\gg d\) <a class="src" data-s="13"></a>–<a class="src" data-s="15"></a>：</p>
 <div class="formula boxed">\[ \delta=r_2-r_1\approx d\sin\theta\approx d\frac xD;\qquad \text{明纹 }x=\pm k\frac{D}{d}\lambda,\quad \text{暗纹 }x=\pm(2k+1)\frac{D}{2d}\lambda,\quad \Delta x=\frac Dd\lambda \]</div>
 <div class="panel fig"><svg id="youngF" class="wide" viewBox="0 0 640 260" role="img" aria-label="杨氏双缝"></svg>
 <div class="cap">\(\lambda=600\,\mathrm{nm}\)，\(d=0.20\,\mathrm{mm}\)，\(D=1.0\,\mathrm m\)：条纹间距 \(\Delta x=3.0\,\mathrm{mm}\)。屏上是以中央零级明纹为中心、对称分布、等间距的直条纹。右边是光强分布。</div></div>
@@ -39,19 +39,19 @@
 <div class="step"><b>③</b><div>两缝同相，明纹 \(\delta=k\lambda\)：\(x_k=k\dfrac{D\lambda}{d}\)；暗纹 \(\delta=(2k+1)\dfrac\lambda2\)。相邻明纹间距 \(\Delta x=\dfrac{D\lambda}d\)。</div></div>
 <div class="step"><b>④</b><div>数值：\(\Delta x=\dfrac{1.0\times600\times10^{-9}}{0.2\times10^{-3}}=3.0\times10^{-3}\,\mathrm m\)。\(\lambda\) 越长、\(d\) 越小、\(D\) 越大，条纹越疏、越容易看清 <a class="src" data-s="16"></a>。白光照射时只有中央明纹是白色，两侧是由紫到红的彩色条纹。</div></div>
 </details>
-<p><b>劳埃德镜</b> <a class="src" data-s="17"></a> <a class="src" data-s="18"></a>：光源 \(S_1\) 发出的光一部分直接照到屏上，另一部分经平面镜掠射反射，反射光好像来自虚光源 \(S_2\)，两者相干。把屏移到与镜面接触的位置，接触点 L 处两束光的几何路程相等，本该是明纹，实验却是<b>暗纹</b>。这说明光从光疏介质射向光密介质界面反射时，反射光的相位突变 \(\pi\)，相当于多走了半个波长——<b>半波损失</b>。</p>
+<p><b>劳埃德镜</b> <a class="src" data-s="17"></a> <a class="src" data-s="18"></a>：光源 \(S_1\) 发出的光一部分直接照到屏上，另一部分经平面镜掠射反射，反射光好像来自虚光源 \(S_2\)，两者相干。把屏移到与镜面接触的位置，接触点 \(L\) 处两束光的几何路程相等，本该是明纹，实验却是<b>暗纹</b>。这说明光从光疏介质射向光密介质界面反射时，反射光的相位突变 \(\pi\)，相当于多走了半个波长——<b>半波损失</b>。</p>
 <div class="panel fig"><svg id="lloydF" class="wide" viewBox="0 0 640 220" role="img" aria-label="劳埃德镜"></svg>
-<div class="cap">镜面反射光等效于来自虚光源 \(S_2\)。屏与镜面接触处 L：两束光几何路程相等，但反射光有半波损失，光程差为 \(\lambda/2\)，是暗纹。</div></div>
+<div class="cap">镜面反射光等效于来自虚光源 \(S_2\)。屏与镜面接触处 \(L\)：两束光几何路程相等，但反射光有半波损失，光程差为 \(\lambda/2\)，是暗纹。</div></div>
 
 <div class="ex">
 <div class="exh"><span class="tag">例 16-1</span>光源不在对称轴上的双缝干涉 <a class="src" data-s="19"></a></div>
-<p>在双缝干涉实验中，单色光源 \(S_0\) 到两缝 \(S_1\) 和 \(S_2\) 的距离分别为 \(l_1\) 和 \(l_2\)，并且 \(l_1-l_2=3\lambda\)，\(\lambda\) 为入射光的波长，双缝之间的距离为 \(d\)，双缝到屏幕的距离为 \(D\ (D\gg d)\)。求：（1）零级明纹到屏幕中央 O 点的距离；（2）相邻明条纹间的距离。</p>
+<p>在双缝干涉实验中，单色光源 \(S_0\) 到两缝 \(S_1\) 和 \(S_2\) 的距离分别为 \(l_1\) 和 \(l_2\)，并且 \(l_1-l_2=3\lambda\)，\(\lambda\) 为入射光的波长，双缝之间的距离为 \(d\)，双缝到屏幕的距离为 \(D\ (D\gg d)\)。求：（1）零级明纹到屏幕中央 \(O\) 点的距离；（2）相邻明条纹间的距离。</p>
 <details class="figfold"><summary>配图：零级明纹偏离中央（含解答数值）</summary><div class="fig"><svg id="ex1F" class="wide" viewBox="0 0 640 240" role="img" aria-label="例16-1"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>总光程差：</b>两束光分别走 \(S_0S_1P\) 和 \(S_0S_2P\)：\(\delta=(l_2+r_2)-(l_1+r_1)=(r_2-r_1)-(l_1-l_2)=\dfrac{xd}D-3\lambda\)。</div>
-<div class="rs"><b>(1) 零级明纹：</b>\(\delta=0\)：\(x_0=\dfrac{3\lambda D}{d}\)。这里 \(r_2-r_1=3\lambda\gt0\)，P 离 \(S_1\) 较近：零级明纹从 O 点移到了 \(S_1\) 一侧，正好是原来 3 级明纹的位置——\(S_0S_1\) 多走的路，要靠屏前少走的路来补。</div>
+<div class="rs"><b>(1) 零级明纹：</b>\(\delta=0\)：\(x_0=\dfrac{3\lambda D}{d}\)。这里 \(r_2-r_1=3\lambda\gt0\)，\(P\) 离 \(S_1\) 较近：零级明纹从 \(O\) 点移到了 \(S_1\) 一侧，正好是原来 3 级明纹的位置——\(S_0S_1\) 多走的路，要靠屏前少走的路来补。</div>
 <div class="rs"><b>(2) 间距：</b>\(k\) 级明纹 \(\dfrac{x_kd}D-3\lambda=k\lambda\)，\(x_k=(k+3)\dfrac{\lambda D}d\)，\(\Delta x=\dfrac{\lambda D}d\)，不变——整组条纹平移。</div>
-<div class="rs"><b>数值：</b>\(\lambda=600\,\mathrm{nm}\)，\(d=0.2\,\mathrm{mm}\)，\(D=1\,\mathrm m\)：零级明纹在 \(x_0=9\,\mathrm{mm}\) 处，间距仍为 3 mm。</div>
+<div class="rs"><b>数值：</b>\(\lambda=600\,\mathrm{nm}\)，\(d=0.2\,\mathrm{mm}\)，\(D=1\,\mathrm m\)：零级明纹在 \(x_0=9\,\mathrm{mm}\) 处，间距仍为 \(3\,\mathrm{mm}\)。</div>
 </div>
 </div>
 
@@ -60,7 +60,7 @@
 <div class="formula boxed">\[ \text{光程 }L=nr,\qquad \text{光程差 }\delta=n_2r_2-n_1r_1,\qquad \Delta\varphi=\frac{2\pi}{\lambda}\delta\quad(\lambda\text{ 为真空中波长}) \]</div>
 <p>光程把介质中的路程折算成真空中的路程，此后一律用真空波长 \(\lambda\)。两同相相干光源发出的光：\(\delta=\pm k\lambda\) 明纹，\(\delta=\pm(2k+1)\frac\lambda2\) 暗纹 <a class="src" data-s="23"></a>。透镜不引起附加光程差：平行光经透镜会聚到焦点，各条光线的光程相等 <a class="src" data-s="24"></a>。</p>
 <div class="panel fig"><svg id="opF" class="wide" viewBox="0 0 640 200" role="img" aria-label="光程"></svg>
-<div class="cap">两束光都走 3 mm 的几何路程，下面一束穿过 1 mm 厚、\(n=1.5\) 的玻璃。光程多出 \((n-1)t=0.5\,\mathrm{mm}\)，对 \(\lambda=600\,\mathrm{nm}\) 是 833 个波长。</div></div>
+<div class="cap">两束光都走 \(3\,\mathrm{mm}\) 的几何路程，下面一束穿过 \(1\,\mathrm{mm}\) 厚、\(n=1.5\) 的玻璃。光程多出 \((n-1)t=0.5\,\mathrm{mm}\)，对 \(\lambda=600\,\mathrm{nm}\) 是 833 个波长。</div></div>
 <h3>反射光的相位突变 <a class="src" data-s="25"></a></h3>
 <div class="key">光从<b>光疏介质</b>（\(n\) 小）射向<b>光密介质</b>（\(n\) 大）的界面<b>反射</b>时，反射光有 \(\pi\) 的相位突变，光程附加 \(\lambda/2\)（半波损失）。折射光和从光密到光疏的反射光都没有。<br>薄膜问题判断办法：看上下两个表面的反射，<b>一个有、一个没有</b>半波损失 → 光程差加 \(\lambda/2\)；<b>两个都有或都没有</b> → 不加。</div>
 <h3>薄膜的光程差 <a class="src" data-s="26"></a> <a class="src" data-s="27"></a></h3>
@@ -69,11 +69,11 @@
 <div class="panel fig"><svg id="filmF" class="wide" viewBox="0 0 640 250" role="img" aria-label="薄膜干涉的光程差"></svg>
 <div class="cap">肥皂膜 \(n=1.33\)，上下都是空气（\(n_1=n_2=1\)），厚 \(d=320\,\mathrm{nm}\)，正入射。上表面反射（疏 → 密）有半波损失，下表面反射（密 → 疏）没有：\(\delta=2nd+\frac\lambda2=851\,\mathrm{nm}+\frac\lambda2\)。\(k=2\) 时 \(\lambda=567\,\mathrm{nm}\) 的黄绿光加强，膜呈黄绿色。</div></div>
 <details class="deriv"><summary>推导过程：\(\delta=2d\sqrt{n^2-n_1^2\sin^2i}\)</summary>
-<div class="fig nofig"><div class="cap">配图见上方：入射点 A，下表面反射点 C，出射点 B，从 B 向光线 1 作垂线 BD（BD 上各点同相）。</div></div>
-<div class="step"><b>①</b><div>光线 2 走 A→C→B，在膜内；光线 1 走 A→D，在膜外。\(\delta_1=n(AC+CB)-n_1AD\)。</div></div>
+<div class="fig nofig"><div class="cap">配图见上方：入射点 \(A\)，下表面反射点 \(C\)，出射点 \(B\)，从 \(B\) 向光线 1 作垂线 \(BD\)（\(BD\) 上各点同相）。</div></div>
+<div class="step"><b>①</b><div>光线 2 走 \(A\to C\to B\)，在膜内；光线 1 走 \(A\to D\)，在膜外。\(\delta_1=n(AC+CB)-n_1AD\)。</div></div>
 <div class="step"><b>②</b><div>几何：\(AC=CB=\dfrac{d}{\cos\gamma}\)，\(AB=2d\tan\gamma\)，\(AD=AB\sin i=2d\tan\gamma\sin i\)。</div></div>
 <div class="step"><b>③</b><div>折射定律 \(n_1\sin i=n\sin\gamma\)：\(n_1AD=2d\tan\gamma\cdot n\sin\gamma\)。\(\delta_1=\dfrac{2nd}{\cos\gamma}(1-\sin^2\gamma)=2nd\cos\gamma=2d\sqrt{n^2-n_1^2\sin^2i}\)。</div></div>
-<div class="step"><b>④</b><div>再按两个表面的反射情况加上 \(\delta'\)。图中的数：\(2\times1.33\times320=851\,\mathrm{nm}\)，\(851+\frac\lambda2=k\lambda\) → \(\lambda=\dfrac{851}{k-1/2}\)：\(k=2\) 得 567 nm，\(k=3\) 得 340 nm（紫外，看不见）。</div></div>
+<div class="step"><b>④</b><div>再按两个表面的反射情况加上 \(\delta'\)。图中的数：\(2\times1.33\times320=851\,\mathrm{nm}\)，\(851+\frac\lambda2=k\lambda\) → \(\lambda=\dfrac{851}{k-1/2}\)：\(k=2\) 得 \(567\,\mathrm{nm}\)，\(k=3\) 得 \(340\,\mathrm{nm}\)（紫外，看不见）。</div></div>
 </details>
 
 <div class="ex">
@@ -82,7 +82,7 @@
 <details class="figfold"><summary>配图：零级明纹向贴片一侧移动（含解答数值）</summary><div class="fig"><svg id="ex2F" class="wide" viewBox="0 0 640 240" role="img" aria-label="例16-2"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>新的光程差：</b>\(\delta_{\text{新}}=(r_2-d+nd)-r_1=r_2-r_1+(n-1)d\)。</div>
-<div class="rs"><b>零级明纹：</b>\(\delta_{\text{新}}=0\)：\(r_2-r_1=-(n-1)d\lt0\)，即 \(r_2\lt r_1\)，P 点离 \(S_2\) 更近：零级明纹向贴片的 \(S_2\) 一侧（图中向下）移动。</div>
+<div class="rs"><b>零级明纹：</b>\(\delta_{\text{新}}=0\)：\(r_2-r_1=-(n-1)d\lt0\)，即 \(r_2\lt r_1\)，\(P\) 点离 \(S_2\) 更近：零级明纹向贴片的 \(S_2\) 一侧（图中向下）移动。</div>
 <div class="rs"><b>厚度：</b>移到原来 \(k\) 级明纹处，那里原来 \(r_2-r_1=-k\lambda\)（取 \(S_2\) 一侧为负）：\((n-1)d=k\lambda\)，\[d=\frac{k\lambda}{n-1}\]整个条纹组向下平移 \(k\) 条，间距不变。反过来可测折射率 \(n=\dfrac{k\lambda+d}{d}\)。</div>
 <div class="rs"><b>数值：</b>\(n=1.5\)，\(\lambda=600\,\mathrm{nm}\)，移动 5 条：\(d=\dfrac{5\times600}{0.5}\,\mathrm{nm}=6\,\mu\mathrm m\)。</div>
 </div>
@@ -156,7 +156,7 @@
 <li>测透镜曲率半径：\(R=\dfrac{r_{k+m}^2-r_k^2}{m\lambda}\)，用两个环的半径平方差，避开了中心接触不良带来的误差。</li>
 </ul>
 <div class="panel fig"><svg id="newtonF" class="wide" viewBox="0 0 640 250" role="img" aria-label="牛顿环"></svg>
-<div class="cap">\(R=1.0\,\mathrm m\)，钠光 \(\lambda=589\,\mathrm{nm}\)。暗环半径 \(r_k=\sqrt{kR\lambda}\)：0、0.77、1.09、1.33、1.53 mm……右图按比例画出前几个暗环。</div></div>
+<div class="cap">\(R=1.0\,\mathrm m\)，钠光 \(\lambda=589\,\mathrm{nm}\)。暗环半径 \(r_k=\sqrt{kR\lambda}\)：0、0.77、1.09、1.33、\(1.53\,\mathrm{mm}\)……右图按比例画出前几个暗环。</div></div>
 <details class="deriv"><summary>推导过程：\(d=r^2/2R\) 与环半径</summary>
 <div class="fig nofig"><div class="cap">配图见上方左图：直角三角形斜边 \(R\)，直角边 \(R-d\) 和 \(r\)。</div></div>
 <div class="step"><b>①</b><div>\(r^2=R^2-(R-d)^2=2Rd-d^2\)。\(R\gg d\)，略去 \(d^2\)：\(d=\dfrac{r^2}{2R}\)。</div></div>
@@ -179,12 +179,12 @@
 </div>
 
 <h2 id="mich"><span class="n">16.6</span>迈克耳孙干涉仪</h2>
-<p>光源 S 的光经分光板 \(G_1\) 分成两束：一束射向可动镜 \(M_1\)，一束透过补偿板 \(G_2\) 射向固定镜 \(M_2\)，反射回来后在观察处 E 相遇干涉 <a class="src" data-s="60"></a> <a class="src" data-s="61"></a>。\(M_2\) 经 \(G_1\) 成虚像 \(M_2'\)，干涉相当于 \(M_1\) 与 \(M_2'\) 之间的空气薄膜的干涉：\(M_1\perp M_2\) 时是等倾圆环，稍不垂直时是等厚直条纹。</p>
+<p>光源 \(S\) 的光经分光板 \(G_1\) 分成两束：一束射向可动镜 \(M_1\)，一束透过补偿板 \(G_2\) 射向固定镜 \(M_2\)，反射回来后在观察处 \(E\) 相遇干涉 <a class="src" data-s="60"></a> <a class="src" data-s="61"></a>。\(M_2\) 经 \(G_1\) 成虚像 \(M_2'\)，干涉相当于 \(M_1\) 与 \(M_2'\) 之间的空气薄膜的干涉：\(M_1\perp M_2\) 时是等倾圆环，稍不垂直时是等厚直条纹。</p>
 <div class="panel fig"><svg id="michF" class="wide" viewBox="0 0 640 260" role="img" aria-label="迈克耳孙干涉仪"></svg>
 <div class="cap">\(M_1\) 平移 \(\Delta d\)，两臂的光程差改变 \(2\Delta d\)，视场中移过的条纹数 \(N=2\Delta d/\lambda\)。数值：\(\lambda=628.9\,\mathrm{nm}\)，数得 2048 条，\(\Delta d=0.644\,\mathrm{mm}\)。</div></div>
 <div class="formula boxed">\[ \Delta\delta=2\Delta d=N\lambda\ \Rightarrow\ \Delta d=N\frac\lambda2;\qquad \text{一臂插入厚 }t\text{、折射率 }n\text{ 的薄片：}N=\frac{2(n-1)t}{\lambda} \]</div>
-<p>应用 <a class="src" data-s="63"></a>：精确测量微小位移或波长（精度达 \(\lambda/2\) 量级）、测薄膜厚度或折射率、研究光谱精细结构。2015 年探测到引力波的 LIGO 就是臂长 4 km 的迈克耳孙干涉仪。</p>
-<div class="q" data-a="1"><div class="qt">课件例题 <a class="src" data-s="64"></a>：用迈克耳孙干涉仪测微小的位移。若入射光波长 \(\lambda=628.9\,\mathrm{nm}\)，当动臂反射镜移动时，干涉条纹移动了 2048 条，反射镜移动的距离为（　）。</div><div class="opts"><button>1.288 mm</button><button>0.644 mm</button><button>0.322 mm</button></div>
+<p>应用 <a class="src" data-s="63"></a>：精确测量微小位移或波长（精度达 \(\lambda/2\) 量级）、测薄膜厚度或折射率、研究光谱精细结构。2015 年探测到引力波的 LIGO 就是臂长 \(4\,\mathrm{km}\) 的迈克耳孙干涉仪。</p>
+<div class="q" data-a="1"><div class="qt">课件例题 <a class="src" data-s="64"></a>：用迈克耳孙干涉仪测微小的位移。若入射光波长 \(\lambda=628.9\,\mathrm{nm}\)，当动臂反射镜移动时，干涉条纹移动了 2048 条，反射镜移动的距离为（　）。</div><div class="opts"><button>\(1.288\,\mathrm{mm}\)</button><button>\(0.644\,\mathrm{mm}\)</button><button>\(0.322\,\mathrm{mm}\)</button></div>
 <div class="qex">✓ 正确。\(2\Delta d=N\lambda\)，\(\Delta d=\frac{2048\times628.9\times10^{-9}}{2}=0.644\times10^{-3}\,\mathrm m\)。注意光走了一个来回，移动距离只是光程差变化的一半。</div></div>
 
 <h2 id="sum"><span class="n">小结</span>本章小结与自测</h2>
@@ -196,13 +196,13 @@
 <tr><td><b>牛顿环</b></td><td>\(d=r^2/2R\)；暗环 \(r=\sqrt{kR\lambda}\)；中心暗斑；\(R=(r_{k+m}^2-r_k^2)/(m\lambda)\)</td></tr>
 <tr><td><b>迈克耳孙</b></td><td>\(\Delta d=N\lambda/2\)；插片 \(N=2(n-1)t/\lambda\)</td></tr>
 </tbody></table></div>
-<div class="q" data-a="2"><div class="qt">1. 杨氏双缝实验中把双缝间距减小一半，屏上条纹间距变为原来的（　）。</div><div class="opts"><button>一半</button><button>不变</button><button>2 倍</button></div>
+<div class="q" data-a="2"><div class="qt">1. 杨氏双缝实验中把双缝间距减小一半，屏上条纹间距变为原来的（　）。</div><div class="opts"><button>一半</button><button>不变</button><button>\(2\) 倍</button></div>
 <div class="qex">✓ 正确。\(\Delta x=D\lambda/d\)。</div></div>
-<div class="q" data-a="0"><div class="qt">2. 整个双缝装置浸入水中（\(n=1.33\)），条纹间距（　）。</div><div class="opts"><button>变为原来的 1/1.33</button><button>变为原来的 1.33 倍</button><button>不变</button></div>
+<div class="q" data-a="0"><div class="qt">2. 整个双缝装置浸入水中（\(n=1.33\)），条纹间距（　）。</div><div class="opts"><button>变为原来的 \(1/1.33\)</button><button>变为原来的 \(1.33\) 倍</button><button>不变</button></div>
 <div class="qex">✓ 正确。水中波长 \(\lambda/n\)，\(\Delta x=\frac{D\lambda}{nd}\)。</div></div>
 <div class="q" data-a="1"><div class="qt">3. 空气劈尖的夹角增大，干涉条纹（　）。</div><div class="opts"><button>变疏</button><button>变密，并向棱边移动</button><button>不变</button></div>
 <div class="qex">✓ 正确。\(l=\lambda/(2\theta)\) 变小；同一厚度的位置向棱边靠近。</div></div>
-<div class="q" data-a="0"><div class="qt">4. 牛顿环装置中的空气换成折射率为 1.33 的水，暗环半径（　）。</div><div class="opts"><button>变为原来的 1/√1.33</button><button>不变</button><button>变为原来的 1.33 倍</button></div>
+<div class="q" data-a="0"><div class="qt">4. 牛顿环装置中的空气换成折射率为 1.33 的水，暗环半径（　）。</div><div class="opts"><button>变为原来的 \(1/\sqrt{1.33}\)</button><button>不变</button><button>变为原来的 \(1.33\) 倍</button></div>
 <div class="qex">✓ 正确。\(2nd=k\lambda\)，\(r^2=kR\lambda/n\)。</div></div>
 
 <details class="gallery"><summary>浏览本章全部课件页（65 页，点击放大）</summary></details>
@@ -211,7 +211,7 @@
 
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/auto-render.min.js"></script>
-<script src="assets/common.js"></script>
-<script src="assets/ch16.js"></script>
+<script src="assets/common.js?v=20261129"></script>
+<script src="assets/ch16.js?v=20261129"></script>
 </body>
 </html>
