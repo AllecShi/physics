@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第18章 光的偏振 · 大学物理讲义</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261217">
+<link rel="stylesheet" href="assets/study.css?v=20261217">
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="本章目录"></nav>
+<article>
+<div class="eyebrow">第 18 章 · 课件 23 页</div>
+<h1>光的偏振</h1>
+<p class="lead">干涉和衍射说明光是波，但分不出它是横波还是纵波。偏振回答了这个问题：光矢量 \(\vec E\) 垂直于传播方向振动，而且可以只在某一个方向上振动，所以光是横波。本章先认识几种偏振状态，再学两种获得偏振光的方法：偏振片（马吕斯定律）和反射（布儒斯特定律）。</p>
+<div class="key"><b>本章学习目标</b> <a class="src" data-s="3"></a><br>① 理解线偏振光、自然光、部分偏振光，知道圆偏振光和椭圆偏振光　② 理解起偏和检偏，掌握马吕斯定律　③ 掌握布儒斯特定律，会用它测折射率，会判断反射光和折射光的偏振状态</div>
+
+<h2 id="state"><span class="n">18.1</span>光的偏振状态</h2>
+<p>偏振是横波特有的性质 <a class="src" data-s="5"></a>。包含传播方向和振动方向的平面叫<b>振动面</b>。横波的振动方向垂直于传播方向，在垂直于传播方向的平面内还可以取不同的方向；振动方向相对于传播方向不对称，叫<b>偏振</b>。纵波沿传播方向振动，没有偏振。绳上的横波能穿过与振动方向平行的狭缝，却会被转过 90° 的狭缝挡住；纵波则两种狭缝都能通过。</p>
+<div class="panel fig"><svg id="transF" class="wide" viewBox="0 0 640 220" role="img" aria-label="横波的偏振性"></svg>
+<div class="cap">振动方向竖直、振幅为 \(A\) 的横波：通过竖缝后振幅仍为 \(A\)，再遇到横缝就被挡住，振幅变为 0。纵波通过两种狭缝都不受影响。</div></div>
+<p>光是电磁波，对人眼、感光材料起作用的主要是电场 \(\vec E\)，所以把 \(\vec E\) 叫<b>光矢量</b> <a class="src" data-s="6"></a>。光矢量在传播中始终在一个固定平面内振动的光叫<b>线偏振光</b>（平面偏振光）。画图时，在光线上用<b>短线</b>表示振动在纸面内，用<b>点</b>表示振动垂直于纸面；短线和点的多少表示两个方向光强的相对大小。</p>
+<div class="panel fig"><svg id="notationF" class="wide" viewBox="0 0 640 230" role="img" aria-label="偏振状态的画法"></svg>
+<div class="legend"><span><i class="ef"></i>绿色：光矢量 \(\vec E\) 的振动（短线在纸面内，圆点垂直纸面）</span><span><i style="border-color:var(--ink)"></i>黑色带箭头：光的传播方向</span></div>
+<div class="cap">上：纸面内振动的线偏振光，\(\vec E\) 在纸面内上下振动。下面四行是常用画法：线偏振光（只有短线或只有点）、自然光（短线和点一样多）、部分偏振光（某一种多）。最后一行短线与点为 \(6:2\)，表示纸面内的光强是垂直方向的 3 倍。</div></div>
+<p><b>自然光</b> <a class="src" data-s="7"></a>：普通光源里大量原子各自发出的波列，频率、相位、振动方向都是随机的。统计平均后，在垂直于传播方向的平面内各方向的振动机会均等、振幅相同，没有哪个方向占优势。一束自然光可以分解为两束振动方向互相垂直、强度相等、<b>没有固定相位关系</b>的线偏振光：</p>
+<div class="formula boxed">\[ I_x=I_y=\frac{I_0}2,\qquad I_0=I_x+I_y \]</div>
+<p>这两束线偏振光之间没有恒定的相位差，不能合成为一个确定方向的振动。这一点和两束同相的线偏振光合成一束线偏振光完全不同。</p>
+<div class="panel fig"><svg id="natF" class="wide" viewBox="0 0 640 200" role="img" aria-label="自然光的分解"></svg>
+<div class="cap">左：迎着光看，自然光的光矢量在各方向均匀分布。右：分解为两束各占一半的线偏振光。\(I_0=100\,\mathrm{W/m^2}\) 时，\(I_x=I_y=50\,\mathrm{W/m^2}\)。</div></div>
+<p><b>部分偏振光</b> <a class="src" data-s="8"></a>：某一方向的振动比与它垂直的方向强，介于自然光和线偏振光之间。用<b>偏振度</b>描述：</p>
+<div class="formula boxed">\[ P=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}},\qquad 0\le P\le1 \]</div>
+<p>\(I_{\max}\) 和 \(I_{\min}\) 是用偏振片检验时透射光强的最大值和最小值。自然光 \(P=0\)；线偏振光 \(I_{\min}=0\)，\(P=1\)。</p>
+<div class="panel fig"><svg id="degF" class="wide" viewBox="0 0 640 230" role="img" aria-label="偏振度"></svg>
+<div class="cap">三束光强都是 \(100\,\mathrm{W/m^2}\) 的光，转动检偏的偏振片一周，透射光强随角度 \(\alpha\) 的变化。自然光处处为 50，\(P=0\)；部分偏振光（纸面内 80、垂直方向 20）在 80 和 20 之间变化，\(P=0.6\)；线偏振光在 100 和 0 之间变化，\(P=1\)。</div></div>
+<p><b>圆偏振光和椭圆偏振光</b> <a class="src" data-s="9"></a>：沿传播方向看，光矢量的端点画出一个圆或一个椭圆。它们可以看成两个振动方向互相垂直、相位差恒定的线偏振光的合成（第 13 章相互垂直的两个振动的合成）：</p>
+<div class="formula">\[ E_x=A_x\cos\omega t,\qquad E_y=A_y\cos(\omega t+\phi) \]</div>
+<ul>
+<li>\(\phi=0\) 或 \(\pi\)：合成为线偏振光；</li>
+<li>\(\phi=\pm\pi/2\)：正椭圆偏振光；若 \(A_x=A_y\)，是圆偏振光。</li>
+</ul>
+<p>旋转方向这样判断：<b>迎着光看</b>（光朝观察者射来，图中 \(x\) 向右、\(y\) 向上）。\(\phi=\pi/2\) 时 \(E_y=-A_y\sin\omega t\)：\(t=0\) 时端点在 \((A_x,0)\)，稍后 \(E_x\) 减小、\(E_y\) 变负，端点向下转，是<b>顺时针</b>，课件称为<b>右旋</b>；\(\phi=-\pi/2\) 时逆时针转，是左旋。</p>
+<div class="panel fig"><svg id="ellF" class="wide" viewBox="0 0 640 220" role="img" aria-label="圆偏振光与椭圆偏振光"></svg>
+<div class="cap">\(A_x=1.0\)，\(A_y=0.6\)（任意单位），迎着光看。\(\phi=0\)：沿斜率 \(0.6\) 的直线振动；\(\phi=\pi/2\)：顺时针的正椭圆（右旋）；\(\phi=-\pi/2\)：逆时针（左旋）；\(A_x=A_y=1.0\)、\(\phi=\pi/2\)：右旋圆偏振光。红点是 \(t=0\) 时的端点。</div></div>
+
+<h2 id="malus"><span class="n">18.2</span>起偏与检偏　马吕斯定律</h2>
+<p>从自然光获得线偏振光叫<b>起偏</b>，所用的元件叫起偏器，最常用的是<b>偏振片</b> <a class="src" data-s="11"></a>。偏振片只让沿某一方向振动的光矢量通过，这个方向叫<b>偏振化方向</b>（透振方向），图中用偏振片上的双箭头表示。自然光通过偏振片后，透射光强是原来的一半：\(I_1=I_0/2\) <a class="src" data-s="12"></a>。</p>
+<p>偏振片也可以用来<b>检偏</b>，即检验一束光是否为线偏振光：让光通过偏振片 \(P_2\)，以光线为轴把 \(P_2\) 转一周。线偏振光两次最亮（\(P_2\) 与振动方向平行）、两次消光（垂直）；自然光的强度不变；部分偏振光的强度有变化，但不会降到零。</p>
+<h3>马吕斯定律 <a class="src" data-s="12"></a> <a class="src" data-s="13"></a></h3>
+<div class="formula boxed">\[ I_2=I_1\cos^2\alpha \]</div>
+<p>\(I_1\) 是入射<b>线偏振光</b>的光强，\(\alpha\) 是它的振动方向与检偏器偏振化方向的夹角。注意三点：① 入射光必须是线偏振光，不是自然光；② \(I_2\) 与 \(\cos^2\alpha\) 成正比，不是与 \(\cos\alpha\) 成正比；③ 自然光通过第一块偏振片后，\(I_1=I_0/2\)，与第一块偏振片的取向无关。</p>
+<div class="panel fig"><svg id="polF" class="wide" viewBox="0 0 640 210" role="img" aria-label="起偏与检偏"></svg>
+<div class="cap">\(I_0=100\,\mathrm{W/m^2}\) 的自然光通过 \(P_1\) 后，\(I_1=50\,\mathrm{W/m^2}\)。\(P_2\) 与 \(P_1\) 的偏振化方向成 \(\alpha=60^\circ\)：\(I_2=50\cos^260^\circ=12.5\,\mathrm{W/m^2}\)。</div></div>
+<details class="deriv"><summary>推导过程：由振幅的投影得到 \(\cos^2\alpha\)</summary>
+<div class="fig"><svg id="malusF" class="wide" viewBox="0 0 640 220" role="img" aria-label="马吕斯定律的证明"></svg></div>
+<div class="step"><b>①</b><div>入射线偏振光的振幅为 \(E_1\)。把它沿检偏器 \(P_2\) 的偏振化方向和与之垂直的方向分解：\(E_1\cos\alpha\) 和 \(E_1\sin\alpha\)。</div></div>
+<div class="step"><b>②</b><div>只有平行于 \(P_2\) 偏振化方向的分量能透过：\(E_2=E_1\cos\alpha\)。</div></div>
+<div class="step"><b>③</b><div>光强与振幅的平方成正比：\(I_2=I_1\dfrac{E_2^2}{E_1^2}=I_1\cos^2\alpha\)。</div></div>
+<div class="step"><b>④</b><div>\(\alpha=0\) 或 \(\pi\) 时 \(I_2=I_1\)，最亮；\(\alpha=\pi/2\) 或 \(3\pi/2\) 时 \(I_2=0\)，消光；其他情况 \(0\lt I_2\lt I_1\)。图中 \(\alpha=60^\circ\)：振幅剩一半，光强只剩四分之一。</div></div>
+</details>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件例题</span>两个光源的光强之比 <a class="src" data-s="14"></a></div>
+<p>用两偏振片平行放置作为起偏器和检偏器。在它们的偏振化方向成 \(30^\circ\) 角时，观测一光源，又在成 \(60^\circ\) 角时，观测同一位置处的另一光源。两次所得的强度相等。求两光源照到起偏器上的光强之比。</p>
+<details class="figfold"><summary>配图：两次透射光强相等（含解答数值）</summary><div class="fig"><svg id="ex1F" class="wide" viewBox="0 0 640 220" role="img" aria-label="两光源"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>两次透射光强：</b>两个光源都发自然光，强度为 \(I_1\)、\(I_2\)。通过起偏器后各剩一半，再由马吕斯定律：\(I_1'=\dfrac12I_1\cos^230^\circ\)，\(I_2'=\dfrac12I_2\cos^260^\circ\)。</div>
+<div class="rs"><b>相等：</b>\(I_1'=I_2'\)，\(\dfrac{I_1}{I_2}=\dfrac{\cos^260^\circ}{\cos^230^\circ}=\dfrac{1/4}{3/4}=\dfrac13\)。</div>
+<div class="rs"><b>数值：</b>\(I_1=100\,\mathrm{W/m^2}\)，\(I_2=300\,\mathrm{W/m^2}\)：两次都透过 \(37.5\,\mathrm{W/m^2}\)。夹角大的那次透光少，所以第二个光源要强 3 倍。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件练习</span>混合光中自然光与线偏振光之比 <a class="src" data-s="15"></a></div>
+<p>（基础训练 2）一束光是自然光和线偏振光的混合光，让它垂直通过一偏振片。若以此入射光束为轴旋转偏振片，测得透射光强度最大值是最小值的 5 倍，那么入射光束中自然光与线偏振光的光强比值为（　）。(A) \(1/2\)　(B) \(1/3\)　(C) \(1/4\)　(D) \(1/5\)</p>
+<details class="figfold"><summary>配图：透射光强随偏振片转角变化（含解答数值）</summary><div class="fig"><svg id="ex2F" class="wide" viewBox="0 0 640 220" role="img" aria-label="基础训练2"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>透射光强：</b>设自然光强 \(I_0\)、线偏振光强 \(I_1\)。偏振片的偏振化方向与线偏振光振动方向成 \(\alpha\) 角时，透射 \(I=\dfrac12I_0+I_1\cos^2\alpha\)。</div>
+<div class="rs"><b>最大与最小：</b>\(I_{\max}=\dfrac12I_0+I_1\)（\(\alpha=0\)），\(I_{\min}=\dfrac12I_0\)（\(\alpha=90^\circ\)）。</div>
+<div class="rs"><b>结果：</b>\(\dfrac{I_{\max}}{I_{\min}}=5\)：\(\dfrac12I_0+I_1=\dfrac52I_0\)，\(I_1=2I_0\)，\(\dfrac{I_0}{I_1}=\dfrac12\)，选 <b>(A)</b>。这束光的偏振度 \(P=\dfrac{5-1}{5+1}=0.67\)。</div>
+</div>
+</div>
+
+<h2 id="brewster"><span class="n">18.3</span>反射与折射时光的偏振</h2>
+<p>自然光射到两种介质的分界面上时 <a class="src" data-s="17"></a>：（1）一般情况下，反射光和折射光都是部分偏振光；（2）反射光中<b>垂直于入射面</b>的振动（图中的点）占优势，折射光中<b>平行于入射面</b>的振动（短线）占优势；（3）偏振的程度随入射角 \(i\) 变化。</p>
+<div class="panel fig"><svg id="reflF" class="wide" viewBox="0 0 640 230" role="img" aria-label="反射光和折射光的偏振"></svg>
+<div class="cap">从空气射向玻璃（\(n_2=1.50\)），入射角 \(i=30^\circ\)，折射角 \(\gamma=19.5^\circ\)。垂直振动的反射率为 5.8%，平行振动只有 2.5%，所以反射光是点多线少的部分偏振光，折射光则线多点少。</div></div>
+<h3>布儒斯特定律 <a class="src" data-s="18"></a> <a class="src" data-s="19"></a></h3>
+<p>入射角等于某一特定角度 \(i_B\) 时，反射光中只剩下垂直于入射面的振动，成为<b>线偏振光</b>；折射光仍是部分偏振光，但这时它的偏振程度最高。这个角叫<b>布儒斯特角</b>（起偏振角），满足</p>
+<div class="formula boxed">\[ \tan i_B=\frac{n_2}{n_1}=n_{21},\qquad i_B+\gamma=90^\circ \]</div>
+<p>第二式说明：以布儒斯特角入射时，反射光线与折射光线互相垂直。</p>
+<div class="panel fig"><svg id="brewF" class="wide" viewBox="0 0 640 250" role="img" aria-label="布儒斯特角"></svg>
+<div class="cap">\(n_1=1.00\)，\(n_2=1.50\)：\(i_B=56.3^\circ\)，\(\gamma=33.7^\circ\)，反射光与折射光成 \(90^\circ\)。反射光只含垂直振动（点），强度是入射自然光中垂直振动的 15%；折射光含垂直振动的 85% 和全部平行振动 <a class="src" data-s="19"></a>。</div></div>
+<details class="deriv"><summary>推导过程：由 \(i_B+\gamma=90^\circ\) 得到 \(\tan i_B=n_2/n_1\)</summary>
+<div class="fig nofig"><div class="cap">配图见上方：\(i_B=56.3^\circ\)，\(\gamma=33.7^\circ\)。</div></div>
+<div class="step"><b>①</b><div>折射定律：\(n_1\sin i_B=n_2\sin\gamma\)。</div></div>
+<div class="step"><b>②</b><div>\(\gamma=90^\circ-i_B\)，\(\sin\gamma=\cos i_B\)：\(n_1\sin i_B=n_2\cos i_B\)。</div></div>
+<div class="step"><b>③</b><div>\(\tan i_B=\dfrac{n_2}{n_1}\)，即 \(i_B=\arctan\dfrac{n_2}{n_1}\)。空气到玻璃：\(\tan i_B=1.50\)，\(i_B=56.3^\circ\)，\(\gamma=33.7^\circ\)。</div></div>
+<div class="step"><b>④</b><div>补充解释（课件不要求）：反射光是由介质表面附近被折射光带动振动的电子辐射出来的。平行于入射面的振动与折射光线垂直，当 \(i_B+\gamma=90^\circ\) 时，这个振动方向恰好沿着反射光线。振动的电子不向自己的振动方向辐射，所以反射光里没有平行分量。</div></div>
+</details>
+<p>课件 S19 的 15% 和 85% 是玻璃（\(n\approx1.5\)）的数值，换了材料，比例也不同。下图给出玻璃的反射率随入射角的变化（用菲涅耳公式算出，课件不要求公式）：垂直振动的反射率总是大于平行振动，这就是反射光中垂直振动占优势的原因。</p>
+<div class="panel fig"><svg id="fresF" class="wide" viewBox="0 0 640 230" role="img" aria-label="玻璃的反射率"></svg>
+<div class="cap">玻璃 \(n=1.50\)。\(i=56.3^\circ\) 时平行振动的反射率 \(R_\parallel=0\)，垂直振动 \(R_\perp=14.8\%\)；入射角越大，两者都增大，掠射时趋于 100%。</div></div>
+<h3>布儒斯特定律的应用 <a class="src" data-s="20"></a></h3>
+<ul>
+<li><b>玻璃片堆</b>：一次反射只反掉垂直振动的 15%，透射光偏振得很不彻底。把许多玻璃片叠起来，都以布儒斯特角入射，每经过一个表面就再反掉一部分垂直振动，透射光越来越接近振动在入射面内的线偏振光；反射光则是振动垂直于入射面的线偏振光。</li>
+<li><b>测不透明介质的折射率</b>：逐渐改变入射角，用偏振片检验反射光，反射光恰好成为线偏振光时的入射角就是 \(i_B\)，\(n_2=n_1\tan i_B\)。</li>
+</ul>
+<div class="panel fig"><svg id="pileF" class="wide" viewBox="0 0 640 230" role="img" aria-label="玻璃片堆"></svg>
+<div class="cap">10 片玻璃有 20 个表面，每个表面让垂直振动透过 85%：垂直振动剩下 \(0.85^{20}=3.9\%\)，平行振动几乎全部透过。入射自然光两个分量各为 50（任意单位），透射光中垂直分量 1.9、平行分量 50，偏振度 \(P=0.93\)。</div></div>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件例题</span>用布儒斯特角测折射率 <a class="src" data-s="21"></a></div>
+<p>利用布儒斯特定律可以测定不透明介质（如珐琅等釉质）的折射率。当一束平行自然光从空气中以 \(58^\circ\) 角入射到某介质材料表面上时，检验出反射光是线偏振光，求该介质的折射率。</p>
+<details class="figfold"><summary>配图：\(58^\circ\) 就是布儒斯特角（含解答数值）</summary><div class="fig"><svg id="ex3F" class="wide" viewBox="0 0 640 220" role="img" aria-label="测折射率"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>判断：</b>反射光是线偏振光，说明 \(58^\circ\) 就是布儒斯特角。</div>
+<div class="rs"><b>计算：</b>\(n_2=n_1\tan i_B=1.00\times\tan58^\circ=1.60\)。</div>
+<div class="rs"><b>验证：</b>折射角 \(\gamma=90^\circ-58^\circ=32^\circ\)，\(\dfrac{\sin58^\circ}{\sin32^\circ}=\dfrac{0.848}{0.530}=1.60\)，与折射定律一致。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件练习</span>画出反射光和折射光的振动方向 <a class="src" data-s="22"></a></div>
+<p>（自测提高 6）在五个图中，前四个图表示线偏振光入射于两种介质分界面上，最后一图表示入射光是自然光。\(n_1\)、\(n_2\) 为两种介质的折射率，图中入射角 \(i_0=\arctan(n_2/n_1)\)，\(i\neq i_0\)。试在图上画出实际存在的折射光线和反射光线，并用点或短线把振动方向表示出来。</p>
+<details class="figfold"><summary>配图：五种情况的答案（含解答数值）</summary><div class="fig"><svg id="ex4F" class="wide" viewBox="0 0 640 230" role="img" aria-label="自测提高6"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>原则：</b>反射和折射不会产生新的振动方向。入射光只含垂直振动（点）或只含平行振动（短线）时，反射光和折射光的振动方向都与入射光相同。</div>
+<div class="rs"><b>图 1、2（\(i\neq i_0\)）：</b>反射光和折射光都有，振动方向与入射光相同：图 1 都是点，图 2 都是短线。</div>
+<div class="rs"><b>图 3（\(i_0\)，垂直振动）：</b>垂直振动在布儒斯特角下照样反射，反射光和折射光都是点。</div>
+<div class="rs"><b>图 4（\(i_0\)，平行振动）：</b>布儒斯特角下平行振动不反射，<b>没有反射光</b>，只有折射光（短线），光全部进入第二种介质。</div>
+<div class="rs"><b>图 5（\(i_0\)，自然光）：</b>反射光是只有点的线偏振光；折射光是部分偏振光，短线多、点少。图中按 \(n_1=1.00\)、\(n_2=1.50\) 画：\(i_0=56.3^\circ\)，\(\gamma=33.7^\circ\)；图 1、2 取 \(i=30^\circ\)。</div>
+</div>
+</div>
+
+<h2 id="sum"><span class="n">小结</span>本章小结与自测</h2>
+<div class="tbl"><table><tbody>
+<tr><td><b>偏振状态</b></td><td>线偏振光 \(P=1\)；自然光 \(I_x=I_y=I_0/2\)，\(P=0\)；部分偏振光 \(P=\dfrac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}\)；两垂直振动相位差 \(\pm\pi/2\) 合成正椭圆、圆偏振光</td></tr>
+<tr><td><b>偏振片</b></td><td>自然光通过后 \(I_0/2\)；马吕斯定律 \(I_2=I_1\cos^2\alpha\)（入射光须为线偏振光）</td></tr>
+<tr><td><b>布儒斯特定律</b></td><td>\(\tan i_B=n_2/n_1\)，\(i_B+\gamma=90^\circ\)；反射光是振动垂直于入射面的线偏振光，折射光是部分偏振光</td></tr>
+</tbody></table></div>
+<div class="q" data-a="2"><div class="qt">1. 两块偏振片的偏振化方向互相垂直，中间插入第三块，它与前后两块都成 \(45^\circ\)。强度为 \(I_0\) 的自然光依次通过三块偏振片后，光强为（　）。</div><div class="opts"><button>\(I_0/2\)</button><button>\(I_0/4\)</button><button>\(I_0/8\)</button><button>\(0\)</button></div>
+<div class="qex">✓ 正确。\(\dfrac{I_0}2\cos^245^\circ\cos^245^\circ=\dfrac{I_0}8\)。不插中间那块时是 0，插进去反而透光。</div></div>
+<div class="q" data-a="0"><div class="qt">2. 光从水（\(n=1.33\)）射向玻璃（\(n=1.50\)），布儒斯特角是（　）。</div><div class="opts"><button>\(48.4^\circ\)</button><button>\(56.3^\circ\)</button><button>\(53.1^\circ\)</button></div>
+<div class="qex">✓ 正确。\(\tan i_B=n_2/n_1=1.50/1.33=1.128\)，\(i_B=48.4^\circ\)。\(56.3^\circ\) 是从空气射向玻璃，\(53.1^\circ\) 是从空气射向水。</div></div>
+<div class="q" data-a="1"><div class="qt">3. 自然光以布儒斯特角从空气射到玻璃上，折射光是（　）。</div><div class="opts"><button>线偏振光</button><button>部分偏振光</button><button>自然光</button></div>
+<div class="qex">✓ 正确。只有反射光是线偏振光；折射光含全部平行振动和 85% 的垂直振动，是部分偏振光。</div></div>
+<div class="q" data-a="1"><div class="qt">4. 用偏振片检验一束光，以光线为轴旋转一周，透射光强始终不变。这束光（　）。</div><div class="opts"><button>一定是自然光</button><button>可能是自然光，也可能是圆偏振光</button><button>是线偏振光</button></div>
+<div class="qex">✓ 正确。圆偏振光在各方向的分量也一样大，只用一块偏振片分不出它和自然光。</div></div>
+</article>
+</div>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/common.js?v=20261217"></script>
+<script src="assets/ch18.js?v=20261217"></script>
+<script src="assets/lessons.js?v=20261217"></script>
+<script src="assets/study.js?v=20261217"></script>
+</body>
+</html>

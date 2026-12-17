@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第17章 光的衍射 · 大学物理讲义</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261217">
+<link rel="stylesheet" href="assets/study.css?v=20261217">
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="本章目录"></nav>
+<article>
+<div class="eyebrow">第 17 章 · 课件 61 页</div>
+<h1>光的衍射</h1>
+<p class="lead">第 16 章的干涉是几束光的叠加；衍射是一束光通过缝或孔之后，波阵面上无数子波的叠加，所以衍射本质上也是干涉，是“无限多束光”的干涉。方法仍然是算光程差，只是要把缝分成许多份再相加：单缝用<b>半波带法</b>；光栅的光强是<b>单缝衍射 × 多缝干涉</b>。圆孔衍射决定了望远镜、显微镜和人眼能分辨多小的细节。</p>
+<div class="key"><b>本章学习目标</b> <a class="src" data-s="3"></a><br>① 了解衍射现象和两类衍射，理解惠更斯-菲涅耳原理　② 会用半波带法分析单缝夫琅禾费衍射，会算条纹的位置和宽度　③ 理解圆孔衍射和瑞利判据，会算最小分辨角　④ 掌握光栅方程、最高级次、缺级和斜入射　⑤ 会分析光栅光谱的重叠，会算光栅的分辨本领</div>
+
+<h2 id="huygens"><span class="n">17.1</span>光的衍射现象与惠更斯-菲涅耳原理</h2>
+<p>光在传播中遇到障碍物，会绕过障碍物的边缘继续前进，并在几何阴影区里形成明暗相间的条纹，这就是光的衍射 <a class="src" data-s="5"></a>。衍射是否明显，取决于缝或孔的线度 \(a\) 与波长 \(\lambda\) 之比 <a class="src" data-s="6"></a>：\(a\gg\lambda\) 时光几乎沿直线传播，用几何光学就够了；\(a\) 接近 \(\lambda\) 时衍射很显著。粗略地说，光通过宽 \(a\) 的缝以后，会向两侧张开约 \(\lambda/a\) 的角度。</p>
+<div class="panel fig"><svg id="diffF" class="wide" viewBox="0 0 640 230" role="img" aria-label="缝宽与衍射"></svg>
+<div class="cap">\(\lambda=600\,\mathrm{nm}\)，屏距 \(D=1\,\mathrm m\)。缝宽 \(1\,\mathrm{mm}\) 时张角只有 \(\lambda/a=6\times10^{-4}\,\mathrm{rad}\)，屏上亮带只比缝宽出约 \(1.2\,\mathrm{mm}\)，看上去就是缝的影子。缝宽 \(0.02\,\mathrm{mm}\) 时张角为 \(0.03\,\mathrm{rad}\)，中央亮区宽 \(60\,\mathrm{mm}\)，是缝宽的 3000 倍。</div></div>
+<p>衍射装置由光源、衍射屏和接收屏组成，按三者之间的距离分为两类 <a class="src" data-s="7"></a>。<b>菲涅耳衍射</b>：光源或接收屏到衍射屏的距离有限。<b>夫琅禾费衍射</b>：两者都在无限远，即入射光和衍射光都是平行光。实验室里用两块透镜实现后者：光源放在第一块透镜的焦点上，得到平行光；第二块透镜把同一方向的衍射光会聚到焦平面上的屏上。本章只讨论夫琅禾费衍射。</p>
+<div class="panel fig"><svg id="typesF" class="wide" viewBox="0 0 640 210" role="img" aria-label="菲涅耳衍射与夫琅禾费衍射"></svg>
+<div class="cap">夫琅禾费衍射中，屏上一点 \(P\) 只对应一个衍射角 \(\theta\)，\(P\) 到中心 \(O\) 的距离 \(x=f\tan\theta\)。例如 \(f=0.50\,\mathrm m\)、\(\theta=0.010\,\mathrm{rad}\) 时，\(x=5.0\,\mathrm{mm}\)。</div></div>
+<p><b>惠更斯原理</b> <a class="src" data-s="8"></a>：波阵面上的每一点都可以看成发射子波的新波源，子波的包络就是新的波阵面。它能说明光为什么会绕到障碍物后面，却说不出那里的光有多强。菲涅耳补充了一条：同一波阵面上发出的子波是相干的，空间各点的光强由所有子波的相干叠加决定 <a class="src" data-s="9"></a> <a class="src" data-s="10"></a>。这就是<b>惠更斯-菲涅耳原理</b>：</p>
+<div class="formula boxed">\[ E_P=\int_S C\,\frac{a(S)K(\theta)}{r}\cos\!\left[2\pi\left(\frac tT-\frac r\lambda\right)+\varphi_0\right]\mathrm dS,\qquad K(\theta)=\frac12(1+\cos\theta) \]</div>
+<p>式中 \(\mathrm dS\) 是波阵面上的面元，\(r\) 是面元到 \(P\) 点的距离，\(\theta\) 是 \(\vec r\) 与面元法线 \(\vec e_n\) 的夹角。倾斜因子 \(K(\theta)\) 使子波主要向前传播。\(P\) 点的振动是无限多个子波相干叠加的结果。直接积分很复杂，课件用两种简化方法：<b>半波带法</b>（代数相加）和<b>振幅矢量法</b>（作图相加）。</p>
+<div class="panel fig"><svg id="hfF" class="wide" viewBox="0 0 640 220" role="img" aria-label="惠更斯-菲涅耳原理"></svg>
+<div class="cap">左：面元 \(\mathrm dS\) 在 \(P\) 点引起的振动，振幅正比于 \(K(\theta)/r\)。右：倾斜因子 \(K(0)=1\)，\(K(90^\circ)=0.5\)，\(K(180^\circ)=0\)，子波不向后传播。</div></div>
+
+<h2 id="slit"><span class="n">17.2.1</span>单缝夫琅禾费衍射：半波带法</h2>
+<p>单色线光源放在透镜 \(L_1\) 的焦点上，平行光垂直照射宽为 \(a\) 的单缝 \(AB\)，透镜 \(L_2\) 把衍射光会聚到焦平面上的屏上 <a class="src" data-s="12"></a>。屏上是平行于缝的直条纹：中央明纹又宽又亮，两侧对称地排着较窄、较暗的明纹。</p>
+<p>缝上每一点都向各个方向发出子波 <a class="src" data-s="13"></a>。取衍射角为 \(\theta\) 的一组平行光，它们经透镜会聚到屏上同一点 \(P\)。从 \(A\) 向这组光线作垂线 \(AC\)：\(AC\) 以后各光线到 \(P\) 的光程相等（透镜不引起附加光程差），所以 \(P\) 点的明暗只取决于两条边缘光线的光程差</p>
+<div class="formula boxed">\[ \delta=BC=a\sin\theta \]</div>
+<p>\(\theta=0\) 时各光线同相，会聚到中心 \(P_0\)，这里是中央明纹。</p>
+<div class="panel fig"><svg id="slitF" class="wide" viewBox="0 0 640 270" role="img" aria-label="单缝衍射的光程差"></svg>
+<div class="cap">\(a=0.10\,\mathrm{mm}\)，\(\lambda=600\,\mathrm{nm}\)，\(f=0.50\,\mathrm m\)。图中画的是 \(BC=\lambda\) 的一组光线：\(\sin\theta=\lambda/a=6\times10^{-3}\)，会聚点离中心 \(x=f\theta=3.0\,\mathrm{mm}\)。角度放大了很多倍。</div></div>
+<h3>菲涅耳半波带法 <a class="src" data-s="14"></a> <a class="src" data-s="15"></a></h3>
+<p>作一组平行于 \(AC\) 的平面，相邻两平面相距 \(\lambda/2\)，把 \(BC\) 分成若干段。这组平面同时把缝 \(AB\) 分成面积相等的若干条带，叫<b>半波带</b>。相邻两个半波带上的对应点（例如两条带各自的上边缘）发出的光，到 \(P\) 点的光程差都是 \(\lambda/2\)，相位差为 \(\pi\)，两两抵消。于是：</p>
+<ul>
+<li>\(BC\) 是 \(\lambda/2\) 的<b>偶数</b>倍：缝被分成偶数个半波带，全部两两抵消，\(P\) 点是<b>暗纹</b>；</li>
+<li>\(BC\) 是 \(\lambda/2\) 的<b>奇数</b>倍：两两抵消后还剩一个半波带，\(P\) 点是<b>明纹</b>；</li>
+<li>\(BC\) 不是 \(\lambda/2\) 的整数倍：亮度介于明暗之间。</li>
+</ul>
+<div class="formula boxed">\[ a\sin\theta=\begin{cases}0 & \text{中央明纹中心}\\ \pm2k\cdot\dfrac\lambda2=\pm k\lambda & \text{暗纹}\\ \pm(2k+1)\dfrac\lambda2 & \text{明纹（近似）}\end{cases}\qquad k=1,2,3,\dots \]</div>
+<div class="panel fig"><svg id="zoneF" class="wide" viewBox="0 0 640 250" role="img" aria-label="半波带"></svg>
+<div class="cap">同一条缝在不同衍射角下分出的半波带数不同。左：\(a\sin\theta=\lambda\)，分成 2 个带，带 1 与带 2 抵消，是第 1 级暗纹。右：\(a\sin\theta=\frac32\lambda\)，分成 3 个带，带 1 与带 2 抵消后剩下带 3，是第 1 级明纹 <a class="src" data-s="16"></a>。</div></div>
+<p>注意两点。暗纹的 \(k\) 从 1 开始，\(a\sin\theta=0\) 是中央明纹的中心，不是暗纹。明纹条件 \((2k+1)\lambda/2\) 是半波带法的近似：用下面的振幅矢量法精确计算，第 1、2 级明纹在 \(a\sin\theta=1.43\lambda\) 和 \(2.46\lambda\)，与 \(1.5\lambda\)、\(2.5\lambda\) 很接近。</p>
+<details class="deriv"><summary>推导过程：用振幅矢量法求单缝的光强分布</summary>
+<div class="fig"><svg id="phasorF" class="wide" viewBox="0 0 640 220" role="img" aria-label="单缝的振幅矢量图"></svg></div>
+<div class="step"><b>①</b><div>把缝分成 \(N\) 条很窄的带，每条带在 \(P\) 点引起的振动振幅相同，相邻两条带的相位差也相同。从 \(A\) 到 \(B\) 的总相位差记为 \(2\beta\)：\(2\beta=\dfrac{2\pi}{\lambda}a\sin\theta\)，即 \(\beta=\dfrac{\pi a\sin\theta}{\lambda}\)。</div></div>
+<div class="step"><b>②</b><div>把 \(N\) 个小矢量首尾相接。\(\theta=0\) 时它们排成一条直线，总长 \(E_0\)；\(\theta\neq0\) 时每个矢量比前一个多转一个小角度，\(N\to\infty\) 时连成一段弧长为 \(E_0\)、圆心角为 \(2\beta\) 的圆弧。</div></div>
+<div class="step"><b>③</b><div>合振幅是这段弧的弦长。圆的半径 \(R=\dfrac{E_0}{2\beta}\)，弦长 \(E=2R\sin\beta=E_0\dfrac{\sin\beta}{\beta}\)，所以光强 \[I=I_0\left(\frac{\sin\beta}{\beta}\right)^2\]</div></div>
+<div class="step"><b>④</b><div>暗纹：\(\sin\beta=0\) 且 \(\beta\neq0\)，即 \(\beta=k\pi\)，\(a\sin\theta=k\lambda\)。这时圆弧正好绕成 \(k\) 个整圆，与半波带法的结论一致。</div></div>
+<div class="step"><b>⑤</b><div>图中的数值：\(a\sin\theta=\lambda/2\) 时圆弧是半个圆，\(E=\frac2\pi E_0\)，\(I=0.405I_0\)；\(a\sin\theta=\lambda\) 时绕成一个整圆，\(E=0\)；\(a\sin\theta=1.5\lambda\) 时绕 1.5 圈，弦是直径，\(E=\dfrac{E_0}{1.5\pi}\)，\(I=0.045I_0\)，这就是第 1 级明纹的亮度。精确的极大位置要解 \(\tan\beta=\beta\)，得 \(\beta=1.43\pi\)，\(I=0.047I_0\)。</div></div>
+</details>
+
+<div class="ex">
+<div class="exh"><span class="tag">例 17-1</span>缝宽或波长改变后同一点的明暗 <a class="src" data-s="22"></a> <a class="src" data-s="23"></a></div>
+<p>用波长为 \(\lambda\) 的单色光照射狭缝，得到单缝的夫琅禾费衍射图样，第 3 级暗纹位于屏上的 \(P\) 处。问：（1）若将狭缝宽度缩小一半，那么 \(P\) 处是明纹还是暗纹？（2）若用波长为 \(1.5\lambda\) 的单色光照射狭缝，\(P\) 处是明纹还是暗纹？</p>
+<details class="figfold"><summary>配图：同一个 \(P\) 点分出的半波带数（含解答数值）</summary><div class="fig"><svg id="ex1F" class="wide" viewBox="0 0 640 240" role="img" aria-label="例17-1"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>不变量：</b>\(P\) 点的位置不变，衍射角 \(\theta\) 就不变。原来是第 3 级暗纹：\(a\sin\theta=3\lambda=6\cdot\dfrac\lambda2\)，缝分成 6 个半波带。</div>
+<div class="rs"><b>(1) 缝宽减半：</b>\(a_1\sin\theta=\dfrac12a\sin\theta=\dfrac32\lambda=(2\times1+1)\dfrac\lambda2\)，只有 3 个半波带，\(P\) 处变成<b>第 1 级明纹</b>。</div>
+<div class="rs"><b>(2) 换波长：</b>\(\lambda_2=1.5\lambda\)，\(a\sin\theta=3\lambda=2\lambda_2=4\cdot\dfrac{\lambda_2}2\)，4 个半波带，\(P\) 处是<b>第 2 级暗纹</b>。</div>
+<div class="rs"><b>数值：</b>取 \(\lambda=500\,\mathrm{nm}\)，\(a=0.15\,\mathrm{mm}\)，\(f=0.50\,\mathrm m\)：\(\sin\theta=3\lambda/a=0.010\)，\(P\) 离中心 \(5.0\,\mathrm{mm}\)。缝宽变成 \(0.075\,\mathrm{mm}\) 后，第 1 级明纹约在 \(f\cdot1.5\lambda/a_1=5.0\,\mathrm{mm}\) 处，正好是 \(P\)。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件练习</span>第 2 级暗纹与半波带数 <a class="src" data-s="24"></a></div>
+<p>（基础训练 11）平行单色光垂直入射于单缝上，观察夫琅禾费衍射。若屏上 \(P\) 点处为第二级暗纹，则单缝处波面相应地可划分为______个半波带。若将单缝宽度缩小一半，\(P\) 点处将是______级______纹。</p>
+<details class="figfold"><summary>配图：4 个半波带变成 2 个（含解答数值）</summary><div class="fig"><svg id="ex2F" class="wide" viewBox="0 0 640 210" role="img" aria-label="基础训练11"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>半波带数：</b>第 2 级暗纹 \(a\sin\theta=2\lambda=4\cdot\dfrac\lambda2\)，可划分为 <b>4</b> 个半波带。</div>
+<div class="rs"><b>缝宽减半：</b>\(a'\sin\theta=\dfrac12a\sin\theta=\lambda=2\cdot\dfrac\lambda2\)，剩 2 个半波带，\(P\) 点是第 <b>1</b> 级<b>暗</b>纹。</div>
+<div class="rs"><b>规律：</b>缝宽变为原来的 \(1/m\)，同一方向的半波带数也变为原来的 \(1/m\)。半波带数是偶数还是奇数决定明暗：偶数 \(2k\) 是第 \(k\) 级暗纹，奇数 \(2k+1\) 是第 \(k\) 级明纹。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件练习</span>三个半波带时 \(P\) 点是明纹 <a class="src" data-s="25"></a></div>
+<p>（回答问题 3745）图为单缝衍射装置示意图，对于会聚到 \(P\) 点的衍射光线，单缝宽度 \(a\) 的波阵面恰好可以分成三个半波带，图中光线 1 和 2、光线 3 和 4 在 \(P\) 点引起的光振动都是反相的，一对光线的作用恰好抵消。为什么在 \(P\) 点光强是极大而不是零呢？</p>
+<details class="figfold"><summary>配图：三个半波带与振幅矢量（含解答数值）</summary><div class="fig"><svg id="ex3F" class="wide" viewBox="0 0 640 230" role="img" aria-label="三个半波带"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>参与叠加的光线：</b>会聚到 \(P\) 点的不只是 1、2、3、4 四条光线，而是从缝上无数个点发出的衍射光，\(P\) 点的光强由它们全部相干叠加决定。</div>
+<div class="rs"><b>两带抵消：</b>按半波带法，缝分成 3 个半波带，相邻两带上对应点发出的光到 \(P\) 的光程差都是 \(\lambda/2\)。第 1、2 两个半波带的光全部两两抵消，对光强没有贡献。</div>
+<div class="rs"><b>剩下一带：</b>第 3 个半波带内各点发出的光到 \(P\) 的相位差不超过 \(\pi\)，叠加后的合振幅不为零。在振幅矢量图上，它是半个圆的弦，长 \(\dfrac2\pi\cdot\dfrac{E_0}3\)。与 \(P\) 附近的点相比这是极大值，所以 \(P\) 是第 1 级明纹，光强约为中央的 \(\left(\dfrac{2}{3\pi}\right)^2=4.5\%\)。</div>
+</div>
+</div>
+
+<h2 id="slitw"><span class="n">17.2.2</span>单缝衍射条纹的宽度与光强分布</h2>
+<p>两个第 1 级暗纹之间的区域是中央明纹 <a class="src" data-s="17"></a>。第 1 级暗纹满足 \(a\sin\theta_1=\lambda\)。\(\theta\) 很小时 \(\sin\theta\approx\tan\theta\approx\theta\)，它在屏上的位置 \(x_1=f\tan\theta_1\approx f\lambda/a\)。由此得到 <a class="src" data-s="17"></a> <a class="src" data-s="18"></a>：</p>
+<div class="formula boxed">\[ \Delta\theta_0=\theta_1=\frac\lambda a\ \ \text{（半角宽度）},\qquad \Delta x_0=2x_1=2f\frac\lambda a,\qquad \Delta x=f\frac\lambda a\ \ \text{（其他明纹）} \]</div>
+<p>其他明纹的宽度是相邻两条暗纹之间的距离，角宽度 \(\Delta\theta=(k+1)\dfrac\lambda a-k\dfrac\lambda a=\dfrac\lambda a\)。所以<b>中央明纹的宽度是其他明纹的 2 倍</b>。缝越窄，条纹越宽，衍射越显著 <a class="src" data-s="19"></a>；\(a\gg\lambda\) 时各级条纹都挤到中心，回到几何光学的直线传播。</p>
+<div class="panel fig"><svg id="patF" class="wide" viewBox="0 0 640 280" role="img" aria-label="单缝衍射的光强分布"></svg>
+<div class="cap">\(\lambda=600\,\mathrm{nm}\)，\(a=0.10\,\mathrm{mm}\)，\(f=0.50\,\mathrm m\)。上方是屏上的条纹，下方是光强分布 \(I/I_0\)。暗纹在 \(x=\pm3,\pm6,\pm9\,\mathrm{mm}\)，中央明纹宽 \(6\,\mathrm{mm}\)，其他明纹宽 \(3\,\mathrm{mm}\)。第 1、2 级明纹的光强只有中央的 4.7% 和 1.6%，虚线把它们放大 10 倍画出。</div></div>
+<p>单缝衍射光强分布的特点 <a class="src" data-s="20"></a>：① 光强分布很不均匀，大部分能量集中在中央明纹；② 中央明纹最亮、最宽，宽度约为其他明纹的两倍；③ 各级明纹的光强随级数增大而迅速减小，因为级数越高，抵消后剩下的那一个半波带越窄。</p>
+<details class="figfold demo"><summary>交互演示：改变缝宽和波长，观察条纹</summary>
+<div class="panel">
+<div class="ctl"><label for="sa">\(a\)</label><input type="range" id="sa" min="0.02" max="0.16" step="0.02" value="0.08"><output for="sa"></output></div>
+<div class="ctl"><label for="sl">\(\lambda\)</label><input type="range" id="sl" min="400" max="700" step="10" value="600"><output for="sl"></output></div>
+<div class="fig"><svg id="slitDemo" class="wide" viewBox="0 0 640 230" role="img" aria-label="单缝衍射演示"></svg></div>
+<div class="readout" id="slitDemoOut"></div>
+</div>
+</details>
+<h3>白光入射 <a class="src" data-s="21"></a></h3>
+<p>白光照射时，各种波长的中央明纹中心都在 \(\theta=0\)，叠成白色。其他各级明纹的位置 \(a\sin\theta\approx(2k+1)\lambda/2\) 与波长有关，紫光靠内、红光靠外，形成由紫到红的彩色条纹。照课件的方法，算第 \(k\) 级红光与第 \(k+1\) 级紫光开始重叠的级次（取 \(\lambda_{\text{紫}}=400\,\mathrm{nm}\)，\(\lambda_{\text{红}}=760\,\mathrm{nm}\)）：</p>
+<div class="formula">\[ (2k+1)\frac{\lambda_{\text{红}}}2\ge\big[2(k+1)+1\big]\frac{\lambda_{\text{紫}}}2\ \Rightarrow\ k\ge\frac{3\lambda_{\text{紫}}-\lambda_{\text{红}}}{2(\lambda_{\text{红}}-\lambda_{\text{紫}})}=\frac{1200-760}{720}=0.61 \]</div>
+<p>所以单缝衍射的第 1 级和第 2 级彩色条纹就已经部分重叠。课件这一页的彩色图和“一般从第 2、3 级开始重叠”的说法，与 17.4.5 节光栅光谱的结论相同；单缝的明纹本身很宽，比光栅更早重叠。</p>
+<div class="panel fig"><svg id="whiteF" class="wide" viewBox="0 0 640 210" role="img" aria-label="单缝衍射的白光条纹"></svg>
+<div class="cap">横轴是 \(a\sin\theta\)。第 \(k\) 级彩带从 \((2k+1)\times200\,\mathrm{nm}\)（紫）到 \((2k+1)\times380\,\mathrm{nm}\)（红）：第 1 级为 600～1140 nm，第 2 级为 1000～1900 nm，两者在 1000～1140 nm 之间重叠；级数越高，重叠越多。</div></div>
+
+<h2 id="airy"><span class="n">17.3.1</span>圆孔夫琅禾费衍射</h2>
+<p>把单缝换成小圆孔 <a class="src" data-s="27"></a>：平行单色光通过直径为 \(d\) 的圆孔，再由透镜会聚，屏上中央是一个亮圆斑，外面是一圈圈明暗相间的同心圆环。第一暗环所围的中央亮斑叫<b>艾里斑</b>，集中了 80% 以上的入射光能。艾里斑的角半径（即第一暗环的衍射角）和半径为 <a class="src" data-s="28"></a></p>
+<div class="formula boxed">\[ \theta_1\approx\sin\theta_1=1.22\frac\lambda d,\qquad R=f\tan\theta_1\approx1.22\frac{\lambda}{d}f \]</div>
+<p>与单缝的 \(\lambda/a\) 相比多了一个因子 1.22，它来自圆孔的形状（计算要用贝塞尔函数，不要求推导）。同样，\(\lambda\) 越大或 \(d\) 越小，衍射越明显；\(\lambda/d\ll1\) 时衍射可以忽略。</p>
+<div class="panel fig"><svg id="airyF" class="wide" viewBox="0 0 640 250" role="img" aria-label="圆孔衍射与艾里斑"></svg>
+<div class="cap">\(\lambda=600\,\mathrm{nm}\)，\(d=2.0\,\mathrm{mm}\)，\(f=1.0\,\mathrm m\)：\(\theta_1=3.66\times10^{-4}\,\mathrm{rad}\)，艾里斑半径 \(R=0.37\,\mathrm{mm}\)。右图是光强分布：暗环在 \(\sin\theta=1.22\lambda/d\)、\(2.23\lambda/d\)、\(3.24\lambda/d\)，第一亮环的光强只有中心的 1.7%（虚线放大 10 倍）。</div></div>
+
+<h2 id="resolve"><span class="n">17.3.2</span>光学仪器的分辨率</h2>
+<p>在几何光学里，一个物点成一个像点；考虑透镜孔径的衍射，一个物点的像是一个艾里斑 <a class="src" data-s="29"></a>。两个物点靠得太近，两个艾里斑重叠得太多，就分不清是两个点了。瑞利给出的标准是 <a class="src" data-s="30"></a>：一个物点的艾里斑中心恰好落在另一个艾里斑的第一暗环上时，这两个物点<b>恰能分辨</b>，这叫<b>瑞利判据</b>。这时两个像斑中心的距离等于艾里斑的半径，两个物点对透镜的张角等于艾里斑的角半径 <a class="src" data-s="31"></a>：</p>
+<div class="formula boxed">\[ \theta_R=1.22\frac\lambda d\ \ \text{（最小分辨角）},\qquad R=\frac1{\theta_R}=\frac{d}{1.22\lambda}\ \ \text{（分辨本领）} \]</div>
+<div class="panel fig"><svg id="rayF" class="wide" viewBox="0 0 640 230" role="img" aria-label="瑞利判据"></svg>
+<div class="cap">两个点光源各自的艾里斑光强（红、蓝）与合成光强（虚线）。\(\lambda=550\,\mathrm{nm}\)，\(d=3.0\,\mathrm{mm}\)（人眼瞳孔），\(\theta_R=2.24\times10^{-4}\,\mathrm{rad}\)。左：两点张角为 \(1.5\theta_R\)，中间凹得很深，能分辨；中：张角正好是 \(\theta_R\)，中间凹处是峰值的 73.5%，恰能分辨；右：张角为 \(0.7\theta_R\)，合成后只有一个峰，不能分辨。</div></div>
+<p>\(\theta_R\) 越小，分辨本领越高，而 \(\theta_R\) 只由孔径 \(d\) 和波长 \(\lambda\) 决定。提高分辨本领有两条途径 <a class="src" data-s="32"></a>–<a class="src" data-s="34"></a>：</p>
+<ul>
+<li><b>加大孔径</b>：天文望远镜不能选择星光的波长，只能把口径做大。哈勃望远镜口径 \(2.4\,\mathrm m\)，对 \(550\,\mathrm{nm}\) 的光，\(\theta_R=2.8\times10^{-7}\,\mathrm{rad}\)。“中国天眼” FAST 口径 \(500\,\mathrm m\)，观测波长 \(21\,\mathrm{cm}\) 的射电波，\(\theta_R=5.1\times10^{-4}\,\mathrm{rad}\)。射电波的波长太长，口径虽然大得多，分辨角仍和人眼在同一量级。</li>
+<li><b>减小波长</b>：显微镜的物镜不能做得很大，就设法用短波长。显微镜观察的物体离物镜很近，这时用能分辨的最小距离来表示 <a class="src" data-s="33"></a>：\(\Delta y=\dfrac{0.61\lambda}{n\sin u}\)，其中 \(n\sin u\) 叫数值孔径（N.A.），\(n\) 是物镜与物体之间介质的折射率，\(u\) 是孔径对物点的半张角。油浸物镜的 \(n\sin u=1.4\)，用 \(550\,\mathrm{nm}\) 的光，\(\Delta y=0.24\,\mu\mathrm m\)。电子显微镜中电子的波长只有 \(0.01\sim0.1\,\mathrm{nm}\)，能看到原子尺度的结构。</li>
+</ul>
+
+<div class="ex">
+<div class="exh"><span class="tag">例 17-2</span>人眼的最小分辨角 <a class="src" data-s="35"></a> <a class="src" data-s="36"></a></div>
+<p>在通常的亮度下，人眼瞳孔的直径约为 \(3\,\mathrm{mm}\)，在可见光中，人眼感受最灵敏的波长是 \(550\,\mathrm{nm}\) 的黄绿光。问：（1）人眼的最小分辨角是多大？（2）如果在黑板上画两根平行直线，相距 \(2\,\mathrm{mm}\)，问坐在距黑板多远处的同学恰能分辨？</p>
+<details class="figfold"><summary>配图：两线对眼睛的张角等于最小分辨角（含解答数值）</summary><div class="fig"><svg id="ex4F" class="wide" viewBox="0 0 640 200" role="img" aria-label="例17-2"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>(1) 最小分辨角：</b>\(\theta_R=1.22\dfrac\lambda d=1.22\times\dfrac{5.5\times10^{-7}}{3\times10^{-3}}\,\mathrm{rad}=2.24\times10^{-4}\,\mathrm{rad}\)，约 \(0.77'\)，不到 1 角分。</div>
+<div class="rs"><b>(2) 距离：</b>恰能分辨时，两线对人眼的张角等于 \(\theta_R\)：\(\theta_R\approx\dfrac lx\)，\(x=\dfrac{l}{\theta_R}=\dfrac{2\times10^{-3}}{2.24\times10^{-4}}\,\mathrm m=8.9\,\mathrm m\)。</div>
+<div class="rs"><b>与课件对照：</b>课件先把 \(\theta_R\) 舍入成 \(2.2\times10^{-4}\,\mathrm{rad}\) 再算，得到 \(9.1\,\mathrm m\)，两者只是舍入不同。坐得比约 \(9\,\mathrm m\) 更远，两根线就分不开了。课件 S34 说人眼“在 9 m 远处可分辨相距 2 mm 的两个点”，就是这个结果。</div>
+</div>
+</div>
+
+<h2 id="grating"><span class="n">17.4.1</span>衍射光栅与光栅方程</h2>
+<p>由大量等宽、等间距的平行狭缝组成的光学元件叫<b>光栅</b> <a class="src" data-s="38"></a>。常用的透射光栅是在玻璃片上刻出大量平行刻痕，刻痕不透光，刻痕之间的光滑部分相当于狭缝。缝宽为 \(a\)，不透光部分宽为 \(b\)，<b>光栅常数</b> \(d=a+b\)，数量级为 \(10^{-5}\sim10^{-6}\,\mathrm m\)。例如每毫米 500 条刻痕，\(d=\frac1{500}\,\mathrm{mm}=2\,\mu\mathrm m\)。</p>
+<p>屏上的光栅衍射条纹是两种效应合成的结果 <a class="src" data-s="39"></a>：每一条缝自身的单缝衍射，以及各缝之间的干涉（多缝干涉）。结果是明纹又亮又窄，相邻明纹之间是很宽的暗区 <a class="src" data-s="40"></a>，比双缝条纹清楚得多，所以光栅能精确测量波长。</p>
+<p>平行光垂直入射时，任意相邻两缝发出的、衍射角为 \(\theta\) 的光，到达 \(P\) 点的光程差都相等，都是 \(d\sin\theta\) <a class="src" data-s="41"></a>。光程差是 \(\lambda\) 的整数倍时，\(N\) 条缝的光全部同相加强，形成明纹，叫<b>主极大</b>：</p>
+<div class="formula boxed">\[ (a+b)\sin\theta=k\lambda,\qquad k=0,\pm1,\pm2,\dots\qquad\text{（光栅方程）} \]</div>
+<div class="panel fig"><svg id="gratF" class="wide" viewBox="0 0 640 260" role="img" aria-label="光栅方程"></svg>
+<div class="cap">每毫米 500 条，\(d=2.0\,\mu\mathrm m\)，钠光 \(\lambda=589.3\,\mathrm{nm}\)。相邻两缝的光程差都是 \(d\sin\theta\)。第 1 级主极大 \(\sin\theta=\lambda/d=0.295\)，\(\theta=17.1^\circ\)。</div></div>
+<p>\(k=0\) 是零级主极大，\(k=\pm1,\pm2,\dots\) 是正负第 \(k\) 级主极大。因为 \(|\sin\theta|\lt1\)，能看到的级次有上限 <a class="src" data-s="55"></a>：</p>
+<div class="formula">\[ |k|=\frac{d\,|\sin\theta|}{\lambda}\lt\frac d\lambda \]</div>
+<p>\(\theta=90^\circ\) 的光沿光栅表面射出，到不了屏上，所以即使 \(d/\lambda\) 恰好是整数，那一级也看不到。</p>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件练习</span>可能观察到的最高级次 <a class="src" data-s="55"></a></div>
+<p>（填空 3731）波长为 \(\lambda=550\,\mathrm{nm}\) 的单色光垂直入射于光栅常数 \(d=2\times10^{-4}\,\mathrm{cm}\) 的平面衍射光栅上，可能观察到光谱线的最高级次为第______级。</p>
+<details class="figfold"><summary>配图：各级主极大的方向（含解答数值）</summary><div class="fig"><svg id="ex5F" class="wide" viewBox="0 0 640 230" role="img" aria-label="最高级次"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>级次上限：</b>\(\sin\theta_k=\dfrac{k\lambda}d\lt1\)，\(k\lt\dfrac d\lambda=\dfrac{2\times10^{-6}}{550\times10^{-9}}=3.64\)。</div>
+<div class="rs"><b>结果：</b>最高级次为第 <b>3</b> 级（\(\sin\theta_3=0.825\)，\(\theta_3=55.6^\circ\)）；第 4 级要求 \(\sin\theta=1.10\)，不存在。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件例题</span>垂直入射时的谱线条数 <a class="src" data-s="56"></a> <a class="src" data-s="57"></a></div>
+<p>例 1（1）：一光栅每毫米刻痕 500 条，观察钠光谱线（\(\lambda=589.3\,\mathrm{nm}\)），问垂直照射可以看到几级谱线？共几条？（第（2）问见 17.4.4 节的斜入射。）</p>
+<details class="figfold"><summary>配图：垂直入射的 7 个主极大（含解答数值）</summary><div class="fig"><svg id="ex6F" class="wide" viewBox="0 0 640 230" role="img" aria-label="垂直入射"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>光栅常数：</b>\(d=\dfrac1{500}\,\mathrm{mm}=2\times10^{-6}\,\mathrm m\)，\(k\lt\dfrac d\lambda=\dfrac{2\times10^{-6}}{589.3\times10^{-9}}=3.4\)。</div>
+<div class="rs"><b>结果：</b>\(k\) 最大为 3，能看到 \(0,\pm1,\pm2,\pm3\) 级，共 <b>7</b> 条谱线。各级方向：\(\sin\theta=0.295,\ 0.589,\ 0.884\)，即 \(\theta=17.1^\circ,\ 36.1^\circ,\ 62.1^\circ\)。</div>
+</div>
+</div>
+
+<h2 id="nslit"><span class="n">17.4.2</span>多缝干涉的暗纹与次极大</h2>
+<p>两个主极大之间并不是一片明亮 <a class="src" data-s="43"></a>。\(N\) 条缝的光叠加，相当于 \(N\) 个振幅相同、相邻相位差为 \(\Delta\varphi=\dfrac{2\pi}{\lambda}d\sin\theta\) 的振动合成（第 13 章的多个振动合成）。这 \(N\) 个振幅矢量首尾相接后，只要围成一个闭合多边形，合振幅就为零。条件是 \(N\Delta\varphi=2\pi n\)，即</p>
+<div class="formula boxed">\[ N(a+b)\sin\theta=n\lambda,\qquad n=\pm1,\pm2,\dots,\pm(N-1),\pm(N+1),\dots\quad(n\neq kN) \]</div>
+<p>\(n=kN\) 时 \(\Delta\varphi=2\pi k\)，矢量全部同向，那是主极大，所以要除去。结论 <a class="src" data-s="44"></a>：<b>相邻两个主极大之间有 \(N-1\) 条暗纹、\(N-2\) 个次极大</b>。\(N\) 越大，主极大越尖锐，次极大越弱。实际光栅有成千上万条缝，次极大完全看不出来，屏上只剩又细又亮的主极大。</p>
+<div class="panel fig"><svg id="nF" class="wide" viewBox="0 0 640 290" role="img" aria-label="四缝干涉的暗纹"></svg>
+<div class="cap">\(N=4\)。在第 0 级与第 1 级主极大之间（\(d\sin\theta\) 从 0 到 \(\lambda\)），暗纹在 \(d\sin\theta=\frac14\lambda,\ \frac24\lambda,\ \frac34\lambda\)，共 \(N-1=3\) 条；两个次极大的光强约为主极大的 7%。下排是对应位置的 4 个振幅矢量：相位差 \(\pi/2\)、\(\pi\)、\(3\pi/2\) 时围成闭合图形，\(2\pi\) 时又排成一条直线。</div></div>
+
+<h2 id="missing"><span class="n">17.4.3</span>单缝衍射的调制与缺级</h2>
+<p>上一节把每条缝当成一个点光源，得到的多缝干涉中各主极大一样亮。实际上每条缝有宽度 \(a\)，它在 \(\theta\) 方向发出的光本身还要乘上单缝衍射的因子。所以光栅的光强是两者的乘积 <a class="src" data-s="45"></a>：</p>
+<div class="formula">\[ I=I_0\left(\frac{\sin\beta}{\beta}\right)^2\left(\frac{\sin N\gamma}{N\sin\gamma}\right)^2,\qquad \beta=\frac{\pi a\sin\theta}\lambda\ \ \text{（单缝衍射）},\quad \gamma=\frac{\pi d\sin\theta}\lambda\ \ \text{（多缝干涉）} \]</div>
+<p>单缝衍射因子像一条包络：主极大的位置由光栅方程决定，高度由包络决定。如果某一级主极大恰好落在单缝衍射的暗纹上，它就消失了，这叫<b>缺级</b> <a class="src" data-s="46"></a>。缺级的方向同时满足</p>
+<div class="formula boxed">\[ (a+b)\sin\theta=k\lambda\ \ \text{且}\ \ a\sin\theta=k'\lambda\quad\Rightarrow\quad k=\frac{a+b}{a}k'=\frac dak',\qquad k'=\pm1,\pm2,\dots \]</div>
+<p>\(d/a\) 是整数或整数比时才会缺级。例如 \(d/a=4\) 时缺 \(\pm4,\pm8,\pm12,\dots\) 级。单缝衍射中央明纹（\(|a\sin\theta|\lt\lambda\)）内的主极大满足 \(|k|\lt d/a\)，\(d/a\) 为整数时共有 \(2d/a-1\) 条。</p>
+<div class="panel fig"><svg id="prodF" class="wide" viewBox="0 0 640 310" role="img" aria-label="单缝衍射调制多缝干涉"></svg>
+<div class="cap">\(N=5\)，\(d=3a\)（\(a=1\,\mu\mathrm m\)，\(d=3\,\mu\mathrm m\)）。上：多缝干涉，主极大一样高，相邻主极大之间有 4 条暗纹。中：单缝衍射，暗纹在 \(\sin\theta=\pm\lambda/a=\pm3\lambda/d\)。下：两者相乘，第 \(\pm3\) 级正好落在单缝暗纹上而缺级，中央包络内只剩 \(0,\pm1,\pm2\) 共 5 条。</div></div>
+<details class="figfold demo"><summary>交互演示：改变缝数 \(N\) 和 \(d/a\)，观察主极大与缺级</summary>
+<div class="panel">
+<div class="ctl"><label for="gN">\(N\)</label><input type="range" id="gN" min="1" max="10" step="1" value="5"><output for="gN"></output></div>
+<div class="ctl"><label for="gR">\(d/a\)</label><input type="range" id="gR" min="1.5" max="6" step="0.5" value="3"><output for="gR"></output></div>
+<div class="fig"><svg id="gratDemo" class="wide" viewBox="0 0 640 230" role="img" aria-label="光栅演示"></svg></div>
+<div class="readout" id="gratDemoOut"></div>
+</div>
+</details>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件练习</span>偶数级全部缺级 <a class="src" data-s="47"></a></div>
+<p>（基础训练 8）在光栅光谱中，假如所有偶数级次的主极大都恰好在单缝衍射的暗纹方向上，因而实际上不出现，那么此光栅每个透光缝宽度 \(a\) 和相邻两缝间不透光部分宽度 \(b\) 的关系为（　）。(A) \(a=\frac12b\)　(B) \(a=b\)　(C) \(a=2b\)　(D) \(a=3b\)</p>
+<details class="figfold"><summary>配图：\(d=2a\) 的光强分布（含解答数值）</summary><div class="fig"><svg id="ex7F" class="wide" viewBox="0 0 640 210" role="img" aria-label="基础训练8"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>缺级条件：</b>\(k=\dfrac{a+b}{a}k'\)。偶数级 \(k=\pm2,\pm4,\dots\) 缺级，分别对应 \(k'=\pm1,\pm2,\dots\)，所以 \(\dfrac{a+b}a=2\)。</div>
+<div class="rs"><b>结果：</b>\(a+b=2a\)，\(a=b\)，选 <b>(B)</b>。</div>
+<div class="rs"><b>检验其他选项：</b>(A) \(d/a=3\)，缺第 3、6 级；(C) \(d/a=1.5\)，\(k=1.5k'\)，缺第 3、6 级；(D) \(d/a=4/3\)，缺第 4、8 级。只有 (B) 恰好缺全部偶数级。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件练习</span>单缝中央明纹内的谱线条数 <a class="src" data-s="48"></a></div>
+<p>（基础训练 15）用波长为 \(\lambda\) 的单色平行光垂直入射在一块多缝光栅上，其光栅常数 \(d=3\,\mu\mathrm m\)，缝宽 \(a=1\,\mu\mathrm m\)，则在单缝衍射的中央明条纹中共有______条谱线（主极大）。</p>
+<details class="figfold"><summary>配图：中央包络内的主极大（含解答数值）</summary><div class="fig"><svg id="ex8F" class="wide" viewBox="0 0 640 210" role="img" aria-label="基础训练15"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>中央明纹的边界：</b>单缝衍射第 1 级暗纹 \(a\sin\theta=\pm\lambda\)，即 \(k'=\pm1\)。</div>
+<div class="rs"><b>缺级：</b>\(k=\dfrac dak'=3k'\)，第 \(\pm3\) 级正好落在边界上而缺级。</div>
+<div class="rs"><b>条数：</b>中央明纹内 \(|\sin\theta|\lt\lambda/a\)，由 \(d\sin\theta=k\lambda\) 得 \(|k|\lt d/a=3\)，\(k=0,\pm1,\pm2\)，共 \(2\times2+1=\) <b>5</b> 条（加的 1 是零级主极大）。</div>
+</div>
+</div>
+
+<h2 id="oblique"><span class="n">17.4.4</span>斜入射</h2>
+<p>平行光以入射角 \(i\) 斜射到光栅上时，相邻两缝的光程差不仅发生在光栅之后，光栅之前也有一段 <a class="src" data-s="42"></a>。入射角 \(i\) 和衍射角 \(\theta\) 都从光栅法线量起，规定以法线为界、<b>入射光前进方向所在的一侧</b>为正。光栅前，射向上面一条缝的光多走 \(AC=d\sin i\)；光栅后，下面一条缝发出的光多走 \(BD=d\sin\theta\)。总光程差 \(\delta=BD-AC\)，主极大条件为</p>
+<div class="formula boxed">\[ (a+b)(\sin\theta-\sin i)=k\lambda,\qquad k=0,\pm1,\pm2,\dots \]</div>
+<p>\(k=0\) 时 \(\theta=i\)：零级主极大沿入射方向直线前进。课件 S42 把两侧分开写：与入射光同侧（课件的“向上衍射”）为 \((a+b)(\sin\theta-\sin\varphi)=k\lambda\)；另一侧（“向下衍射”，\(\theta\) 取绝对值）为 \((a+b)(\sin\theta+\sin\varphi)=k\lambda\)，和上式是一回事。能看到的级次由 \(-90^\circ\lt\theta\lt90^\circ\) 决定：</p>
+<div class="formula">\[ \frac{d(-1-\sin i)}{\lambda}\lt k\lt\frac{d(1-\sin i)}{\lambda} \]</div>
+<p>斜入射使整组主极大向入射光一侧平移：同侧能看到的级次变少，另一侧变多，最高级次比垂直入射时高。缺级条件不变：单缝衍射的光程差同样要加上光栅前的那一段，暗纹条件变为 \(a(\sin\theta-\sin i)=k'\lambda\)，与光栅方程相除，仍得到 \(k=\dfrac dak'\)。</p>
+<div class="panel fig"><svg id="oblF" class="wide" viewBox="0 0 640 260" role="img" aria-label="斜入射的光程差"></svg>
+<div class="cap">\(d=2\,\mu\mathrm m\)，\(\lambda=589.3\,\mathrm{nm}\)，\(i=30^\circ\)。\(AC=d\sin i=1.0\,\mu\mathrm m\) 是光栅前的光程差，\(BD=d\sin\theta\) 是光栅后的光程差。右边是 7 个主极大的方向，从 \(k=+1\)（\(52.6^\circ\)）到 \(k=-5\)（\(-76.7^\circ\)）。</div></div>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件例题</span>30° 斜入射时的谱线条数 <a class="src" data-s="57"></a>–<a class="src" data-s="59"></a></div>
+<p>例 1（2）：一光栅每毫米刻痕 500 条，观察钠光谱线（\(\lambda=589.3\,\mathrm{nm}\)），平行光以 \(30^\circ\) 角入射，可以看到几级谱线？共几条？</p>
+<details class="figfold"><summary>配图：垂直入射与斜入射的主极大（含解答数值）</summary><div class="fig"><svg id="ex9F" class="wide" viewBox="0 0 640 240" role="img" aria-label="斜入射例题"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>已知：</b>\(d=2\times10^{-6}\,\mathrm m\)，\(\sin i=0.5\)，\(\lambda/d=0.2947\)。</div>
+<div class="rs"><b>与入射光同侧（课件的“向上衍射”）：</b>\(\theta\to90^\circ\)，\(k\lt\dfrac{d(1-\sin i)}{\lambda}=\dfrac{2\times10^{-6}\times(1-0.5)}{589.3\times10^{-9}}=1.7\)，取 \(k=1\)。</div>
+<div class="rs"><b>另一侧（“向下衍射”）：</b>\(\theta\to-90^\circ\)，\(k\gt\dfrac{d(-1-\sin i)}{\lambda}=-5.09\)，取 \(k=-5\)。</div>
+<div class="rs"><b>结果：</b>能看到 \(+1,0,-1,-2,-3,-4,-5\) 级，共 <b>7</b> 条，最高级次是第 5 级；垂直入射时最高只到第 3 级。</div>
+<div class="rs"><b>课件笔误：</b>课件 S58、S59 的算式把 \(d\) 写成了 \(2\times10^{-5}\)，应为 \(2\times10^{-6}\,\mathrm m\)（同页上一行刚算出 \(d=2\times10^{-6}\,\mathrm m\)）。结果 1.7 和 5.09 是按 \(2\times10^{-6}\,\mathrm m\) 算出的。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件练习</span>斜入射加缺级 <a class="src" data-s="60"></a></div>
+<p>（自测提高 17）将一束波长 \(\lambda=589\,\mathrm{nm}\) 的平行钠光垂直入射在 \(1\,\mathrm{cm}\) 内有 5000 条刻痕的平面衍射光栅上，光栅的透光缝宽度 \(a\) 与其间距 \(b\) 相等，求：（1）光线垂直入射时，能看到几条谱线？是哪几级？（2）若光线以与光栅平面法线的夹角 \(\theta=30^\circ\) 的方向入射时，能看到几条谱线？是哪几级？</p>
+<details class="figfold"><summary>配图：去掉缺级后的谱线（含解答数值）</summary><div class="fig"><svg id="ex10F" class="wide" viewBox="0 0 640 240" role="img" aria-label="自测提高17"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>光栅常数与缺级：</b>\(d=\dfrac{1\times10^{-2}}{5000}\,\mathrm m=2\times10^{-6}\,\mathrm m\)。\(a=b\)，\(d/a=2\)，缺 \(\pm2,\pm4,\dots\) 级。</div>
+<div class="rs"><b>(1) 垂直入射：</b>\(k\lt d/\lambda=3.40\)，\(k_{\max}=3\)。去掉缺级的 \(\pm2\)，能看到 \(0,\pm1,\pm3\) 级，共 <b>5</b> 条。</div>
+<div class="rs"><b>(2) 斜入射：</b>按本讲义的符号约定，\(d(\sin\theta-\sin30^\circ)=k\lambda\)，\(-5.09\lt k\lt1.70\)，\(k=-5,\dots,1\)。缺级条件仍是 \(k=2k'\)，去掉 \(-2\) 和 \(-4\)，能看到 \(+1,0,-1,-3,-5\) 级，共 <b>5</b> 条。</div>
+<div class="rs"><b>与课件对照：</b>课件的答案是 \(+5,+3,+1,0,-1\) 级。它把另一侧取为正，正负号与本讲义（也与 S59 的例 1）相反，条数和各级的大小都相同。</div>
+</div>
+</div>
+
+<h2 id="spectrum"><span class="n">17.4.5</span>光栅光谱</h2>
+<p>白光入射时，零级主极大是各种波长混合的白色；其他各级的方向 \(\sin\theta_k=k\lambda/d\) 随波长变化，在零级两侧形成由紫到红对称排列的彩色光带，这叫<b>光栅光谱</b> <a class="src" data-s="49"></a>。级次越高，光谱越宽，相邻级次会开始重叠。第 \(k\) 级的红端与第 \(k+1\) 级的紫端不重叠的条件是</p>
+<div class="formula">\[ k\lambda_{\max}\lt(k+1)\lambda_{\min}\ \Rightarrow\ k\lt\frac{\lambda_{\min}}{\lambda_{\max}-\lambda_{\min}} \]</div>
+<div class="panel fig"><svg id="specF" class="wide" viewBox="0 0 640 220" role="img" aria-label="光栅光谱"></svg>
+<div class="cap">\(d=2.0\,\mu\mathrm m\)，可见光 400～760 nm。第 1 级在 \(\sin\theta=0.20\sim0.38\)，第 2 级在 \(0.40\sim0.76\)，第 3 级从 0.60 到 1（第 3 级只能看到 \(\lambda\lt667\,\mathrm{nm}\) 的部分）。第 2、3 级在 0.60～0.76 之间重叠，第 1、2 级不重叠。</div></div>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件练习</span>完整而不重叠的光谱 <a class="src" data-s="50"></a></div>
+<p>（自测提高 10）可见光的波长范围是 \(400\sim760\,\mathrm{nm}\)。用平行的白光垂直入射在平面透射光栅上时，它产生的不与另一级光谱重叠的完整的可见光光谱是第______级光谱。</p>
+<details class="figfold"><summary>配图：各级光谱所占的 \(d\sin\theta\)（含解答数值）</summary><div class="fig"><svg id="ex11F" class="wide" viewBox="0 0 640 210" role="img" aria-label="自测提高10"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>各级的范围：</b>第 \(k\) 级光谱的 \(d\sin\theta=k\lambda\) 从 \(400k\) 到 \(760k\,\mathrm{nm}\)。它与从 \(400(k+1)\,\mathrm{nm}\) 开始的第 \(k+1\) 级不重叠，要求 \(760k\lt400(k+1)\)。</div>
+<div class="rs"><b>结果：</b>\(k\lt\dfrac{400}{760-400}=1.11\)，只有 \(k=1\)：完整而不重叠的只有第 <b>1</b> 级光谱。第 1 级与第 2 级之间留有间隙（760 到 800 nm）；第 2 级的红端（1520 nm）已伸进从 1200 nm 开始的第 3 级。结论与 \(d\) 无关。</div>
+</div>
+</div>
+
+<h2 id="resolving"><span class="n">17.4.6</span>光栅的分辨本领</h2>
+<p>光栅的分辨本领指把波长很接近的两条谱线分开的能力 <a class="src" data-s="51"></a>，定义为恰能分辨的两条谱线的平均波长 \(\lambda\) 与波长差 \(\Delta\lambda\) 之比：\(R=\dfrac{\lambda}{\Delta\lambda}\)。按瑞利判据 <a class="src" data-s="52"></a>：波长 \(\lambda+\Delta\lambda\) 的第 \(k\) 级主极大恰好落在波长 \(\lambda\) 的第 \(k\) 级主极大旁边的第一个极小上时，两条谱线恰能分辨。由此得到</p>
+<div class="formula boxed">\[ R=\frac{\lambda}{\Delta\lambda}=kN \]</div>
+<p>分辨本领由缝数 \(N\) 和光谱级次 \(k\) 决定，与光栅常数无关。缝越多，主极大越窄，越能分开相近的谱线。</p>
+<div class="panel fig"><svg id="resF" class="wide" viewBox="0 0 640 230" role="img" aria-label="光栅的分辨本领"></svg>
+<div class="cap">\(N=10\)，\(d=2\,\mu\mathrm m\)，第 2 级，\(\lambda=600\,\mathrm{nm}\)（蓝）与 \(630\,\mathrm{nm}\)（红）。\(\Delta\lambda/\lambda=1/20=1/(kN)\)：红线的主极大正好落在蓝线主极大旁边的第一个极小处，合成光强（虚线）中间凹下，恰能分辨。</div></div>
+<details class="deriv"><summary>推导过程：\(R=kN\)</summary>
+<div class="fig nofig"><div class="cap">配图见上方：红线的峰与蓝线峰旁的第一个零点重合。</div></div>
+<div class="step"><b>①</b><div>波长 \(\lambda+\Delta\lambda\) 的第 \(k\) 级主极大：\(Nd\sin\theta=kN(\lambda+\Delta\lambda)\)。</div></div>
+<div class="step"><b>②</b><div>波长 \(\lambda\) 的第 \(k\) 级主极大旁边的第一个极小，即暗纹条件中 \(n=kN+1\)：\(Nd\sin\theta=(kN+1)\lambda\)。</div></div>
+<div class="step"><b>③</b><div>两者在同一方向 \(\theta\)：\(kN(\lambda+\Delta\lambda)=(kN+1)\lambda\)，\(kN\Delta\lambda=\lambda\)，所以 \(R=\dfrac\lambda{\Delta\lambda}=kN\)。</div></div>
+<div class="step"><b>④</b><div>图中数值：\(N=10\)，\(k=2\)，\(R=20\)，\(\lambda=600\,\mathrm{nm}\) 时能分辨 \(\Delta\lambda=30\,\mathrm{nm}\)。两个峰的位置 \(\sin\theta=k\lambda/d=0.600\) 和 \(0.630\)；蓝线的第一个极小在 \(\sin\theta=\dfrac{(kN+1)\lambda}{Nd}=0.630\)。</div></div>
+</details>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件练习</span>分辨钠双线所需的缝数 <a class="src" data-s="53"></a></div>
+<p>（自测 11）钠黄光双线的两个波长分别是 \(589.00\,\mathrm{nm}\) 和 \(589.59\,\mathrm{nm}\)，若平面衍射光栅能够在第二级光谱中分辨这两条谱线，光栅的缝数至少是______。</p>
+<details class="figfold"><summary>配图：\(N=500\) 与 \(N=250\) 的第 2 级谱线（含解答数值）</summary><div class="fig"><svg id="ex12F" class="wide" viewBox="0 0 640 220" role="img" aria-label="钠双线"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>已知：</b>\(\Delta\lambda=0.59\,\mathrm{nm}\)，平均波长 \(\lambda=589.3\,\mathrm{nm}\)，\(k=2\)。</div>
+<div class="rs"><b>缝数：</b>\(R=\dfrac{\lambda}{\Delta\lambda}=kN\)，\(N=\dfrac{\lambda}{k\Delta\lambda}=\dfrac{589.3}{2\times0.59}=499.4\)。</div>
+<div class="rs"><b>结果：</b>缝数是整数，而且不能少于 499.4，所以至少 <b>500</b> 条。若在第 1 级光谱中分辨，则需要 999 条以上。</div>
+</div>
+</div>
+
+<div class="ex">
+<div class="exh"><span class="tag">课件例题</span>由级次、分辨本领和缺级求光栅参数 <a class="src" data-s="54"></a></div>
+<p>（附录 E 34）一平面透射多缝光栅，当用波长 \(\lambda_1=600\,\mathrm{nm}\) 的单色平行光垂直入射时，在衍射角 \(\theta=30^\circ\) 的方向上可以看到第 2 级主极大，并且在该处恰能分辨波长差 \(\Delta\lambda=5\times10^{-3}\,\mathrm{nm}\) 的两条谱线。当用波长 \(\lambda_2=400\,\mathrm{nm}\) 的单色平行光垂直入射时，在衍射角 \(\theta=30^\circ\) 的方向上却看不到本应出现的第 3 级主极大。求光栅常数 \(d\) 和总缝数 \(N\)，再求可能的缝宽 \(a\)。</p>
+<details class="figfold"><summary>配图：\(\lambda_2\) 的第 3 级落在单缝暗纹上（含解答数值）</summary><div class="fig"><svg id="ex13F" class="wide" viewBox="0 0 640 230" role="img" aria-label="附录E34"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>(1) 光栅常数：</b>\(d\sin30^\circ=2\lambda_1\)，\(d=\dfrac{2\times600\,\mathrm{nm}}{0.5}=2400\,\mathrm{nm}=2.4\,\mu\mathrm m\)。</div>
+<div class="rs"><b>(2) 缝数：</b>\(R=\dfrac{\lambda_1}{\Delta\lambda}=kN\)，\(N=\dfrac{600}{2\times5\times10^{-3}}=6\times10^4\)。</div>
+<div class="rs"><b>(3) 缺级：</b>\(\lambda_2=400\,\mathrm{nm}\) 时 \(d\sin30^\circ=1200\,\mathrm{nm}=3\lambda_2\)，这里本应是第 3 级主极大，却看不到，说明它缺级，这个方向恰好是单缝衍射的暗纹：\(a\sin30^\circ=k'\lambda_2\)。</div>
+<div class="rs"><b>缝宽：</b>两式相除，\(a=\dfrac{k'}{3}d\)。缝宽小于光栅常数，\(k'\) 只能取 1 或 2：\(a=0.8\,\mu\mathrm m\) 或 \(a=1.6\,\mu\mathrm m\)。</div>
+<div class="rs"><b>检验：</b>\(a=0.8\,\mu\mathrm m\) 时 \(d/a=3\)，缺第 3、6、9 级；\(a=1.6\,\mu\mathrm m\) 时 \(d/a=1.5\)，\(k=1.5k'\)，也缺第 3、6、9 级。两种缝宽都满足题意。</div>
+</div>
+</div>
+
+<h2 id="sum"><span class="n">小结</span>本章小结与自测</h2>
+<div class="tbl"><table><tbody>
+<tr><td><b>单缝（半波带法）</b></td><td>\(a\sin\theta=\pm k\lambda\) 暗；\(\pm(2k+1)\lambda/2\) 明（近似）；\(0\) 为中央明纹中心</td></tr>
+<tr><td><b>单缝条纹宽度</b></td><td>\(\Delta\theta_0=\lambda/a\)；\(\Delta x_0=2f\lambda/a\)，其他明纹 \(f\lambda/a\)；中央明纹宽度是其他的 2 倍</td></tr>
+<tr><td><b>圆孔与分辨率</b></td><td>\(\theta_1=1.22\lambda/d\)，\(R=1.22f\lambda/d\)；\(\theta_R=1.22\lambda/d\)；显微镜 \(\Delta y=0.61\lambda/(n\sin u)\)</td></tr>
+<tr><td><b>光栅方程</b></td><td>\((a+b)\sin\theta=k\lambda\)，\(|k|\lt d/\lambda\)；斜入射 \(d(\sin\theta-\sin i)=k\lambda\)</td></tr>
+<tr><td><b>暗纹与次极大</b></td><td>\(Nd\sin\theta=n\lambda\ (n\neq kN)\)；相邻主极大之间 \(N-1\) 条暗纹、\(N-2\) 个次极大</td></tr>
+<tr><td><b>缺级</b></td><td>\(k=\dfrac dak'\)；中央包络内 \(|k|\lt d/a\)</td></tr>
+<tr><td><b>光谱与分辨本领</b></td><td>不重叠 \(k\lambda_{\max}\lt(k+1)\lambda_{\min}\)；\(R=\lambda/\Delta\lambda=kN\)</td></tr>
+</tbody></table></div>
+<div class="q" data-a="2"><div class="qt">1. 单缝衍射中，缝宽变为原来的一半，中央明纹的宽度（　）。</div><div class="opts"><button>变为原来的一半</button><button>不变</button><button>变为原来的 \(2\) 倍</button></div>
+<div class="qex">✓ 正确。\(\Delta x_0=2f\lambda/a\)，与缝宽成反比。</div></div>
+<div class="q" data-a="0"><div class="qt">2. 把单缝衍射装置整个放进水中（\(n=1.33\)），中央明纹的宽度（　）。</div><div class="opts"><button>变为原来的 \(1/1.33\)</button><button>变为原来的 \(1.33\) 倍</button><button>不变</button></div>
+<div class="qex">✓ 正确。水中波长变为 \(\lambda/n\)，\(\Delta x_0=2f\lambda/(na)\)。</div></div>
+<div class="q" data-a="0"><div class="qt">3. 光栅的 \(d=4a\)，单缝衍射中央明纹内能看到的主极大有（　）条。</div><div class="opts"><button>\(7\)</button><button>\(8\)</button><button>\(9\)</button></div>
+<div class="qex">✓ 正确。\(|k|\lt d/a=4\)，\(k=0,\pm1,\pm2,\pm3\)；第 \(\pm4\) 级缺级，正好在包络边界上。</div></div>
+<div class="q" data-a="0"><div class="qt">4. 其他条件不变，把光栅的缝数 \(N\) 加倍，第 2 级谱线（　）。</div><div class="opts"><button>位置不变，变得更细，分辨本领加倍</button><button>向外移动</button><button>变宽</button></div>
+<div class="qex">✓ 正确。主极大的位置只由 \(d\sin\theta=k\lambda\) 决定；宽度约与 \(1/N\) 成正比，\(R=kN\)。</div></div>
+<div class="q" data-a="1"><div class="qt">5. 望远镜的口径加倍，最小分辨角（　）。</div><div class="opts"><button>加倍</button><button>减半</button><button>不变</button></div>
+<div class="qex">✓ 正确。\(\theta_R=1.22\lambda/d\)，口径越大，能分辨的角度越小。</div></div>
+</article>
+</div>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/common.js?v=20261217"></script>
+<script src="assets/ch17.js?v=20261217"></script>
+<script src="assets/lessons.js?v=20261217"></script>
+<script src="assets/study.js?v=20261217"></script>
+</body>
+</html>

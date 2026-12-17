@@ -7,7 +7,9 @@ var CHAPTERS = [
   {n:12, file:'ch12.html', title:'电磁感应',       slides:106, desc:'楞次定律与法拉第定律、动生与感生电动势、自感与互感、磁场能量、位移电流与麦克斯韦方程组'},
   {n:13, file:'ch13.html', title:'机械振动',       slides:64,  desc:'简谐振动三要素与旋转矢量、单摆与复摆、振动能量、振动的合成、拍与李萨如图形'},
   {n:14, file:'ch14.html', title:'机械波',         slides:112, desc:'波的基本物理量、平面简谐波波函数、波的能量、电磁波、惠更斯原理、干涉与驻波、多普勒效应'},
-  {n:16, file:'ch16.html', title:'光的干涉',       slides:65,  desc:'相干光、杨氏双缝、光程与光程差、薄膜等倾干涉、劈尖与牛顿环、迈克耳孙干涉仪'}
+  {n:16, file:'ch16.html', title:'光的干涉',       slides:65,  desc:'相干光、杨氏双缝、光程与光程差、薄膜等倾干涉、劈尖与牛顿环、迈克耳孙干涉仪'},
+  {n:17, file:'ch17.html', title:'光的衍射',       slides:61,  desc:'惠更斯-菲涅耳原理、单缝衍射与半波带法、圆孔衍射与分辨率、光栅方程、缺级、斜入射、光栅光谱与分辨本领'},
+  {n:18, file:'ch18.html', title:'光的偏振',       slides:23,  desc:'线偏振光、自然光与部分偏振光、圆和椭圆偏振光、偏振片与马吕斯定律、布儒斯特定律'}
 ];
 
 var SVGNS = 'http://www.w3.org/2000/svg';
@@ -20,7 +22,10 @@ function mk(tag, attrs, parent){
   return e;
 }
 /* text with simple sub/superscripts: "V_{CC}", "R_b", "x^{2}" */
+/* a prime outside any {…} group is written as a superscript, the way TeX sets k′, d′, O′ */
+function primeSup(str){ var o = '', dep = 0; for (var i = 0; i < str.length; i++){ var c = str[i]; if (c === '{') dep++; else if (c === '}') dep--; o += (c === '′' && dep === 0) ? '^{′}' : c; } return o; }
 function rtext(parent, x, y, str, cls, anchor){
+  str = primeSup(String(str));
   var t = mk('text', {x:x, y:y, class:cls||'t', 'text-anchor':anchor||'start'}, parent);
   var re = /_\{([^}]*)\}|_([A-Za-z0-9'+−])|\^\{([^}]*)\}|\^([A-Za-z0-9])|([^_^]+)/g, m, off = 0, st = {num:false, unit:false};
   while ((m = re.exec(String(str))) !== null){
@@ -35,7 +40,7 @@ function rtext(parent, x, y, str, cls, anchor){
 /* typeset a label the way TeX would, with KaTeX's own fonts: variables in math italic (KaTeX_Math),
    numbers, operators, units and sin/cos/ln upright (KaTeX_Main); Chinese stays in the body font.
    st carries context across sub/superscripts: a word after "number + space" is a unit ("2.5×10^{−5} T") */
-var MFN = /^(sin|cos|tan|cot|ln|lg|exp|max|min)/;
+var MFN = /^(arctan|arcsin|arccos|sin|cos|tan|cot|ln|lg|exp|max|min)/;
 /* after "/" only unambiguous units count as units; a single letter (x/m, q/T, k/m) stays a variable unless written `m` */
 var MUNIT = /^(cm|mm|km|nm|μm|ms|mA|mT|mV|Hz|kHz|MHz|rad|kg|Wb|Gs)$/;
 function mathRun(parent, str, st, isSub){
@@ -427,18 +432,29 @@ function initPage(chNum){
   // slide refs: <a class="src" data-s="48">S48</a> (chapter = this page) or data-s="2:48"
   function slideUrl(spec){ var p = String(spec).split(':'); var ch = p.length > 1 ? p[0] : chNum, s = p.length > 1 ? p[1] : p[0]; return {ch:+ch, s:+s, url:'img/ch' + ch + '/s' + s + '.jpg'}; }
   var lb = null, cur = null;
+  /* prev / next step through the slides this page cites (a range S31–S33 counts every page in it);
+     chapters that publish only the cited slides rely on this, the older ones keep their full set */
+  var REFS = [], seen = {};
+  function addRef(ch, s){ var k = ch + ':' + s; if (!seen[k]){ seen[k] = 1; REFS.push({ch:ch, s:s}); } }
+  document.querySelectorAll('.src[data-s], figure.sl[data-s]').forEach(function(a){ var u = slideUrl(a.dataset.s); addRef(u.ch, u.s);
+    var t = a.nextSibling, b = t && t.nextSibling;
+    if (t && t.nodeType === 3 && t.nodeValue === '–' && b && b.nodeType === 1 && b.classList.contains('src')){ var v = slideUrl(b.dataset.s); if (v.ch === u.ch) for (var i = u.s + 1; i < v.s; i++) addRef(u.ch, i); } });
+  REFS.sort(function(a, b){ return a.ch - b.ch || a.s - b.s; });
+  function refIdx(){ for (var i = 0; i < REFS.length; i++) if (REFS[i].ch === cur.ch && REFS[i].s === cur.s) return i; return -1; }
   function openLB(spec){
     cur = slideUrl(spec);
+    if (refIdx() < 0){ addRef(cur.ch, cur.s); REFS.sort(function(a, b){ return a.ch - b.ch || a.s - b.s; }); }   // a page opened from the full gallery
     if (!lb){ lb = document.createElement('div'); lb.className = 'lightbox'; lb.hidden = true;
       lb.innerHTML = '<img alt="课件页"><div class="bar"><button type="button" data-d="-1">上一页</button><span class="lbn"></span><button type="button" data-d="1">下一页</button><button type="button" data-x="1">关闭 (Esc)</button></div>';
       document.body.appendChild(lb);
       lb.addEventListener('click', function(e){ var t = e.target;
-        if (t.dataset.d){ var c = CHAPTERS.filter(function(x){ return x.n === cur.ch; })[0]; var ns = Math.min(c ? c.slides : 999, Math.max(1, cur.s + (+t.dataset.d))); openLB(cur.ch + ':' + ns); }
+        if (t.dataset.d){ var i = Math.min(REFS.length - 1, Math.max(0, refIdx() + (+t.dataset.d))); if (REFS[i]) openLB(REFS[i].ch + ':' + REFS[i].s); }
         else if (t.dataset.x || t === lb) lb.hidden = true; });
       document.addEventListener('keydown', function(e){ if (lb.hidden) return; if (e.key === 'Escape') lb.hidden = true;
         if (e.key === 'ArrowRight') lb.querySelector('[data-d="1"]').click(); if (e.key === 'ArrowLeft') lb.querySelector('[data-d="-1"]').click(); });
     }
-    lb.querySelector('img').src = cur.url; lb.querySelector('.lbn').textContent = '第' + cur.ch + '章 课件 第' + cur.s + '页'; lb.hidden = false;
+    var ri = refIdx(); lb.querySelector('img').src = cur.url; lb.querySelector('.lbn').textContent = '第' + cur.ch + '章 课件 第' + cur.s + '页（本页引用 ' + (ri + 1) + ' / ' + REFS.length + '）'; lb.hidden = false;
+    lb.querySelector('[data-d="-1"]').disabled = ri <= 0; lb.querySelector('[data-d="1"]').disabled = ri >= REFS.length - 1;
   }
   document.querySelectorAll('.src[data-s]').forEach(function(a){ if (!a.textContent.trim()) a.textContent = '课件 S' + String(a.dataset.s).split(':').pop();
     a.setAttribute('role', 'button'); a.tabIndex = 0;
