@@ -333,5 +333,16 @@ function wall(s, x, y1, y2, left){ s.line(x, y1, x, y2, 'w2'); for (var y = y1 +
   rows(s, 520, 50, ['O′ 处为波节', 'y = 2A cos(2πx/λ)·', '　cos(ωt + π/2)', 'y_P = 2A cos(ωt − π/2)'], ['t', 't', 't', 'tval'], 'start', 30);
 })();
 
+(function(){
+  var s = new Sch('cancelAtP');
+  [0,1,2].forEach(function(i){
+    var x=90+180*i,amp=[-36,36,0][i],points=[];
+    s.text(x,19,['第一列波','第二列波','合振动'][i],'tb','middle');
+    s.line(x-70,78,x+70,78,'cvdash');
+    for(var j=0;j<=100;j++) points.push([x-70+j*1.4,78+amp*Math.cos(2*PI*j/100)].join(','));
+    mk('polyline',{points:points.join(' '),class:['arr-blue','arr-red','arr-green'][i],style:'fill:none'},s.g);
+    s.text(x,141,['y_1 = cos ωt','y_2 = −cos ωt','y_1 + y_2 = 0'][i],'tval','middle');
+  });
+})();
 initPage(14);
 })();

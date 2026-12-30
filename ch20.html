@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第20章 激光 · 大学物理讲义</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261230">
+<link rel="stylesheet" href="assets/study.css?v=20261230">
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="本章目录"></nav>
+<article>
+<div class="eyebrow">第 20 章 · 课件 15 页</div>
+<h1>激光</h1>
+<p class="lead">氢原子从高能级跃迁到低能级会发出光子。如果许多原子都能把能量交给同一束光，这束光就能被放大。本章先比较三种跃迁，再沿着激光器的光路看放大、反馈和输出怎样配合。<a class="src" data-s="4"></a></p>
+<p class="key"><b>复习范围说明</b>　本章依据激光简化版课件整理。现有回放尚未讲到激光。做题时先认清跃迁方向，再判断有没有光子被吸收或新增，最后看谐振腔能否维持振荡。</p>
+
+<h2 id="process"><span class="n">20.1</span>光与原子的三种相互作用</h2>
+<p>取上能级 \(E_2\) 和下能级 \(E_1\)。先看原子原来在哪一级，再看有没有频率匹配的光子入射，最后数同一模式中的光子数如何改变。<a class="src" data-s="5"></a></p>
+<div class="formula boxed">\[ h\nu=E_2-E_1,\qquad \lambda_0=\frac{hc}{E_2-E_1} \]</div>
+<div class="panel"><div class="fig"><svg class="wide" id="processF" viewBox="0 0 540 206" role="img" aria-label="受激吸收、自发辐射和受激辐射"></svg></div>
+<div class="cap">横线为能级，竖箭头为原子跃迁，蓝色波线为光。设能级差为 \(2.00\,\mathrm{eV}\)，对应真空波长约 \(620\,\mathrm{nm}\)。下面的数字统计参与这次过程的光子。</div></div>
+<p><b>受激吸收</b>　原子由低到高，光场失去一份 \(h\nu\)。<b>自发辐射</b>　激发态原子自行向下跃迁，发光时刻、方向和相位有随机性。许多普通光源主要靠这一过程发光。</p>
+<p><b>受激辐射</b>　已有光子诱导上能级原子向下跃迁，新增光子进入同一光学模式。用波来描述，新辐射与入射光同频、同向、同偏振、相位一致。多出的能量由原子提供。激光的英文缩写 LASER 指的正是通过受激辐射放大光。</p>
+
+<h2 id="inversion"><span class="n">20.2</span>粒子数反转与泵浦</h2>
+<p>同一束光碰到下能级原子可能被吸收，碰到上能级原子可能引起受激辐射。设两能级简并度相同、每个原子的受激跃迁概率相同，以 \(N_1,N_2\) 表示下、上能级的粒子数。<a class="src" data-s="6"></a> <a class="src" data-s="7"></a></p>
+<div class="formula boxed">\[ R_{\rm em}-R_{\rm abs}=B\,u_\nu(N_2-N_1) \]</div>
+<div class="panel"><div class="fig"><svg class="wide" id="populationF" viewBox="0 0 540 184" role="img" aria-label="上、下能级粒子数与净受激辐射"></svg></div>
+<div class="ctl"><label for="populationFCtl">上能级粒子数</label><input type="range" id="populationFCtl" min="0" max="20" value="14"><output for="populationFCtl" id="populationFOut"></output></div>
+<div class="cap">总数固定为 \(20\)。调节上能级粒子数，观察受激辐射与吸收的差。右面的差值按单个原子的受激跃迁率为单位，只比较这两种过程。</div></div>
+<details class="deriv"><summary>推导过程 · 从跃迁次数判断光是增强还是减弱</summary>
+<div class="step"><b>①</b><div>用 \(u_\nu\) 表示共振处的辐射谱能量密度。单位时间内受激辐射次数为 \(Bu_\nu N_2\)，吸收次数为 \(Bu_\nu N_1\)。</div></div>
+<div class="step"><b>②</b><div>例如 \(N_2=14,N_1=6\)，净增加率为 \(8Bu_\nu\)。若两者相等，受激发射和吸收相互抵消，自发辐射仍可发生。</div></div>
+<div class="step"><b>③</b><div>在上述假设下 \(N_2>N_1\) 才有净增益，称为粒子数反转。若题目给出不同的简并度 \(g_i\)，需比较 \(N_2/g_2\) 和 \(N_1/g_1\)。</div></div>
+</details>
+<p>热平衡时低能级上的粒子通常更多。用光照、放电等方式向工作物质输入能量，叫<b>泵浦</b>。粒子先被送到更高的能级，再很快通过非辐射跃迁落到寿命较长的亚稳态，在那里积累。<a class="src" data-s="8"></a></p>
+<div class="panel"><div class="fig"><svg class="wide" id="pumpF" viewBox="0 0 540 222" role="img" aria-label="三能级和四能级系统中的泵浦路径"></svg></div>
+<div class="cap">蓝色向上为泵浦，灰色斜箭头为快速非辐射跃迁，红色向下为激光跃迁。三能级比较 \(E_2\) 与 \(E_1\) 的粒子数，四能级比较 \(E_3\) 与 \(E_2\) 的粒子数。</div></div>
+<p>三能级系统的激光下能级是基态，要把大量粒子从基态抽走才容易反转。四能级系统的激光下能级能很快排空，所以即使大多数粒子仍在基态，激光跃迁涉及的两级之间也能反转。</p>
+
+<h2 id="cavity"><span class="n">20.3</span>激光器的组成与光学谐振腔</h2>
+<p>激光器中，<b>激励能源</b>持续供能，<b>工作物质</b>提供增益，<b>光学谐振腔</b>提供反馈并选择光的传播方向和频率。两块反射镜中，一块近乎全反，另一块允许部分光透出。<a class="src" data-s="9"></a> <a class="src" data-s="10"></a></p>
+<div class="panel"><div class="fig"><svg class="wide" id="laserF" viewBox="0 0 540 195" role="img" aria-label="激光振荡器的反馈与输出"></svg></div>
+<div class="cap">光在两镜间往返，通过工作物质时得到放大。偏离腔轴较多的光容易从侧面逸出。右镜若完全不透光，图中这一路就没有可用的透射输出。</div></div>
+<p>联系第 16 章的相干叠加。忽略镜面附加相移，腔长 \(L\)、均匀折射率 \(n_r\) 时，沿轴往返的光程须为真空波长的整数倍，返回的波才能同相加强。</p>
+<div class="formula boxed">\[ 2n_rL=q\lambda_0,\quad \nu_q=\frac{qc}{2n_rL},\quad \Delta\nu=\frac{c}{2n_rL} \]</div>
+<div class="panel"><div class="fig"><svg class="wide" id="modesF" viewBox="0 0 540 196" role="img" aria-label="谐振腔纵模和增益范围"></svg></div>
+<div class="ctl"><label for="modesFCtl">腔长（厘米）</label><input type="range" id="modesFCtl" min="15" max="60" value="30"><output for="modesFCtl" id="modesFOut"></output></div>
+<div class="cap">补充推导用图。空气腔取 \(n_r\simeq1\)，蓝线是允许的纵模，红色曲线表示增益随频率的变化。频率轴以一个共振频率为零点。腔越长，邻模间隔越小。</div></div>
+<details class="deriv"><summary>推导过程 · 计算纵模间隔并判断起振条件</summary>
+<div class="step"><b>①</b><div>把往返光程除以波长得到 \(q\)。相邻两模相差一个整数，所以 \(\nu_{q+1}-\nu_q=c/(2n_rL)\)。空气腔 \(L=0.30\,\mathrm m\) 时正好约为 \(500\,\mathrm{MHz}\)。</div></div>
+<div class="step"><b>②</b><div>还要检查损耗。若工作物质每次单程把光强乘以 \(G\)，两镜的强度反射率是 \(R_1,R_2\)，忽略其他损耗，则往返一次的光强倍率是 \(G^2R_1R_2\)。</div></div>
+<div class="step"><b>③</b><div>当 \(G=1.10,R_1=1,R_2=0.90\)，倍率为 \(1.089\)，小信号能增长。达到稳定振荡后，增益饱和使往返净倍率回到 \(1\)。</div></div>
+</details>
+<p><b>课件措辞</b>　S6、S14 把谐振腔列在“充分条件”一栏。解题要连同已经实现反转、往返增益足以补偿损耗的前提一起理解。仅放置两面镜子无法让吸收占优的介质产生激光。</p>
+<details class="deriv" id="threshold-test"><summary>自编验算 · 已经有净增益，一定能起振吗？</summary>
+<p>假设 \(R_1=1\)、\(R_2=0.81\)，每一程的光强倍率都是 \(G=1.1\)。从腔内同一点出发，光通过增益介质两次，在两面镜子上各反射一次。返回时光强比为 \(1.1^2\times1\times0.81=0.9801\)，每圈仍损失约 2%。</p>
+<p>令 \(G^2R_1R_2=1\)，解得阈值 \(G_{\rm th}=1/\sqrt{R_1R_2}=10/9\)。要从微弱光场开始增长，初始的单程增益须超过这个值。这里按光强计算，镜面反射率不用再平方。</p></details>
+
+<div class="ex" id="ex-mirrorEx">
+<div class="exh"><span class="tag">基础训练 11</span>谐振腔对光束的作用 <a class="src" data-s="13"></a></div>
+<p>谐振腔能提高激光束的方向性、单色性，还是两者都能提高？</p>
+<div class="q" data-a="2" data-hint="分别检查传播方向和共振条件。"><div class="opts"><button>(A) 仅提高方向性</button><button>(B) 仅提高单色性</button><button>(C) 两者都提高</button><button>(D) 两者都不提高</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 谐振腔对光束的作用（含解答）</summary><div class="fig"><svg class="wide" id="mirrorEx" viewBox="0 0 540 136" role="img" aria-label="谐振腔对光束的作用"></svg></div></details>
+<div class="reveal">
+<div class="rs">看光路，沿腔轴的光能多次往返，偏离太多的光损耗大，方向性得到改善。</div>
+<div class="rs">看相位，满足共振条件的频率更容易积累，因此也能改善单色性。选 C。腔内仍可能同时有多个纵模。</div>
+</div></div>
+
+<div class="ex" id="ex-conditionEx">
+<div class="exh"><span class="tag">基础训练 20</span>按课件判断激光产生条件 <a class="src" data-s="14"></a></div>
+<p>给出 ① 自发辐射、② 受激辐射、③ 粒子数反转、④ 三能级系统、⑤ 谐振腔，按课件列出对应的序号。</p>
+<details class="figfold"><summary>配图 · 按课件判断激光产生条件（含解答）</summary><div class="fig"><svg class="wide" id="conditionEx" viewBox="0 0 540 136" role="img" aria-label="按课件判断激光产生条件"></svg></div></details>
+<div class="reveal">
+<div class="rs">② 是放大机制，③ 使受激辐射占优，⑤ 提供光学反馈。① 可提供最初的种子光，但不负责相干放大。</div>
+<div class="rs">课件把可建立反转的工作物质也计入，给出的组合是 ②③④⑤。④ 是一种实现方式，四能级系统也可以，判断“必须恰好有三个能级”时应选错。</div>
+</div></div>
+
+<h2 id="range"><span class="n">20.4</span>激光的特性与测距</h2>
+<p>频谱窄意味着<b>单色性好</b>，适于精密光谱测量。相位关系稳定意味着<b>相干性好</b>，适于第 16 章的干涉测量。发散角小意味着<b>方向性好</b>，有利于远距离瞄准。光功率集中到小光斑时，单位面积的功率很高。<a class="src" data-s="11"></a></p>
+<p>卫星和地月激光测距利用脉冲的往返时间。计时器从发射开始，到接收回波才停止。忽略目标运动和大气延迟，真空中的单程距离为 \(d=c\Delta t/2\)。<a class="src" data-s="12"></a></p>
+<div class="panel"><div class="fig"><svg class="wide" id="rangeF" viewBox="0 0 540 174" role="img" aria-label="月面反射器与激光脉冲往返时间"></svg></div>
+<div class="cap">算例取 \(\Delta t=2.56\,\mathrm s\)，光走过的总路程约 \(7.68\times10^8\,\mathrm m\)，地月距离约 \(3.84\times10^5\,\mathrm{km}\)。若计时误差为 \(1\,\mathrm{ns}\)，对应的单程距离误差约 \(0.15\,\mathrm m\)。图中天体大小不按比例。</div></div>
+
+<h2 id="sum"><span class="n">小结</span>本章小结与自测</h2>
+<p>先画能级图，标清泵浦和激光跃迁。再比较激光上、下能级的粒子数，最后沿光路检查反馈、损耗和输出。</p>
+<div class="q" data-a="2"><div class="qt">已有一个共振光子，激发态原子受激向下跃迁一次，该模式中共有（　）。</div><div class="opts"><button>零个光子</button><button>一个光子</button><button>两个光子</button></div><div class="qex">✓ 正确。原来的光子仍在，原子又向同一模式发出一个光子。</div></div>
+<div class="q" data-a="1"><div class="qt">在简并度相同的模型中，上下两级人数相等时，净受激增益为（　）。</div><div class="opts"><button>正</button><button>零</button><button>负</button></div><div class="qex">✓ 正确。两种受激过程的平均速率相等。</div></div>
+<div class="q" data-a="0"><div class="qt">四能级系统容易反转的原因之一是（　）。</div><div class="opts"><button>激光下能级容易排空</button><button>不需要泵浦</button><button>所有镜子完全透光</button></div><div class="qex">✓ 正确。下能级粒子快速回到基态，激光上能级更容易占优势。</div></div>
+<div class="q" data-a="1"><div class="qt">真空中发射脉冲后 \(20\,\mu\mathrm s\) 收到回波，目标相距约（　）。</div><div class="opts"><button>\(6\,\mathrm{km}\)</button><button>\(3\,\mathrm{km}\)</button><button>\(1.5\,\mathrm{km}\)</button></div><div class="qex">✓ 正确。单程时间为 \(10\,\mu\mathrm s\)，距离为 \(3000\,\mathrm m\)。</div></div>
+</article>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/common.js?v=20261230"></script>
+<script src="assets/quantum.js?v=20261230"></script>
+<script src="assets/ch20.js?v=20261230"></script>
+<script src="assets/lessons.js?v=20261230"></script>
+<script src="assets/study.js?v=20261230"></script>
+</body>
+</html>

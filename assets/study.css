@@ -51,12 +51,13 @@ body button[class^=learn-],.learn-dialog button{background:transparent;cursor:po
 body button[class^=learn-]:hover,.learn-dialog button:hover{border-color:var(--accent);color:var(--accent)}
 body button.learn-route[aria-pressed=true],body button.learn-solid,.learn-dialog button[aria-pressed=true]:not(.learn-mark),body button.learn-rate[aria-pressed=true]{background:var(--accent);color:var(--surface);font-weight:600}
 body button.learn-all,body button.learn-mobile{color:var(--accent);font-weight:600;margin-left:auto}
-.learn-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 0}
+.learn-routes{display:grid;row-gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 0}
 .learn-routes .learn-stop{display:grid;grid-template-columns:auto 1fr;align-content:start;gap:4px 10px;padding:3px 22px;text-decoration:none;color:var(--ink);line-height:1.6}
 .learn-stop+.learn-stop{border-left:1px solid var(--line)}
 .learn-num{font:600 15px/1.8 var(--f-mono);color:var(--accent)}
 .learn-brief{grid-column:2;color:var(--ink2);font-size:14px}
 .learn-task{font-size:16px}
+.learn-stop:nth-child(3n+1){border-left:0}
 .learn-stop:hover .learn-task{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .learn-resume:not([hidden]){display:block;padding:12px 22px;border-top:1px solid var(--line);text-decoration:none;color:var(--accent);font-size:14px;font-weight:bold}
 .learn-nav{display:grid;grid-template-columns:auto auto 1fr;gap:4px;margin:0 0 18px}
@@ -117,7 +118,7 @@ body:has(.learn-dialog[open]){overflow:hidden}
 }
 @media(max-width:700px){
  body .chgrid,.learn-routes{grid-template-columns:1fr}
- .learn-routes{padding:2px 15px}
+ .learn-routes{row-gap:0;padding:2px 15px}
  .learn-routes .learn-stop{padding:12px 0}
  .learn-stop+.learn-stop{border-left:0;border-top:1px solid var(--line)}
  .learn-switch,.learn-bar{padding:9px 7px;gap:2px}

@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第19章 早期量子论和量子力学基础 · 大学物理讲义</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=20261230">
+<link rel="stylesheet" href="assets/study.css?v=20261230">
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="本章目录"></nav>
+<article>
+<div class="eyebrow">第 19 章 · 课件 134 页</div>
+<h1>早期量子论和量子力学基础</h1>
+<p class="lead">衍射条纹能用波长预测，金属表面逸出的单个电子却要按一份一份的能量来算。本章先用光子解释能量和动量的交换，再把波长赋给电子。最后把电子限制在一段空间里，你会看到，边界条件决定了哪些能量可以出现。</p>
+<p><b>复习建议 · 12 月 22 日第 50 段 25:50–27:00</b>　穆老师建议把作业题放在对应知识点后面做，并明确说今年是否会出现原题还不能确定。本讲义建议做完一道题，换个已知量反过来算一次。例如把黑体题的“波长减半”改成“辐出度增至 16 倍”，试着反推峰值波长。</p>
+<p>回放按授课时间从早到晚编号，第 50 段为 12 月 22 日下午第二节，第 51、52 段为 12 月 24 日上午两节。时间从各段视频开头算起。本章的 S 编号按 PDF 页序排列，点开可对照原页 <a class="src" data-s="3"></a>。计算常用 \(h=6.63\times10^{-34}\,\mathrm{J\,s}\)，\(\hbar=h/(2\pi)\)，\(hc\simeq1240\,\mathrm{eV\,nm}\)，\(1\,\mathrm{eV}\simeq1.60\times10^{-19}\,\mathrm J\)。</p>
+
+<details class="deriv"><summary>按题型跳转 · 27 道课件练习</summary>
+<p><b>热辐射与光子</b><br><a href="#ex-heatEx">01　峰值波长减半</a><br><a href="#ex-doubleEx">02　入射频率加倍</a><br><a href="#ex-stopEx">03　从遏止电压图求红限</a><br><a href="#ex-photonEx">04　光子的能量、动量和质量</a><br><a href="#ex-angleEx">05　两个方向的波长改变量</a><br><a href="#ex-recoilEx">06　由散射波长求电子动能</a></p>
+<p><b>氢原子光谱</b><br><a href="#ex-balmerEx">07　巴耳末系的两个端点</a><br><a href="#ex-absorbEx">08　从第二能级吸收光子</a><br><a href="#ex-atomEx">09　氢原子发光时的反冲</a><br><a href="#ex-radiusEx">10　激发后的轨道半径</a><br><a href="#ex-ionEx">11　电离能与能级编号</a><br><a href="#ex-linesEx">12　由三条谱线反推入射频率</a></p>
+<p><b>物质波与不确定性</b><br><a href="#ex-microscopeEx">13　电子显微镜的加速电压</a><br><a href="#ex-alphaEx">14　磁场中运动的 α 粒子</a><br><a href="#ex-fastEx">15　高压电子的相对论修正</a><br><a href="#ex-pairEx">16　同方向的共轭量</a><br><a href="#ex-packetEx">17　从波包宽度判断动量精度</a><br><a href="#ex-zeroEx">18　势阱零点能的量级</a><br><a href="#ex-gapEx">19　原子尺度的动量展宽</a><br><a href="#ex-percentEx">20　动量不确定量的百分比</a></p>
+<p><b>波函数与势阱</b><br><a href="#ex-cosEx">21　指定位置的概率密度</a><br><a href="#ex-peakEx">22　概率密度最大的位置</a><br><a href="#ex-areaEx">23　在势阱中央一半区域找到粒子的概率</a><br><a href="#ex-tunnelEx">24　三个区域的概率</a></p>
+<p><b>电子的四个量子数</b><br><a href="#ex-stateEx">25　筛选 2p 电子的四个量子数</a><br><a href="#ex-fillEx">26　指定自旋方向后的容量</a><br><a href="#ex-missingEx">27　补全三个量子态</a></p>
+</details>
+<h2 id="thermal"><span class="n">19.1</span>热辐射与普朗克能量子假设</h2>
+<p>把一块铁加热，先能感到热，随后看到暗红、橙黄。物体因温度而发出电磁波的现象叫<b>热辐射</b>。房间里的物体也在辐射，只是大部分能量落在红外区。能完全吸收任何方向、任何波长入射辐射的物体叫<b>绝对黑体</b>。光进入恒温空腔的小孔后多次反射，很少能再穿出，小孔就近似黑体。<a class="src" data-s="6"></a> <a class="src" data-s="8"></a></p>
+<p>取单位面积、单位时间辐射的能量，得到<b>辐出度</b> \(M\)，单位 \(\mathrm{W/m^2}\)。只取 \(\lambda\) 到 \(\lambda+\mathrm d\lambda\) 这一窄段，贡献为 \(M_\lambda\mathrm d\lambda\)。横轴取波长时，曲线下面积给总量，峰顶的横坐标给峰值波长。<a class="src" data-s="7"></a> <a class="src" data-s="9"></a></p>
+<details class="deriv"><summary>讲义补充 · 用单位检查谱线下面积</summary>
+<p>若横轴以米计，则 \(M_\lambda\) 的单位为 \(\mathrm{W\,m^{-3}}\)。乘以区间宽度 \(\mathrm d\lambda\) 才得到这一小段的辐出度。把各段相加，\(M=\int_0^\infty M_\lambda\,\mathrm d\lambda\)。换用每微米的谱密度时，区间宽度也要用微米。</p>
+<p>辐射面积为 \(S\) 时，总辐射功率为 \(P=SM\)。若波长峰位减半，面积也减半，黑体的辐出度增至 16 倍，功率只增至 8 倍。</p>
+</details>
+<div class="formula boxed">\[ M_0=\int_0^\infty M_{0\lambda}\,\mathrm d\lambda=\sigma T^4,\qquad \lambda_m T=b \]</div>
+<p>前式是斯忒藩–玻耳兹曼定律，\(\sigma=5.67\times10^{-8}\,\mathrm{W\,m^{-2}K^{-4}}\)。后式是维恩位移定律，\(b=2.898\times10^{-3}\,\mathrm{m\,K}\)。温度用开尔文。已知表面积 \(S\) 时，黑体的发射功率为 \(SM_0\)。<a class="src" data-s="10"></a> <a class="src" data-s="11"></a></p>
+<div class="panel"><div class="fig"><svg class="wide" id="thermalF" viewBox="0 0 540 218" role="img" aria-label="不同温度下黑体的波长谱"></svg></div>
+<div class="ctl"><label for="thermalFCtl">温度</label><input type="range" id="thermalFCtl" min="30" max="60" value="45"><output for="thermalFCtl" id="thermalFOut"></output></div>
+<div class="cap">蓝线固定在 \(3000\,\mathrm K\)，红线随温度变化。两条谱线共用纵轴，纵轴按当前红线峰高归一。右侧总辐出度比值计入了图外的长波部分。</div></div>
+<p><b>课堂对照 · 12 月 22 日第 50 段 41:26–41:34</b>　投影标出了维恩位移定律。看到“最大单色辐出度对应的波长”，先在横轴上找 \(\lambda_m\)，再用 \(\lambda_mT=b\) 消去温度。不要把 \(\lambda_m\) 误当成黑体能发出的最长波长。</p>
+<p>经典的瑞利–金斯公式在短波端给出无限大的辐射，称为“紫外灾难”。普朗克把频率为 \(\nu\) 的振子与电磁场交换能量的最小单位取为 \(h\nu\)，一次交换整数份。短波对应高频，一份所需能量大，热运动很难激发。这样得到的光谱在短波端趋于零。<a class="src" data-s="13"></a> <a class="src" data-s="14"></a></p>
+<div class="formula boxed">\[ M_{0\lambda}=\frac{2\pi hc^2}{\lambda^5}\frac{1}{\exp[hc/(\lambda k_BT)]-1} \]</div>
+
+<div class="ex" id="ex-heatEx">
+<div class="exh"><span class="tag">基础训练 1</span>峰值波长减半 <a class="src" data-s="12"></a></div>
+<p>加热黑体，峰值波长从 \(0.8\,\mu\mathrm m\) 移至 \(0.4\,\mu\mathrm m\)。总辐出度变为原来的多少倍？</p>
+<div class="q" data-a="3" data-hint="把波长比转换为温度比，再求四次方。"><div class="opts"><button>(A) \(2\)</button><button>(B) \(4\)</button><button>(C) \(8\)</button><button>(D) \(16\)</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 峰值波长减半（含解答）</summary><div class="fig"><svg class="wide" id="heatEx" viewBox="0 0 540 136" role="img" aria-label="峰值波长减半"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>课堂解法 · 第 50 段 43:20–44:35，第 51 段 06:28–07:25</b>　老师强调记住两条定律，比值题中 \(b\) 和 \(\sigma\) 都会约去，无须背这两个常数的数值。由 \(\lambda_mT=b\) 得 \(T_2/T_1=0.8/0.4=2\)。</div>
+<div class="rs">总辐出度比为 \((T_2/T_1)^4=16\)，选 D。这里比较的是面积，不能用峰高之比。</div>
+</div></div>
+
+<h2 id="photo"><span class="n">19.2</span>光电效应与爱因斯坦光子理论</h2>
+<p>光照金属阴极，电子逸出后被阳极收集，形成光电流。增大正向电压，能收集的电子都到达阳极时，电流饱和。把电压反过来，连最快的电子也刚好到不了阳极时，反向电压的大小叫<b>遏止电压</b> \(U_s=|U_a|\)。<a class="src" data-s="17"></a> <a class="src" data-s="18"></a> <a class="src" data-s="20"></a></p>
+<p>在单光子模型中，一个电子吸收一个光子的能量 \(h\nu\)。电子逸出至少要克服逸出功 \(A\)，能量损失最少的那批电子有最大初动能。<a class="src" data-s="23"></a> <a class="src" data-s="24"></a></p>
+<div class="formula boxed">\[ E_{k,\max}=h\nu-A=eU_s,\quad \nu_0=\frac Ah,\quad \lambda_0=\frac{hc}{A} \]</div>
+<div class="panel"><div class="fig"><svg class="wide" id="photoF" viewBox="0 0 540 195" role="img" aria-label="光电流随外加电压的变化"></svg></div>
+<div class="cap">同一频率、同一金属。光强加倍，饱和电流由 \(1\) 增至 \(2\,\mu\mathrm A\)，两条曲线都在 \(-1.0\,\mathrm V\) 截止。曲线形状为示意。</div></div>
+<p>固定频率且高于红限，增加光强会增加单位时间入射的光子数。改变频率才改变单个光子的能量。低于红限时，再强的光也不能引发这种单光子发射；超过红限时，即使光很弱也无须等待积累能量。<a class="src" data-s="19"></a> <a class="src" data-s="21"></a> <a class="src" data-s="22"></a></p>
+<p><b>课堂对照 · 12 月 24 日第 51 段约 25:00</b>　投影用 \(U_a=k\nu-U_0\) 表示截止电压的大小，板书讲解时把电压乘以 \(e\) 和初动能相联系。对应本节 \(k=h/e\)、\(U_0=A/e\)。在电流曲线上找的是负电压端的交点，在频率图上画的是其绝对值。</p>
+<details class="deriv"><summary>推导过程 · 从反向电场读出逸出功</summary>
+<div class="step"><b>①</b><div>电荷量为 \(-e\) 的电子逆着电场力运动，动能减少 \(eU_s\)。截止时 \(eU_s=E_{k,\max}\)。</div></div>
+<div class="step"><b>②</b><div>整理得 \(U_s=(h/e)\nu-A/e\)。斜率对不同金属相同，横截距为 \(\nu_0\)，向左延长的纵截距为 \(-A/e\)。</div></div>
+<div class="step"><b>③</b><div>图中 \(U_s=1.0\,\mathrm V\)，所以最快电子的初动能为 \(1.0\,\mathrm{eV}\)。</div></div>
+</details>
+
+<div class="ex" id="ex-doubleEx">
+<div class="exh"><span class="tag">基础训练 4</span>入射频率加倍 <a class="src" data-s="27"></a></div>
+<p>同一金属在频率 \(\nu\) 下的最大初动能为 \(E_K\)。改用 \(2\nu\) 时求新的最大初动能。图中另取 \(h\nu=3\,\mathrm{eV}\)、\(A=2\,\mathrm{eV}\) 验算。</p>
+<div class="q" data-a="3" data-hint="两次照射对应相同的逸出功。"><div class="opts"><button>(A) \(2E_K\)</button><button>(B) \(2h\nu-E_K\)</button><button>(C) \(h\nu-E_K\)</button><button>(D) \(h\nu+E_K\)</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 入射频率加倍（含解答）</summary><div class="fig"><svg class="wide" id="doubleEx" viewBox="0 0 540 136" role="img" aria-label="入射频率加倍"></svg></div></details>
+<div class="reveal">
+<div class="rs">写出两式 \(E_K=h\nu-A\)，\(E_K^\prime=2h\nu-A\)。</div>
+<div class="rs"><b>课堂解法 · 第 52 段 00:02–00:10</b>　投影标出的条件是同种金属的逸出功不变。老师用两式相减消去这一项，得 \(E_K^\prime=E_K+h\nu\)，选 D。逸出功只扣一次。</div>
+</div></div>
+
+<div class="ex" id="ex-stopEx">
+<div class="exh"><span class="tag">基础训练 16</span>从遏止电压图求红限 <a class="src" data-s="28"></a></div>
+<p><b>往年题型 · 第 52 段 06:00、14:44</b>　老师说上一年期末出现过这道读图题。先看横轴和纵轴的单位，再读交点。</p>
+<p>课件直线在横轴读数为 \(5\)，横轴单位是 \(10^{14}\,\mathrm{Hz}\)。求红限频率和逸出功。</p>
+<details class="figfold"><summary>配图 · 从遏止电压图求红限（含解答）</summary><div class="fig"><svg class="wide" id="stopEx" viewBox="0 0 540 174" role="img" aria-label="从遏止电压图求红限"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>课堂读图 · 第 51 段 45:40–46:20</b>　先看直线与频率轴的交点。老师提醒读数 \(5\) 还要乘横轴的 \(10^{14}\)。令 \(U_s=0\)，直接读出 \(\nu_0=5.0\times10^{14}\,\mathrm{Hz}\)。</div>
+<div class="rs">\(A=h\nu_0\simeq3.315\times10^{-19}\,\mathrm J\simeq2.07\,\mathrm{eV}\)。若按焦耳计算，最后要除以 \(1.60\times10^{-19}\,\mathrm{J/eV}\) 才得到电子伏特。图中纵截距约为 \(-2\,\mathrm V\)，是延长线的读数。</div>
+</div></div>
+<p><b>课堂推导 · 第 51 段 37:20–38:45</b>　把实验直线乘以 \(e\)，得到 \(eU_s=ek\nu-eU_0\)。与 \(eU_s=h\nu-A\) 比较一次项和常数项，可从斜率反求 \(h=ek\)，从截距反求 \(A=eU_0\)。注意这里的 \(U_0\) 是纵截距的绝对值。</p>
+<details class="deriv" id="axis-scale"><summary>自编变式 · 频率轴带倍率时，怎样由斜率反求普朗克常量？</summary>
+<p>横轴是 \(x=\nu/(10^{14}\,\mathrm{Hz})\)，纵轴是 \(U_s/\mathrm V\)。延用上题的红限读数，若直线还经过 \((10,2.07)\)，试求 \(h\)。</p>
+<div class="step"><b>①</b><div>读两点 \((5,0)\) 与 \((10,2.07)\)。还原实际频率差 \(\Delta\nu=5\times10^{14}\,\mathrm{Hz}\)。</div></div>
+<div class="step"><b>②</b><div>\(k=\Delta U_s/\Delta\nu=4.14\times10^{-15}\,\mathrm{V\,s}\)。直接用 \(2.07/5\) 得到的是图上每格的电压变化量。</div></div>
+<div class="step"><b>③</b><div>\(h=ek\simeq6.62\times10^{-34}\,\mathrm{J\,s}\)。代回红限，\(h\nu_0/e\simeq2.07\,\mathrm V\)，与纵截距的绝对值相符。延长线在红限左侧的部分只用于读截距。</div></div>
+</details>
+<p>干涉、衍射体现光的波动性。光与物质交换能量和动量时，常需逐个光子计算。真空中光子满足 \(E=pc\)，因此 \(p=h/\lambda\)。<a class="src" data-s="26"></a></p>
+
+<div class="ex" id="ex-photonEx">
+<div class="exh"><span class="tag">基础训练 12</span>光子的能量、动量和质量 <a class="src" data-s="29"></a></div>
+<p><b>往年题型 · 第 52 段 10:00、14:30–14:57</b>　老师说上一年期末还出现过这道换算题，并提醒把已知波长改成已知频率也要会做。</p>
+<p>已知真空波长 \(\lambda\)，写出光子能量、动量大小及课件所称的“质量”。</p>
+<details class="figfold"><summary>配图 · 光子的能量、动量和质量（含解答）</summary><div class="fig"><svg class="wide" id="photonEx" viewBox="0 0 540 136" role="img" aria-label="光子的能量、动量和质量"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>课堂换算 · 第 51 段 42:00–42:45</b>　老师提醒掌握波动量和粒子量之间的转换。用 \(\nu=c/\lambda\) 得 \(E=hc/\lambda\)，再除以 \(c\) 得 \(p=h/\lambda\)。</div>
+<div class="rs">课件沿用“动质量” \(E/c^2=h/(\lambda c)\)。若问<b>静止质量</b>，光子的静止质量为零。</div>
+<div class="rs"><b>变式</b>　改给频率 \(\nu\)，把前两步的 \(\lambda\) 换成 \(c/\nu\)，依次得到 \(E=h\nu\)、\(p=h\nu/c\)、\(E/c^2=h\nu/c^2\)。用 \(E=pc\) 检查是否少写了一个 \(c\)。</div>
+</div></div>
+
+<h2 id="compton"><span class="n">19.3</span>康普顿效应</h2>
+<p>让单色 X 射线照射石墨，散射谱中有一条原波长线，还会出现一条向长波移动的谱线。前者可来自束缚很紧的电子连同整个原子的反冲，质量大，能量改变很小。后者可用光子与近似静止的自由电子碰撞解释。<a class="src" data-s="31"></a> <a class="src" data-s="32"></a> <a class="src" data-s="33"></a></p>
+<div class="formula boxed">\[ \Delta\lambda=\lambda-\lambda_0=\lambda_C(1-\cos\varphi),\quad \lambda_C=\frac{h}{m_ec}=2.426\,\mathrm{pm} \]</div>
+<div class="panel"><div class="fig"><svg class="wide" id="scatterF" viewBox="0 0 540 224" role="img" aria-label="光子散射角与反冲方向"></svg></div>
+<div class="ctl"><label for="scatterFCtl">散射角</label><input type="range" id="scatterFCtl" min="0" max="180" value="60"><output for="scatterFCtl" id="scatterFOut"></output></div>
+<div class="cap">蓝箭头是入射光子，红箭头是散射光子，紫箭头是电子反冲动量。固定入射波长 \(50\,\mathrm{pm}\)，两条出射动量的矢量和等于入射动量。角度从光子原来的前进方向量起。</div></div>
+<p><b>课堂提示 · 第 52 段 26:14–26:23</b>　老师讲这一页时说明，不要求写出这段矢量演算，但要知道公式的来由。在 <b>28:09–28:25</b> 他又强调要会写能量守恒式。取碰前电子静止，记碰后电子的总能量为 \(E_e\)，先写</p>
+<div class="formula boxed">\[ h\nu_0+m_ec^2=h\nu+E_e,\qquad K_e=E_e-m_ec^2=h(\nu_0-\nu). \]</div>
+<p>这里 \(\nu_0\) 指入射光频率，与光电效应里的红限频率含义不同。已知前后波长，直接求能量差。已知光子散射角，先求波长增量。</p>
+<details class="deriv"><summary>推导过程 · 联立能量与动量守恒 <a class="src" data-s="35"></a></summary>
+<div class="step"><b>①</b><div>记光子碰前、碰后能量为 \(E_0,E\)。反冲电子的总能量 \(E_e=m_ec^2+E_0-E\)。</div></div>
+<div class="step"><b>②</b><div>由 \(\vec p_e=\vec p_0-\vec p\)，得 \(p_e^2c^2=E_0^2+E^2-2E_0E\cos\varphi\)。</div></div>
+<div class="step"><b>③</b><div>把两式代入 \(E_e^2=m_e^2c^4+p_e^2c^2\)，消去平方项，得 \(m_ec^2(E_0-E)=E_0E(1-\cos\varphi)\)。</div></div>
+<div class="step"><b>④</b><div>两边除以 \(E_0E\)，用 \(1/E=\lambda/(hc)\) 即得上式。正向散射波长不变，反向散射的增量最大，为 \(2\lambda_C\)。</div></div>
+</details>
+
+<div class="ex" id="ex-angleEx">
+<div class="exh"><span class="tag">基础训练 13</span>两个方向的波长改变量 <a class="src" data-s="37"></a></div>
+<p>求散射角为 \(45^\circ\) 与 \(60^\circ\) 时的波长增量之比。</p>
+<details class="figfold"><summary>配图 · 两个方向的波长改变量（含解答）</summary><div class="fig"><svg class="wide" id="angleEx" viewBox="0 0 540 136" role="img" aria-label="两个方向的波长改变量"></svg></div></details>
+<div class="reveal">
+<div class="rs"><b>课堂解法 · 第 52 段 31:20–32:35</b>　题目问的是增量之比，无需知道入射波长。同为自由电子散射，公共因子 \(\lambda_C\) 消去。</div>
+<div class="rs">\(\Delta\lambda_1/\Delta\lambda_2=(1-\sqrt2/2)/(1-1/2)=2-\sqrt2\simeq0.586\)。</div>
+</div></div>
+
+<div class="ex" id="ex-recoilEx">
+<div class="exh"><span class="tag">基础训练 21</span>由散射波长求电子动能 <a class="src" data-s="38"></a></div>
+<p>X 射线的波长由 \(0.500\,\text{Å}\) 增至 \(0.522\,\text{Å}\)，求起初静止的自由电子获得的动能。</p>
+<details class="figfold"><summary>配图 · 由散射波长求电子动能（含解答）</summary><div class="fig"><svg class="wide" id="recoilEx" viewBox="0 0 540 136" role="img" aria-label="由散射波长求电子动能"></svg></div></details>
+<div class="reveal">
+<div class="rs">\(1\,\text{Å}=0.1\,\mathrm{nm}\)。<b>课堂辨析 · 第 52 段 34:20–36:40</b>　课件沿用 \(m_0\) 表示电子静止质量、\(m\) 表示动质量。\(mc^2\) 是总能量，要减去静能 \(m_0c^2\) 才是动能，即 \(K_e=mc^2-m_0c^2\)。由能量守恒，这正好是光子损失的能量。</div>
+<div class="rs"><b>按课堂记号列式</b>　先写 \(h\nu_0+m_0c^2=h\nu+mc^2\)，移项得到 \(K_e=(m-m_0)c^2=h\nu_0-h\nu\)。这两行都保留静能，就不容易把电子总能量误当成动能。</div>
+<div class="rs">\(K=hc(1/\lambda_0-1/\lambda)=1240(1/0.0500-1/0.0522)\,\mathrm{eV}\)。</div>
+<div class="rs">得到 \(K\simeq1.05\,\mathrm{keV}\simeq1.68\times10^{-16}\,\mathrm J\)。波长变长，光子能量下降，符号应为正。</div>
+<div class="rs"><b>讲义验算</b>　不想把两个接近的能量相减，可以先约分，得 \(K_e/E_{\text{入}}=1-\lambda_0/\lambda=0.022/0.522\simeq4.21\%\)。入射能量约 \(24.8\,\mathrm{keV}\)，乘这个比例即可。分母取散射后的波长。</div>
+</div></div>
+
+<h2 id="bohr"><span class="n">19.4</span>氢原子光谱与玻尔模型</h2>
+<p class="key"><b>课堂进度</b>　第 52 段讲到巴耳末系的长、短波限。下文的玻尔模型推导、后续各节和第 20 章按课件整理，复习建议供自测使用。</p>
+<p>氢气放电发出的光经光栅分开后，屏上只有一些特定波长的亮线。固定末态 \(k\)，让初态 \(n\) 取更大的整数，就得到一组线系。波数 \(\tilde\nu\) 是波长的倒数，别把它当作频率 \(\nu\)。<a class="src" data-s="40"></a> <a class="src" data-s="41"></a> <a class="src" data-s="43"></a></p>
+<div class="formula boxed">\[ \tilde\nu=\frac1\lambda=R_H\left(\frac1{k^2}-\frac1{n^2}\right),\quad n>k,\quad R_H\simeq1.097\times10^7\,\mathrm{m^{-1}} \]</div>
+<p>经典绕核运动的电子有加速度，若不断辐射就会落向原子核。玻尔假设电子只能处于若干不辐射的定态，圆轨道满足 \(m_evr=n\hbar\)，跃迁时才按能级差吸收或发射光子。<a class="src" data-s="44"></a> <a class="src" data-s="45"></a></p>
+<div class="formula boxed">\[ r_n=n^2a_0,\quad a_0=0.0529\,\mathrm{nm},\quad E_n=-\frac{13.6}{n^2}\,\mathrm{eV},\quad h\nu=|E_n-E_k| \]</div>
+<div class="panel"><div class="fig"><svg class="wide" id="bohrF" viewBox="0 0 540 222" role="img" aria-label="氢原子能级和巴耳末线系"></svg></div>
+<div class="ctl"><label for="bohrFCtl">初态主量子数</label><input type="range" id="bohrFCtl" min="3" max="6" value="3"><output for="bohrFCtl" id="bohrFOut"></output></div>
+<div class="cap">固定终点 \(k=2\)，改变起点。左边按能量画出从第二能级到电离限的局部，右边标出光谱位置。\(k=1,2,3\) 依次对应赖曼、巴耳末、帕邢系。<a class="src" data-s="48"></a> <a class="src" data-s="50"></a></div></div>
+<details class="deriv"><summary>推导过程 · 由库仑力求定态半径和能量 <a class="src" data-s="46"></a> <a class="src" data-s="47"></a></summary>
+<div class="step"><b>①</b><div>记 \(K_e=1/(4\pi\varepsilon_0)\)，由库仑力提供向心力，\(m_ev^2/r=K_ee^2/r^2\)。</div></div>
+<div class="step"><b>②</b><div>代入 \(v=n\hbar/(m_er)\)，得 \(r_n=n^2\hbar^2/(m_eK_ee^2)\)。</div></div>
+<div class="step"><b>③</b><div>取无穷远势能为零，动能为 \(K_ee^2/(2r_n)\)，势能为 \(-K_ee^2/r_n\)。总能量为 \(-K_ee^2/(2r_n)\)。</div></div>
+<div class="step"><b>④</b><div>例如 \(n=2\) 时，半径为基态的 \(4\) 倍，能量为 \(-3.40\,\mathrm{eV}\)。离零点越近，电离所需能量越少。</div></div>
+</details>
+<p><b>课堂对照 · 第 52 段约 43:00</b>　投影把巴耳末系写成 \(1/\lambda=R_H(1/2^2-1/n^2)\)。老师提到巴耳末常数，做题时注意这两个常数的单位。若写成 \(\lambda=Bn^2/(n^2-4)\)，比较两式可得 \(B=4/R_H\simeq364.6\,\mathrm{nm}\)。</p>
+
+<div class="ex" id="ex-balmerEx">
+<div class="exh"><span class="tag">自测提高 4</span>巴耳末系的两个端点 <a class="src" data-s="42"></a></div>
+<p>求巴耳末线系最短波长极限与最长波长之比。</p>
+<div class="q" data-a="1" data-hint="波长最短时能量差最大。"><div class="opts"><button>(A) \(7/9\)</button><button>(B) \(5/9\)</button><button>(C) \(4/9\)</button><button>(D) \(2/9\)</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 巴耳末系的两个端点（含解答）</summary><div class="fig"><svg class="wide" id="balmerEx" viewBox="0 0 540 136" role="img" aria-label="巴耳末系的两个端点"></svg></div></details>
+<div class="reveal">
+<div class="rs">终态固定在 \(k=2\)，\(n=3\) 给最小能量差，\(n\to\infty\) 给最大能量差。</div>
+<div class="rs">波长和能量成反比，\(\lambda_{\min}/\lambda_{\max}=(1/4-1/9)/(1/4)=5/9\)，选 B。</div>
+<div class="rs"><b>课堂验算 · 第 52 段 45:00–46:18</b>　老师要求把两个波长分别算出来。用 \(\lambda=B/(1-4/n^2)\)，先算 \(\lambda_{\min}=B\simeq364.6\,\mathrm{nm}\)，再算 \(\lambda_{\max}=9B/5\simeq656.3\,\mathrm{nm}\)。短波在分子，比值应小于 \(1\)。</div>
+</div></div>
+
+<div class="ex" id="ex-absorbEx">
+<div class="exh"><span class="tag">自测提高 3</span>从第二能级吸收光子 <a class="src" data-s="52"></a></div>
+<p>氢原子处于 \(n=2\)，能吸收 \(1.51\)、\(1.89\)、\(2.16\)、\(2.40\,\mathrm{eV}\) 中的哪一种光子？</p>
+<div class="q" data-a="1" data-hint="用第三和第四能级依次减去第二能级。"><div class="opts"><button>(A) \(1.51\,\mathrm{eV}\)</button><button>(B) \(1.89\,\mathrm{eV}\)</button><button>(C) \(2.16\,\mathrm{eV}\)</button><button>(D) \(2.40\,\mathrm{eV}\)</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 从第二能级吸收光子（含解答）</summary><div class="fig"><svg class="wide" id="absorbEx" viewBox="0 0 540 136" role="img" aria-label="从第二能级吸收光子"></svg></div></details>
+<div class="reveal">
+<div class="rs">电离需 \(3.40\,\mathrm{eV}\)，四项都不够，逐一匹配束缚态之间的能量差。</div>
+<div class="rs">升到 \(n=3\) 需 \(3.40-13.6/9=1.89\,\mathrm{eV}\)，升到 \(n=4\) 需 \(2.55\,\mathrm{eV}\)。只有第二项匹配，选 B。</div>
+</div></div>
+
+<div class="ex" id="ex-atomEx">
+<div class="exh"><span class="tag">基础训练 7</span>氢原子发光时的反冲 <a class="src" data-s="53"></a></div>
+<p>静止氢原子由 \(n=3\) 直接回到基态。取原子质量 \(1.67\times10^{-27}\,\mathrm{kg}\)，估计反冲速度。</p>
+<div class="q" data-a="0" data-hint="反冲动量等于光子动量的大小。"><div class="opts"><button>(A) \(4\,\mathrm{m/s}\)</button><button>(B) \(10\,\mathrm{m/s}\)</button><button>(C) \(100\,\mathrm{m/s}\)</button><button>(D) \(400\,\mathrm{m/s}\)</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 氢原子发光时的反冲（含解答）</summary><div class="fig"><svg class="wide" id="atomEx" viewBox="0 0 540 136" role="img" aria-label="氢原子发光时的反冲"></svg></div></details>
+<div class="reveal">
+<div class="rs">忽略很小的反冲能量，\(E_\gamma\simeq13.6(1-1/9)=12.09\,\mathrm{eV}\)。</div>
+<div class="rs">初动量为零，原子与光子的动量反向等大。\(u=E_\gamma/(mc)\simeq3.86\,\mathrm{m/s}\)，约为 \(4\,\mathrm{m/s}\)，选 A。</div>
+</div></div>
+
+<div class="ex" id="ex-radiusEx">
+<div class="exh"><span class="tag">自测提高 11</span>激发后的轨道半径 <a class="src" data-s="54"></a></div>
+<p>基态氢原子吸收 \(12.09\,\mathrm{eV}\) 光子后，玻尔轨道半径变为原来的几倍？</p>
+<details class="figfold"><summary>配图 · 激发后的轨道半径（含解答）</summary><div class="fig"><svg class="wide" id="radiusEx" viewBox="0 0 540 136" role="img" aria-label="激发后的轨道半径"></svg></div></details>
+<div class="reveal">
+<div class="rs">\(E_n=-13.6+12.09=-1.51\,\mathrm{eV}\)，所以 \(n\simeq3\)。</div>
+<div class="rs">由半径公式 \(r_3/r_1=3^2=9\)。这里用的是玻尔模型。</div>
+</div></div>
+
+<div class="ex" id="ex-ionEx">
+<div class="exh"><span class="tag">自测提高 14</span>电离能与能级编号 <a class="src" data-s="54"></a></div>
+<p>求氢原子基态电离能，并求电离能为 \(0.544\,\mathrm{eV}\) 的激发态主量子数。</p>
+<details class="figfold"><summary>配图 · 电离能与能级编号（含解答）</summary><div class="fig"><svg class="wide" id="ionEx" viewBox="0 0 540 136" role="img" aria-label="电离能与能级编号"></svg></div></details>
+<div class="reveal">
+<div class="rs">电离的终点为 \(E_\infty=0\)，基态需要 \(0-E_1=13.6\,\mathrm{eV}\)。</div>
+<div class="rs">\(13.6/n^2=0.544\)，所以 \(n=\sqrt{25}=5\)。电离能取正值，该态能量为负。</div>
+</div></div>
+
+<div class="ex" id="ex-linesEx">
+<div class="exh"><span class="tag">基础训练 22</span>由三条谱线反推入射频率 <a class="src" data-s="55"></a></div>
+<p>大量基态氢原子吸收同一种单色光后共发出三条谱线。按课件模型，设所有能级间的跃迁都能出现，求入射光频率。</p>
+<details class="figfold"><summary>配图 · 由三条谱线反推入射频率（含解答）</summary><div class="fig"><svg class="wide" id="linesEx" viewBox="0 0 540 136" role="img" aria-label="由三条谱线反推入射频率"></svg></div></details>
+<div class="reveal">
+<div class="rs">数不同的能级对，\(n(n-1)/2=3\) 得 \(n=3\)。三条线是 \(3\to2\)、\(3\to1\) 和 \(2\to1\)。单个原子一次退激不会同时走完三条路。</div>
+<div class="rs">激发过程为 \(1\to3\)，\(\nu=(E_3-E_1)/h=12.09\times1.60\times10^{-19}/(6.63\times10^{-34})\simeq2.92\times10^{15}\,\mathrm{Hz}\)。</div>
+</div></div>
+<p>玻尔模型能给出氢原子的谱线位置，却难以说明谱线强度和多电子原子光谱。下面改用波函数描述电子，固定半径的圆轨道也将被空间概率分布取代。<a class="src" data-s="51"></a></p>
+
+<h2 id="matter"><span class="n">19.5</span>德布罗意波与粒子的波粒二象性</h2>
+<p>电子束通过晶体也能得到衍射图样。把晶体看成间距很小的光栅，条纹位置可以用德布罗意波长预测。单个电子落在一个点上，大量落点才显出条纹。<a class="src" data-s="58"></a> <a class="src" data-s="62"></a> <a class="src" data-s="67"></a> <a class="src" data-s="69"></a></p>
+<div class="formula boxed">\[ \lambda=\frac hp,\qquad \nu=\frac Eh \]</div>
+<p>计算波长先找动量。低速时 \(p=mv=\sqrt{2mK}\)，高速时 \(p=\gamma mv\)，其中 \(\gamma=(1-v^2/c^2)^{-1/2}\)，\(m\) 表示静止质量。静止电子经电势差 \(U\) 加速后 \(K=eU\)。<a class="src" data-s="59"></a> <a class="src" data-s="60"></a> <a class="src" data-s="61"></a></p>
+<div class="panel"><div class="fig"><svg class="wide" id="matterF" viewBox="0 0 540 195" role="img" aria-label="两种加速电压下电子的物质波"></svg></div>
+<div class="cap">低速近似下，电子的 \(\lambda\simeq1.225/\sqrt{U/\mathrm V}\,\mathrm{nm}\)。相同长度里，电压增至四倍，容纳的整波数也加倍。图中波形表示空间相位，不代表电子沿曲线运动。</div></div>
+<details class="deriv"><summary>推导过程 · 电子加速电压较高时的修正</summary>
+<div class="step"><b>①</b><div>总能量 \(E=mc^2+eU\)。从 \(E^2=m^2c^4+p^2c^2\) 得 \(p^2c^2=eU(eU+2mc^2)\)。</div></div>
+<div class="step"><b>②</b><div>所以 \(\lambda=hc/\sqrt{eU(eU+2mc^2)}\)。当 \(eU\ll mc^2\) 时，根号内可忽略 \((eU)^2\) 项，恢复 \(\lambda=h/\sqrt{2meU}\)。</div></div>
+</details>
+
+<div class="ex" id="ex-microscopeEx">
+<div class="exh"><span class="tag">自测提高 6</span>电子显微镜的加速电压 <a class="src" data-s="64"></a></div>
+<p>静止电子加速后波长为 \(0.4\,\text{Å}\)，求加速电压。</p>
+<div class="q" data-a="3" data-hint="换算波长时先检查埃和纳米的关系。"><div class="opts"><button>(A) \(150\,\mathrm V\)</button><button>(B) \(330\,\mathrm V\)</button><button>(C) \(630\,\mathrm V\)</button><button>(D) \(940\,\mathrm V\)</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 电子显微镜的加速电压（含解答）</summary><div class="fig"><svg class="wide" id="microscopeEx" viewBox="0 0 540 136" role="img" aria-label="电子显微镜的加速电压"></svg></div></details>
+<div class="reveal">
+<div class="rs">换算成 \(0.040\,\mathrm{nm}\)。由 \(\lambda=h/\sqrt{2m_e eU}\)，得 \(U=h^2/(2m_e e\lambda^2)\)。</div>
+<div class="rs">代入得约 \(9.4\times10^2\,\mathrm V\)，选 D。动能约 \(0.94\,\mathrm{keV}\)，远小于 \(511\,\mathrm{keV}\)，低速近似合理。</div>
+</div></div>
+
+<div class="ex" id="ex-alphaEx">
+<div class="exh"><span class="tag">基础训练 19</span>磁场中运动的 α 粒子 <a class="src" data-s="64"></a></div>
+<p>\(\alpha\) 粒子在 \(B=1.25\times10^{-2}\,\mathrm T\) 的匀强磁场中沿半径为 \(1.66\,\mathrm{cm}\) 的圆运动，求波长。</p>
+<details class="figfold"><summary>配图 · 磁场中运动的 α 粒子（含解答）</summary><div class="fig"><svg class="wide" id="alphaEx" viewBox="0 0 540 136" role="img" aria-label="磁场中运动的 α 粒子"></svg></div></details>
+<div class="reveal">
+<div class="rs">速度垂直于磁场，\(qvB=mv^2/R\)，所以 \(p=qBR\)。注意 \(\alpha\) 粒子电荷为 \(2e\)。</div>
+<div class="rs">\(\lambda=h/(2eBR)\simeq9.98\times10^{-12}\,\mathrm m\)。代入时半径为 \(0.0166\,\mathrm m\)。</div>
+</div></div>
+
+<div class="ex" id="ex-fastEx">
+<div class="exh"><span class="tag">自测提高 20</span>高压电子的相对论修正 <a class="src" data-s="65"></a></div>
+<p>求经 \(100\,\mathrm{kV}\) 从静止加速的电子的波长，以及低速公式的相对误差。</p>
+<details class="figfold"><summary>配图 · 高压电子的相对论修正（含解答）</summary><div class="fig"><svg class="wide" id="fastEx" viewBox="0 0 540 136" role="img" aria-label="高压电子的相对论修正"></svg></div></details>
+<div class="reveal">
+<div class="rs">令 \(K=100\,\mathrm{keV}\)，\(m_ec^2\simeq511\,\mathrm{keV}\)。由修正式得 \(\lambda=hc/\sqrt{K(K+2m_ec^2)}\simeq3.70\,\mathrm{pm}\)。</div>
+<div class="rs">低速值约 \(3.88\,\mathrm{pm}\)。保留中间位数时，误差为 \(\sqrt{1+100/1022}-1\simeq4.78\%\)。</div>
+<div class="rs">课件用近似常数并先舍入到 \(3.71\) 和 \(3.88\,\mathrm{pm}\)，再相除得到约 \(4.6\%\)。低速公式在这里高估波长。</div>
+</div></div>
+
+<h2 id="uncertainty"><span class="n">19.6</span>不确定性原理</h2>
+<p>电子束沿纵向飞行，狭缝把横向位置限制在宽度 \(a\) 内。由第 17 章的单缝衍射，一级暗纹满足 \(a\sin\theta=\lambda\)。缝越窄，中央亮纹越宽，出射电子的横向动量也越分散。<a class="src" data-s="72"></a> <a class="src" data-s="73"></a></p>
+<div class="panel"><div class="fig"><svg class="wide" id="slitF" viewBox="0 0 540 195" role="img" aria-label="狭缝宽度与横向动量展宽"></svg></div>
+<div class="cap">用中央亮纹半宽估计横向动量尺度 \(p\sin\theta=h/a\)。下图的宽度取上图的一半，横向动量尺度增至两倍。虚线标记中央亮纹边界。</div></div>
+<div class="formula boxed">\[ \Delta x\,\Delta p_x\geq\frac{\hbar}{2}=\frac{h}{4\pi} \]</div>
+<p>严格关系中的两个 \(\Delta\) 是同一量子态下的标准差。狭缝宽度和一级暗纹位置给的是另一种宽度约定。做课件题时先认清题设用 \(h\) 还是 \(\hbar\) 估算，不能拿估算的系数当严格下界。课件还用 \(\Delta E\,\Delta t\sim\hbar\) 估计寿命与能量宽度的关系，寿命短的激发态通常谱线较宽。<a class="src" data-s="74"></a></p>
+
+<div class="ex" id="ex-pairEx">
+<div class="exh"><span class="tag">补充例题</span>同方向的共轭量 <a class="src" data-s="76"></a></div>
+<p>位置与动量的不确定关系限制的是单独的测量精度，还是两者同时确定的程度？</p>
+<div class="q" data-a="3" data-hint="考虑不确定度乘积的下界。"><div class="opts"><button>(A) 仅位置</button><button>(B) 仅动量</button><button>(C) 两者单独都不能精确</button><button>(D) 两者不能同时精确</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 同方向的共轭量（含解答）</summary><div class="fig"><svg class="wide" id="pairEx" viewBox="0 0 540 136" role="img" aria-label="同方向的共轭量"></svg></div></details>
+<div class="reveal">
+<div class="rs">若把 \(\Delta x\) 减小到原来的一半，\(\Delta p_x\) 的允许下界就变为原来的两倍。</div>
+<div class="rs">可以让其中一个很精确，但不能在同一状态中把 \(x\) 和 \(p_x\) 同时确定到任意精度，选 D。\(x\) 与 \(p_y\) 不受这一对关系的限制。</div>
+</div></div>
+
+<div class="ex" id="ex-packetEx">
+<div class="exh"><span class="tag">基础训练 8</span>从波包宽度判断动量精度 <a class="src" data-s="77"></a></div>
+<p>课件 A、B、C、D 四个波包中，哪一个最有利于确定动量？</p>
+<div class="fig"><svg class="wide" id="packetEx" viewBox="0 0 540 172" role="img" aria-label="从波包宽度判断动量精度"></svg></div>
+<div class="q" data-a="0" data-hint="找出空间分布最宽的波包。"><div class="opts"><button>(A) 图 A</button><button>(B) 图 B</button><button>(C) 图 C</button><button>(D) 图 D</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+
+<div class="reveal">
+<div class="rs">比较形状相近的波包，空间延伸越长，波长越容易确定，对应的动量分布越窄。</div>
+<div class="rs">图 A 延伸最宽，按题图选 A。一般波函数只知道位置宽度时，不能由下界唯一算出动量宽度。</div>
+</div></div>
+
+<div class="ex" id="ex-zeroEx">
+<div class="exh"><span class="tag">自测提高 7</span>势阱零点能的量级 <a class="src" data-s="77"></a></div>
+<p>质量 \(m\) 的粒子困在宽度 \(a\) 的无限深势阱中，按 \(\Delta x\,\Delta p_x\sim\hbar\) 估计最低动能。</p>
+<div class="q" data-a="1" data-hint="动能与动量的平方成正比。"><div class="opts"><button>(A) \(\hbar/(ma^2)\)</button><button>(B) \(\hbar^2/(2ma^2)\)</button><button>(C) \(\hbar^2/(2ma)\)</button><button>(D) \(\hbar/(2ma^2)\)</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 势阱零点能的量级（含解答）</summary><div class="fig"><svg class="wide" id="zeroEx" viewBox="0 0 540 136" role="img" aria-label="势阱零点能的量级"></svg></div></details>
+<div class="reveal">
+<div class="rs">取 \(\Delta x\sim a\)，于是 \(\Delta p_x\sim\hbar/a\)。</div>
+<div class="rs">用 \(K\sim(\Delta p_x)^2/(2m)\) 得 \(\hbar^2/(2ma^2)\)，选 B。精确解多出因子 \(\pi^2\)，见 19.9。</div>
+</div></div>
+
+<div class="ex" id="ex-gapEx">
+<div class="exh"><span class="tag">自测提高 18</span>原子尺度的动量展宽 <a class="src" data-s="78"></a></div>
+<p>电子被限制在 \(0.5\,\text{Å}\) 的范围内。按题给 \(\Delta x\,\Delta p_x\gtrsim h\) 估计动量不确定量。</p>
+<details class="figfold"><summary>配图 · 原子尺度的动量展宽（含解答）</summary><div class="fig"><svg class="wide" id="gapEx" viewBox="0 0 540 136" role="img" aria-label="原子尺度的动量展宽"></svg></div></details>
+<div class="reveal">
+<div class="rs">\(\Delta x=5.0\times10^{-11}\,\mathrm m\)，按题意取 \(\Delta p_x\sim h/\Delta x\)。</div>
+<div class="rs">得到 \(\Delta p_x\sim1.33\times10^{-23}\,\mathrm{kg\,m/s}\)。</div>
+</div></div>
+
+<div class="ex" id="ex-percentEx">
+<div class="exh"><span class="tag">自测提高 27</span>动量不确定量的百分比 <a class="src" data-s="79"></a></div>
+<p>动能 \(1\,\mathrm{keV}\) 的电子，位置限制在 \(10^{-10}\,\mathrm m\) 内，沿用课件的 \(h\) 估算动量不确定量占动量的百分比。</p>
+<details class="figfold"><summary>配图 · 动量不确定量的百分比（含解答）</summary><div class="fig"><svg class="wide" id="percentEx" viewBox="0 0 540 136" role="img" aria-label="动量不确定量的百分比"></svg></div></details>
+<div class="reveal">
+<div class="rs">\(\Delta p\sim h/\Delta x=6.63\times10^{-24}\,\mathrm{kg\,m/s}\)。</div>
+<div class="rs">\(K=1.60\times10^{-16}\,\mathrm J\)，\(p=\sqrt{2m_eK}\simeq1.71\times10^{-23}\,\mathrm{kg\,m/s}\)。</div>
+<div class="rs">相除得 \(\Delta p/p\sim0.388\)，即约 \(38.8\%\)。</div>
+</div></div>
+
+<h2 id="born"><span class="n">19.7</span>波函数及其统计诠释</h2>
+<p>沿 \(x\) 轴正向运动、动量确定的自由粒子可以用平面波 \(\Psi(x,t)=C\exp[i(px-Et)/\hbar]\) 描述。指数的实部与虚部都随时空变化，测量位置时用的是模的平方。<a class="src" data-s="81"></a> <a class="src" data-s="82"></a></p>
+<div class="formula boxed">\[ \rho=\Psi^*\Psi=|\Psi|^2,\quad P(x_1\le x\le x_2)=\int_{x_1}^{x_2}|\Psi|^2\,\mathrm dx \]</div>
+<p>在一维，密度的单位是长度的倒数，曲线下的面积才是概率。三维则有 \(\mathrm dP=|\Psi|^2\mathrm dV\)。普通束缚态波函数应单值、有限、连续，且满足 \(\int_{\text{全空间}}|\Psi|^2\,\mathrm dV=1\)。无限长的理想平面波不能这样归一化，可改用有限波包。<a class="src" data-s="83"></a></p>
+<div class="panel"><div class="fig"><svg class="wide" id="bornF" viewBox="0 0 540 206" role="img" aria-label="基态概率密度与区间面积"></svg></div>
+<div class="ctl"><label for="bornFCtl">右端点占阱宽的比例</label><input type="range" id="bornFCtl" min="0" max="100" value="50"><output for="bornFCtl" id="bornFOut"></output></div>
+<div class="cap">取阱宽 \(a=1\,\mathrm{nm}\)，蓝线为概率密度。移动右端点，比较该点的高度和从左壁积起的面积。越过中点后高度开始下降，面积仍在增加。</div></div>
+
+<h2 id="schrodinger"><span class="n">19.8</span>含时与定态薛定谔方程</h2>
+<p>已知势能 \(U\) 和初始波函数，薛定谔方程给出非相对论粒子的状态随时间如何演化。一维时把下面的 \(\nabla^2\) 换为 \(\partial^2/\partial x^2\)，三维时要对三个坐标的二阶偏导求和。<a class="src" data-s="85"></a> <a class="src" data-s="86"></a> <a class="src" data-s="87"></a></p>
+<div class="formula boxed">\[ i\hbar\frac{\partial\Psi}{\partial t}=-\frac{\hbar^2}{2m}\nabla^2\Psi+U\Psi \]</div>
+<details class="deriv"><summary>推导过程 · 从平面波看动能项的负号</summary>
+<div class="step"><b>①</b><div>对自由粒子的平面波求时间导数，得到 \(i\hbar\partial_t\Psi=E\Psi\)。</div></div>
+<div class="step"><b>②</b><div>对空间坐标求两次导数，\(\partial_x^2\Psi=(ip/\hbar)^2\Psi=-p^2\Psi/\hbar^2\)。</div></div>
+<div class="step"><b>③</b><div>代入 \(E=p^2/(2m)\)，得出自由粒子方程。加入势能项是对有势场情形的推广。</div></div>
+</details>
+<p>当 \(U\) 不随时间变化，可寻找能量确定的解 \(\Psi(x,t)=\psi(x)e^{-iEt/\hbar}\)。两边除去共同的时间因子，就得到<b>定态方程</b>。<a class="src" data-s="88"></a> <a class="src" data-s="89"></a> <a class="src" data-s="90"></a></p>
+<div class="formula boxed">\[ -\frac{\hbar^2}{2m}\psi^{\prime\prime}(x)+U(x)\psi(x)=E\psi(x) \]</div>
+<div class="panel"><div class="fig"><svg class="wide" id="phaseF" viewBox="0 0 540 195" role="img" aria-label="定态的相位与概率密度"></svg></div>
+<div class="cap">固定在同一位置，取相位周期 \(T=h/|E|\)，以正能量为例。时间因子在复平面上顺时针转动，其模始终为 \(1\)。因此 \(|\Psi|^2=|\psi|^2\) 与时间无关。不同能量的定态叠加后，这个结论通常不再成立。</div></div>
+
+<div class="ex" id="ex-cosEx">
+<div class="exh"><span class="tag">自测提高 5</span>指定位置的概率密度 <a class="src" data-s="93"></a></div>
+<p>在 \(-a\le x\le a\) 内，\(\psi=a^{-1/2}\cos(3\pi x/2a)\)。求 \(x=5a/6\) 处的概率密度。</p>
+<div class="q" data-a="0" data-hint="概率密度等于模的平方。"><div class="opts"><button>(A) \(1/(2a)\)</button><button>(B) \(1/a\)</button><button>(C) \(1/\sqrt{2a}\)</button><button>(D) \(1/\sqrt a\)</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 指定位置的概率密度（含解答）</summary><div class="fig"><svg class="wide" id="cosEx" viewBox="0 0 540 166" role="img" aria-label="指定位置的概率密度"></svg></div></details>
+<div class="reveal">
+<div class="rs">先取模平方，\(\rho=a^{-1}\cos^2(3\pi x/2a)\)。阱宽是 \(2a\)。</div>
+<div class="rs">代入相位 \(5\pi/4\)，得 \(\rho=1/(2a)\)，选 A。单个点的概率为零。</div>
+</div></div>
+
+<div class="ex" id="ex-peakEx">
+<div class="exh"><span class="tag">基础训练 23</span>概率密度最大的位置 <a class="src" data-s="94"></a></div>
+<p>在 \(0\le x\le a\) 内，\(\psi=\sqrt{2/a}\sin(\pi x/a)\)，求概率密度最大处。</p>
+<details class="figfold"><summary>配图 · 概率密度最大的位置（含解答）</summary><div class="fig"><svg class="wide" id="peakEx" viewBox="0 0 540 166" role="img" aria-label="概率密度最大的位置"></svg></div></details>
+<div class="reveal">
+<div class="rs">\(\rho=(2/a)\sin^2(\pi x/a)\)。区间内相位从 \(0\) 变到 \(\pi\)，中间只有一个峰。</div>
+<div class="rs">\(\pi x/a=\pi/2\) 给出 \(x=a/2\)。最大密度为 \(2/a\)。</div>
+</div></div>
+
+<div class="ex" id="ex-areaEx">
+<div class="exh"><span class="tag">自测提高 22</span>在势阱中央一半区域找到粒子的概率 <a class="src" data-s="95"></a></div>
+<p>粒子处于上题基态，计算 \(a/4\le x\le3a/4\) 的概率。</p>
+<details class="figfold"><summary>配图 · 在势阱中央一半区域找到粒子的概率（含解答）</summary><div class="fig"><svg class="wide" id="areaEx" viewBox="0 0 540 166" role="img" aria-label="在势阱中央一半区域找到粒子的概率"></svg></div></details>
+<div class="reveal">
+<div class="rs">积分 \(P=\int_{a/4}^{3a/4}(2/a)\sin^2(\pi x/a)\,\mathrm dx\)。</div>
+<div class="rs">用 \(2\sin^2u=1-\cos 2u\)，原函数为 \(x/a-\sin(2\pi x/a)/(2\pi)\)。</div>
+<div class="rs">上限代入为 \(3/4+1/(2\pi)\)，下限为 \(1/4-1/(2\pi)\)。相减得 \(1/2+1/\pi\simeq0.818\)。</div>
+</div></div>
+
+<h2 id="well"><span class="n">19.9</span>无限深势阱与隧道效应</h2>
+<p>设粒子只能在 \(0\lt x\lt a\) 运动。阱内势能为零，外侧势能无穷大，波函数在两壁和阱外为零。对照第 14 章两端固定的弦，阱宽也必须恰好容纳整数个半波长。<a class="src" data-s="98"></a> <a class="src" data-s="99"></a> <a class="src" data-s="100"></a></p>
+<div class="formula boxed">\[ \psi_n(x)=\sqrt{\frac2a}\sin\frac{n\pi x}{a},\quad E_n=\frac{n^2h^2}{8ma^2},\quad n=1,2,\ldots \]</div>
+<div class="panel"><div class="fig"><svg class="wide" id="wellF" viewBox="0 0 540 230" role="img" aria-label="无限深势阱中波函数与概率密度的对应关系"></svg></div>
+<div class="ctl"><label for="wellFCtl">量子数</label><input type="range" id="wellFCtl" min="1" max="5" value="2"><output for="wellFCtl" id="wellFOut"></output></div>
+<div class="cap">蓝色为波函数，红色为概率密度，两行各自按峰值缩放。改变主量子数，数一数阱内零点和密度峰。右侧给出宽 \(1\,\mathrm{nm}\) 的电子势阱的能量。<a class="src" data-s="101"></a> <a class="src" data-s="102"></a></div></div>
+<details class="deriv"><summary>推导过程 · 边界条件决定能量，归一化决定振幅</summary>
+<div class="step"><b>①</b><div>阱内 \(\psi^{\prime\prime}+k^2\psi=0\)，\(k=\sqrt{2mE}/\hbar\)，通解为 \(A\sin kx+B\cos kx\)。</div></div>
+<div class="step"><b>②</b><div>左壁给 \(B=0\)，右壁给 \(\sin ka=0\)。\(n=0\) 会让波函数处处为零，故从 \(n=1\) 取起。</div></div>
+<div class="step"><b>③</b><div>\(k=n\pi/a\)，代回 \(E=\hbar^2k^2/(2m)\) 即得能级。\(E_2-E_1=3E_1\)，能量间隔随 \(n\) 增大。</div></div>
+<div class="step"><b>④</b><div>由 \(\int_0^a\sin^2(n\pi x/a)\,\mathrm dx=a/2\)，得 \(|A|^2a/2=1\)，可取 \(A=\sqrt{2/a}\)。</div></div>
+</details>
+<p>把右壁改成有限宽、有限高的势垒。即使 \(E\lt U_0\)，垒内波函数仍可包含指数衰减项，另一侧也能有透射波，这叫<b>隧道效应</b>。穿过静态势垒后总能量不变。扫描隧道显微镜利用隧穿电流对针尖距离极敏感的特点描绘表面。<a class="src" data-s="103"></a> <a class="src" data-s="104"></a> <a class="src" data-s="106"></a></p>
+<div class="panel"><div class="fig"><svg class="wide" id="tunnelF" viewBox="0 0 540 206" role="img" aria-label="有限势垒两侧的入射与透射波"></svg></div>
+<div class="cap">上图画势能，下图为波函数实部的示意。垒内的衰减尺度由 \(\kappa=\sqrt{2m(U_0-E)}/\hbar\) 决定。厚垒近似下透射率含因子 \(e^{-2\kappa a}\)。</div></div>
+
+<div class="ex" id="ex-tunnelEx">
+<div class="exh"><span class="tag">自测提高 9</span>三个区域的概率 <a class="src" data-s="108"></a></div>
+<p>粒子从左方入射，\(0\lt x\lt a\) 是高度 \(U_0>E\) 的有限势垒。左侧、垒内、右侧哪些区域能找到粒子？</p>
+<div class="q" data-a="2" data-hint="有限势垒允许隧穿。"><div class="opts"><button>(A) 仅左侧</button><button>(B) 左侧和垒内</button><button>(C) 全部三个区域</button><button>(D) 垒内和右侧</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 三个区域的概率（含解答）</summary><div class="fig"><svg class="wide" id="tunnelEx" viewBox="0 0 540 136" role="img" aria-label="三个区域的概率"></svg></div></details>
+<div class="reveal">
+<div class="rs">左侧有入射和反射分量，垒内解虽衰减却不恒为零。有限宽度让波函数能匹配到右侧的透射波。</div>
+<div class="rs">在有非零透射的情况下，三个区域都有找到粒子的可能，选 C。不能把有限势垒的边界条件换成无限高墙的条件。</div>
+</div></div>
+
+<h2 id="hydrogen"><span class="n">19.10</span>氢原子的量子数与空间量子化</h2>
+<p>氢原子中电子的势能 \(U(r)=-e^2/(4\pi\varepsilon_0r)\) 只依赖距离。将三维定态方程写成球坐标，用 \(\psi=R(r)\Theta(\theta)\Phi(\varphi)\) 分离变量。角向的周期性、波函数的有限性以及径向归一化共同限制允许的解。<a class="src" data-s="110"></a> <a class="src" data-s="111"></a> <a class="src" data-s="112"></a></p>
+<p>忽略精细结构等修正，能量仍为 \(E_n=-13.6\,\mathrm{eV}/n^2\)，但角动量大小与投影分别由 \(l\) 和 \(m_l\) 决定。<a class="src" data-s="113"></a> <a class="src" data-s="114"></a> <a class="src" data-s="115"></a></p>
+<div class="formula boxed">\[ l=0,\ldots,n-1,\quad L=\sqrt{l(l+1)}\hbar,\quad L_z=m_l\hbar,\quad m_l=-l,\ldots,l \]</div>
+<div class="panel"><div class="fig"><svg class="wide" id="orbitalF" viewBox="0 0 540 212" role="img" aria-label="轨道角动量的大小和允许的投影"></svg></div>
+<div class="cap">取 \(l=2\)，每根箭头长度为 \(\sqrt6\,\hbar\)，竖直投影只有五种。图只表示量子化的投影，并不指定电子轨道。基态 \(n=1\) 只有 \(l=0\)，因此轨道角动量为零。<a class="src" data-s="116"></a></div></div>
+
+<h2 id="spin"><span class="n">19.11</span>电子自旋与原子壳层结构</h2>
+<p>斯特恩–盖拉赫实验让银原子束穿过不均匀磁场，在屏上得到两条分开的斑纹。银原子最外层电子处于 \(s\) 态，轨道角动量为零。要解释两条斑纹，还需引入电子的内禀角动量<b>自旋</b>。<a class="src" data-s="118"></a> <a class="src" data-s="122"></a> <a class="src" data-s="124"></a></p>
+<div class="formula boxed">\[ s=\frac12,\quad S=\sqrt{s(s+1)}\hbar=\frac{\sqrt3}{2}\hbar,\quad S_z=m_s\hbar=\pm\frac{\hbar}{2} \]</div>
+<div class="panel"><div class="fig"><svg class="wide" id="spinF" viewBox="0 0 540 195" role="img" aria-label="银原子束分裂与两个自旋投影"></svg></div>
+<div class="cap">不均匀磁场使两类磁矩取向受到不同的力。屏上有两个分立斑点。电子的自旋投影有两种，自旋大小只有一个值。</div></div>
+<p>相同 \(n\) 组成主壳层，\(n=1,2,3,4\) 分别记作 K、L、M、N。相同 \(n,l\) 组成支壳层，\(l=0,1,2,3\) 对应 \(\mathrm{s,p,d,f}\)。例如 \(3\mathrm p^6\) 表示第三层的 p 支壳层有六个电子。<a class="src" data-s="125"></a> <a class="src" data-s="130"></a></p>
+<p><b>泡利不相容原理</b>要求同一原子中，任意两个电子的四个量子数不能完全相同。每个空间轨道最多放自旋相反的两个电子。基态排布使总能量尽可能低，多电子原子中支壳层的能量次序可能交错，例如钾的最外层电子先占 \(4\mathrm s\)。<a class="src" data-s="127"></a> <a class="src" data-s="128"></a> <a class="src" data-s="129"></a></p>
+<div class="formula boxed">\[ N_l=2(2l+1),\qquad N_n=2\sum_{l=0}^{n-1}(2l+1)=2n^2 \]</div>
+
+<div class="ex" id="ex-stateEx">
+<div class="exh"><span class="tag">基础训练 10</span>筛选 2p 电子的四个量子数 <a class="src" data-s="131"></a></div>
+<p>按 \((n,l,m_l,m_s)\) 的次序，从以下四组数中，找出能描述 \(2\mathrm p\) 电子的一组。</p>
+<div class="q" data-a="2" data-hint="先用支壳层符号确定角量子数。"><div class="opts"><button>(A) \((2,2,1,-\tfrac12)\)</button><button>(B) \((2,0,0,\tfrac12)\)</button><button>(C) \((2,1,-1,-\tfrac12)\)</button><button>(D) \((2,0,1,\tfrac12)\)</button></div><div class="qex">✓ 正确。可展开下方步骤核对思路。</div></div>
+<details class="figfold"><summary>配图 · 筛选 2p 电子的四个量子数（含解答）</summary><div class="fig"><svg class="wide" id="stateEx" viewBox="0 0 540 136" role="img" aria-label="筛选 2p 电子的四个量子数"></svg></div></details>
+<div class="reveal">
+<div class="rs">\(2\mathrm p\) 要求 \(n=2,l=1\)，故排除 \(l=2\) 的 A 和 \(l=0\) 的 B、D。</div>
+<div class="rs">余下 C 为 \((2,1,-1,-1/2)\)，满足 \(|m_l|\le1\) 以及 \(m_s=\pm1/2\)。</div>
+</div></div>
+
+<div class="ex" id="ex-fillEx">
+<div class="exh"><span class="tag">基础训练 17</span>指定自旋方向后的容量 <a class="src" data-s="132"></a></div>
+<p>固定 \(n=2,m_s=+1/2\)，最多可以容纳多少个电子？</p>
+<details class="figfold"><summary>配图 · 指定自旋方向后的容量（含解答）</summary><div class="fig"><svg class="wide" id="fillEx" viewBox="0 0 540 136" role="img" aria-label="指定自旋方向后的容量"></svg></div></details>
+<div class="reveal">
+<div class="rs">\(2\mathrm s\) 只有 \(m_l=0\)，\(2\mathrm p\) 有 \(m_l=-1,0,1\)。</div>
+<div class="rs">每个空间轨道只能选一个指定自旋，故共 \(1+3=4\) 个。若不限定自旋才是 \(8\) 个。</div>
+</div></div>
+
+<div class="ex" id="ex-missingEx">
+<div class="exh"><span class="tag">自测提高 17</span>补全三个量子态 <a class="src" data-s="133"></a></div>
+<p>依次填写 \((2,?,-1,-1/2)\)、\((2,0,?,1/2)\)、\((2,1,0,?)\) 中空缺的量子数。</p>
+<details class="figfold"><summary>配图 · 补全三个量子态（含解答）</summary><div class="fig"><svg class="wide" id="missingEx" viewBox="0 0 540 136" role="img" aria-label="补全三个量子态"></svg></div></details>
+<div class="reveal">
+<div class="rs">第一组由 \(|m_l|\le l\lt n\) 得 \(1\le l\lt 2\)，故 \(l=1\)。</div>
+<div class="rs">第二组 \(l=0\)，所以 \(m_l=0\)。第三组没有限定自旋，\(m_s=+1/2\) 或 \(-1/2\) 均可。</div>
+</div></div>
+
+<h2 id="sum"><span class="n">小结</span>本章小结与自测</h2>
+<p>光电效应先扣逸出功，康普顿散射先分清散射角，氢光谱先固定跃迁终点。看到粒子波长就先求动量，看到波函数就先判断求的是点的密度还是区间的概率。</p>
+<div class="q" data-a="1"><div class="qt">同一金属在红限以上，频率固定，光强加倍。发生变化的是（　）。</div><div class="opts"><button>逸出功</button><button>饱和光电流</button><button>遏止电压</button></div><div class="qex">✓ 正确。光子通量增大，单个光子的能量不变。</div></div>
+<div class="q" data-a="1"><div class="qt">氢原子从第四能级直接跃迁到第二能级，发出的光子能量约为（　）。</div><div class="opts"><button>\(0.85\,\mathrm{eV}\)</button><button>\(2.55\,\mathrm{eV}\)</button><button>\(3.40\,\mathrm{eV}\)</button></div><div class="qex">✓ 正确。\(13.6(1/4-1/16)=2.55\,\mathrm{eV}\)。</div></div>
+<div class="q" data-a="0"><div class="qt">无限深势阱的宽度加倍，质量和量子数不变，能量变为原来的（　）。</div><div class="opts"><button>四分之一</button><button>一半</button><button>两倍</button></div><div class="qex">✓ 正确。\(E_n\propto a^{-2}\)。</div></div>
+<div class="q" data-a="2"><div class="qt">一个填满的 3d 支壳层中有几个电子（　）。</div><div class="opts"><button>6</button><button>8</button><button>10</button></div><div class="qex">✓ 正确。\(l=2\) 有五种磁量子数，每种容纳两个自旋态。</div></div>
+</article>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/common.js?v=20261230"></script>
+<script src="assets/quantum.js?v=20261230"></script>
+<script src="assets/ch19.js?v=20261230"></script>
+<script src="assets/lessons.js?v=20261230"></script>
+<script src="assets/study.js?v=20261230"></script>
+</body>
+</html>

@@ -487,8 +487,8 @@ function solenoidRows(s, x0, x1, yT, yB, step, r){ for (var x = x0; x <= x1; x +
 })();
 (function(){ /* 4-8 */
   var p = new Plot('h4_8', {x:60, y:20, w:260, h:140}, [0, 1], [0, 1.6]);
-  p.axes({xt:[], yt:[], xl:'t/ms', yl:'U', grid:false});
-  p.fn(function(t){ return 1.5 * t; }, 'cv'); p.text(0.45, 0.95, '斜率 1.5×10^{5} V/s', 'tval', 'end');
+  p.axes({xt:[], yt:[], xl:'t/ms', yl:'U/(100 V)', grid:false});
+  p.fn(function(t){ return 1.5 * t; }, 'cv'); p.text(0.58, 1.20, '斜率 1.5×10^{5} V/s', 'tval', 'end');
   rows(new Sch(p.svg), 380, 40, ['C = 20.0 μF', 'Φ_D = DS = q = CU', 'I_d = C dU/dt', '= 3 A'], ['t', 't', 't', 'tval'], 'start', 30);
 })();
 (function(){ /* 4-9 */
@@ -528,5 +528,30 @@ function solenoidRows(s, x0, x1, yT, yB, step, r){ for (var x = x0; x <= x1; x +
   rows(s, 260, 40, ['R_1 < r < R_2：B = μ_0μ_rI/(2πr)', 'w_m = μ_0μ_rI^{2}/(8π^{2}r^{2})', 'W_m = (μ_0μ_rI^{2}l/4π) ln(R_2/R_1)', 'μ_r = 4，I = 1 A，l = 1 m，R_2/R_1 = 4：', 'W_m = 5.5×10^{−7} J'], ['t', 't', 't', 'ts', 'tval'], 'start', 30);
 })();
 
+(function(){
+  var s = new Sch('foldWire');
+  s.text(107,21,'① 对折一根金属丝','tb','middle');
+  s.text(379,21,'② 两股并排绕在圆柱上','tb','middle');
+  s.line(23,73,176,73,'arr-red');s.line(23,118,176,118,'arr-red');
+  mk('path',{d:'M176 73 A22.5 22.5 0 0 1 176 118',class:'arr-red',style:'fill:none'},s.g);
+  s.arrow(61,73,130,73,'','red');s.arrow(130,118,61,118,'','red');
+  s.text(24,59,'入','t');s.text(24,144,'出','t');s.text(113,174,'折弯处保持连通','ts','middle');
+  rect(s,273,56,212,80,'glass','stroke:none');
+  [56,136].forEach(function(y){s.line(273,y,485,y,'w');});
+  [273,485].forEach(function(x){ell(s,x,96,12,40,'w');});
+  [0,10].forEach(function(off){
+    var x=299+off;
+    s.line(243,42+off,x,42+off,'arr-red');s.line(x,42+off,x,56,'arr-red');
+    for(var i=0;i<4;i++){
+      var left=x+43*i, right=left+19;
+      s.line(left,56,right,136,'arr-red');
+      var sign=off?-1:1;
+      s.arrow(left+9.5-sign*4,96-sign*17,left+9.5+sign*4,96+sign*17,'','red');
+      if(i<3) mk('line',{x1:right,y1:136,x2:left+43,y2:56,class:'arr-red',style:'stroke-dasharray:4 4;opacity:.55'},s.g);
+    }
+  });
+  mk('path',{d:'M447 136 Q452 158 457 136',class:'arr-red',style:'fill:none'},s.g);
+  s.text(380,174,'相邻两股电流反向，磁通相消','ts','middle');
+})();
 initPage(12);
 })();

@@ -253,5 +253,17 @@ function brewDraw(s, I, iB, gm, L, x0, x1, yb, tag){
   s.svg.setAttribute('viewBox', '0 0 640 226');
 })();
 
+// 同一套几何参数绘制作答前的五幅入射图，避免必须先展开答案才能看题。
+(function(){
+  var s = new Sch('rayTask'), iB = Math.atan(1.5) / D;
+  ['dd','||','dd','||','|d|d'].forEach(function(pattern,j){
+    var x = 70 + 120 * j, I = [x,87], A = incPt(I,j < 2 ? 30 : iB,62);
+    iface(s,I,x-56,x+56,146);
+    s.line(x,15,x,146,'cvdash');
+    ray(s,A,I); pm(s,A,I,pattern,{a0:0.2,a1:0.8});
+    s.text(x,167,(j+1)+(j < 2 ? '：i ≠ i_0' : '：i_0'),'t','middle');
+  });
+  s.text(21,78,'n_1','ts'); s.text(21,108,'n_2','ts');
+})();
 initPage(18);
 })();

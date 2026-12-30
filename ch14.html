@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第14章 机械波 · 大学物理讲义</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261129b">
-<link rel="stylesheet" href="assets/study.css?v=20261214c">
+<link rel="stylesheet" href="assets/style.css?v=20261230">
+<link rel="stylesheet" href="assets/study.css?v=20261230">
 </head>
 <body>
 <div class="layout">
@@ -37,6 +37,13 @@
 <p>波线代表传播方向，相位相同的点构成波面，最前面的波面叫波前 <a class="src" data-s="16"></a>。点波源在各向同性介质中发出球面波，离得很远时一小块球面可以看成平面，这就是平面波。</p>
 
 <h2 id="func"><span class="n">14.2</span>平面简谐波的波函数</h2>
+<div class="key" id="wave-origin"><b>课堂板书 · 第 29 段 20:00、39:36、43:30</b>　老师把波函数分三种情形。依次看参考点是否在原点、给定状态是否在零时刻。取余弦相位中时间项为正，设已知点在 \(x_0\)，给定时刻为 \(t_0\)，当时的相位为 \(\varphi_0\)。</div>
+<div class="tbl"><table><thead><tr><th>参考状态</th><th>向正方向传播时的相位</th></tr></thead><tbody>
+<tr><td>原点、零时刻</td><td>\(\omega(t-x/u)+\varphi_0\)</td></tr>
+<tr><td>已知点、零时刻</td><td>\(\omega[t-(x-x_0)/u]+\varphi_0\)</td></tr>
+<tr><td>已知点、给定时刻</td><td>\(\omega[(t-t_0)-(x-x_0)/u]+\varphi_0\)</td></tr>
+</tbody></table></div>
+<p><b>方向检查 · 第 30 段 19:13–19:46</b>　老师用“负正、正负”记符号。时间项取正时，空间项前的减号表示沿 \(+x\) 传播，加号表示沿 \(-x\) 传播。把 \(x=x_0,t=t_0\) 代回，必须剩下 \(\varphi_0\)。如果已知振动方程已使用绝对时间 \(t\)，不要再减一次 \(t_0\)。</p>
 <p>平面简谐波沿 \(x\) 轴正向传播，波速 \(u\)，原点 \(O\) 处质元的振动方程 \(y_O=A\cos(\omega t+\varphi)\) <a class="src" data-s="25"></a> <a class="src" data-s="26"></a>。振动从 \(O\) 传到 \(x\) 处的 \(P\) 点需要 \(x/u\) 的时间，所以 \(P\) 点在 \(t\) 时刻重复的是 \(O\) 点在 \(t-x/u\) 时刻的状态：</p>
 <div class="formula boxed">\[ y(x,t)=A\cos\left[\omega\left(t\mp\frac xu\right)+\varphi\right]\qquad(-\text{：沿 }+x\text{ 传播；}+\text{：沿 }-x\text{ 传播}) \]</div>
 <p>课件的记法“负正正负”<a class="src" data-s="29"></a>：括号里 \(x\) 前是“−”就是向正方向传播，是“+”就是向负方向传播。利用 \(\omega=2\pi/T\)、\(u=\lambda/T\)、波数 \(k=2\pi/\lambda\)，还可写成 <a class="src" data-s="35"></a>：</p>
@@ -74,11 +81,17 @@
 <p>介质中体积元 \(\mathrm dV\)（质量 \(\rho\,\mathrm dV\)）随波振动，既有动能又有形变势能 <a class="src" data-s="40"></a> <a class="src" data-s="41"></a>：</p>
 <div class="formula boxed">\[ \mathrm dE_k=\mathrm dE_p=\frac12\rho\,\mathrm dV\,A^2\omega^2\sin^2\left[\omega\left(t-\frac xu\right)+\varphi\right] \]</div>
 <p>和单个简谐振子完全不同 <a class="src" data-s="42"></a>：波中体积元的动能和势能<b>同相</b>，同时最大、同时为零。在平衡位置速度最大，形变（相邻质元的相对位移 \(\partial y/\partial x\)）也最大；在最大位移处速度为零，波形曲线在这里是平的，形变也为零。总机械能不守恒，随时间周期变化——体积元不断从上游接收能量，再传给下游。</p>
+<details class="deriv" id="wave-energy"><summary>课堂变式 · 第 30 段 39:26–39:58　把“平衡位置”改成“最大位移处”</summary>
+<p>老师让大家先看题目问哪一个位置。对单列平面简谐行波，质元过平衡位置时动能密度和弹性势能密度同时最大，位移达到极值时二者都为零。可用<a href="#wave-energy-q">作业 6-2</a>反向练习。</p>
+<p><b>讲义验算</b>　对 \(y=A\cos(\omega t-kx)\)，速度和形变分别正比于 \(-\sin(\omega t-kx)\) 与 \(\sin(\omega t-kx)\)。能量密度分别与这两项的平方成正比。单个弹簧振子的势能正比于位移平方，不能照搬到这里。驻波也不能套这个行波结论。</p>
+</details>
 <div class="panel fig"><svg id="enF" class="wide" viewBox="0 0 640 230" role="img" aria-label="波的能量分布"></svg>
 <div class="cap">上：某时刻的波形；下：同一时刻的能量密度 \(w\)。\(P\)（波峰）形变最小、速度为零，\(w=0\)；\(Q\)（平衡位置）形变最大、速度最大，\(w\) 最大 <a class="src" data-s="43"></a>。</div></div>
 <p>能量密度和平均能量密度 <a class="src" data-s="44"></a>：</p>
 <div class="formula">\[ w=\frac{\mathrm dE}{\mathrm dV}=\rho A^2\omega^2\sin^2\left[\omega\left(t-\frac xu\right)+\varphi\right],\qquad \bar w=\frac12\rho A^2\omega^2 \]</div>
 <p><b>能流与能流密度</b> <a class="src" data-s="45"></a> <a class="src" data-s="46"></a>：单位时间内通过垂直于波速的截面 \(S\) 的能量叫能流 \(P=wuS\)，平均能流 \(\bar P=\bar wuS\)。单位面积上的平均能流叫平均能流密度，也就是<b>波的强度</b>：</p>
+<p><b>课堂计算 · 第 30 段 46:56–47:22</b>　老师用 \(I=\bar w u\) 串起各量。若题目给频率 \(\nu\)，先换成 \(\omega=2\pi\nu\)。由 \(I=\rho A^2\omega^2u/2\) 求波强，乘垂直截面积才是平均功率，再乘时间才是能量。依次检查单位 \(\mathrm{W/m^2}\)、\(\mathrm W\)、\(\mathrm J\)。</p>
+<p><b>为什么乘波速 · 第 31 段 09:15–09:42</b>　在时间 \(\Delta t\) 内，波前进 \(u\Delta t\)，穿过垂直截面 \(S\) 的能量对应体积 \(Su\Delta t\)。取周期平均后有 \(\bar P=\bar wSu\)，再除以 \(S\) 就得到强度。</p>
 <div class="formula boxed">\[ I=\bar wu=\frac12\rho A^2\omega^2u\qquad(\mathrm{W/m^2}) \]</div>
 <p class="muted">强度与振幅的平方成正比，干涉中“强度为单个波的 4 倍”就是“振幅为 2 倍”（作业 6-9）。</p>
 
@@ -90,18 +103,20 @@
 <li>\(\vec E\) 与 \(\vec H\) 同相位，大小满足 \(\sqrt\varepsilon E=\sqrt\mu H\)；</li>
 <li>能流密度矢量（坡印廷矢量）\(\vec S=\vec E\times\vec H\)，能量密度 \(w=\frac12(\varepsilon E^2+\mu H^2)\)。</li>
 </ul>
-<div class="ex">
+<div class="ex" id="em-direction">
 <div class="exh"><span class="tag">例 14-3</span>由电场写磁场 <a class="src" data-s="54"></a></div>
+<p><b>老师强调 · 第 31 段 36:02、38:00–38:26</b>　老师两次提到，历年都考过这一题型。先用 \(\vec E\times\vec H\) 定方向，再用场强关系算振幅，最后补上方向对应的分量符号。</p>
 <p>在真空中沿着 \(z\) 轴负方向传播的平面电磁波，\(O\) 点处电场强度为 \(E_x=300\cos\left(2\pi\nu t+\frac13\pi\right)\)（SI），求 \(O\) 点处的磁场强度，并画出 \(\vec E\)、\(\vec H\) 与传播速度之间的关系。</p>
 <details class="figfold"><summary>配图：\(\vec E\times\vec H\) 指向 \(-z\)（含解答数值）</summary><div class="fig"><svg id="emF" class="wide" viewBox="0 0 640 240" role="img" aria-label="例14-3"></svg></div></details>
 <div class="reveal">
-<div class="rs"><b>大小：</b>\(\sqrt{\varepsilon_0}E_0=\sqrt{\mu_0}H_0\)，\(H_0=\sqrt{\dfrac{\varepsilon_0}{\mu_0}}E_0=\dfrac{300}{377}=0.796\,\mathrm{A/m}\)。</div>
 <div class="rs"><b>方向：</b>\(\vec E\) 沿 \(+x\)（\(E_x\gt0\) 时），传播方向 \(-z\)，要求 \(\vec E\times\vec H\) 沿 \(-z\)：\(\hat x\times(-\hat y)=-\hat z\)，所以 \(\vec H\) 沿 \(-y\)。</div>
-<div class="rs"><b>结果：</b>同相：\(H_y=-0.796\cos\left(2\pi\nu t+\frac\pi3\right)\ \mathrm{A/m}\)。</div>
+<div class="rs"><b>大小：</b>\(\sqrt{\varepsilon_0}E_0=\sqrt{\mu_0}H_0\)，\(H_0=\sqrt{\dfrac{\varepsilon_0}{\mu_0}}E_0=\dfrac{300}{377}=0.796\,\mathrm{A/m}\)。</div>
+<div class="rs"><b>结果：</b>以 \(+x\)、\(-y\) 为两场各自的正方向时同相。写成 \(+y\) 方向的分量时要带负号，\(H_y=-0.796\cos\left(2\pi\nu t+\frac\pi3\right)\ \mathrm{A/m}\)。</div>
 </div>
 </div>
 
 <h2 id="huygens"><span class="n">14.5</span>惠更斯原理、衍射、反射与折射</h2>
+<p><b>作图题 · 第 32 段 27:00–27:44</b>　老师提醒练习惠更斯作图。照下图右侧，先画入射波面 \(AB\) 和两条与它垂直的入射线。用同一段时间画出 \(BC\) 与以 \(A\) 为圆心的子波，再从 \(C\) 作切线。<b>切线是新波面，过切点的半径才给出折射线方向。</b> 最后标法线，从法线量角。若第二种介质中波速较小，折射线应偏向法线。</p>
 <p><b>惠更斯原理</b> <a class="src" data-s="56"></a> <a class="src" data-s="57"></a>：波面上的每一点都可以看作发射子波的新波源，其后任一时刻这些子波的包络面就是新的波面。它给出了波的传播方向，可以用作图法解释衍射、反射和折射。</p>
 <div class="panel fig"><svg id="huyF" class="wide" viewBox="0 0 640 240" role="img" aria-label="惠更斯原理"></svg>
 <div class="cap">左：平面波遇到宽为 \(a\) 的缝，缝上各点发出子波，包络在缝的边缘弯曲，波绕到了障碍物后面——衍射 <a class="src" data-s="58"></a>。缝宽与波长可比拟时衍射明显（图中 \(a\approx2\lambda\)）。右：折射，波在介质 1 中速度是介质 2 的 2 倍，入射角 30° 时折射角 14.5°。</div></div>
@@ -114,6 +129,7 @@
 </details>
 
 <h2 id="interf"><span class="n">14.6.1</span>波的叠加与干涉</h2>
+<p><b>课堂区分 · 第 33 段 21:52–22:16</b>　老师把重点放在相干叠加。两列等强波各有强度 \(I_0\)，若不相干，干涉项的时间平均为零，得到 \(2I_0\)。若相干又同相，先把振幅加倍，再平方，得到 \(4I_0\)。</p>
 <p><b>叠加原理</b> <a class="src" data-s="63"></a>：几列波相遇后各自保持原有特性继续传播（独立性）；在相遇区，任一质元的振动是各列波单独引起的振动的合成。</p>
 <p><b>干涉</b> <a class="src" data-s="64"></a>：两列波满足<b>相干条件</b>——频率相同、振动方向相同、相位差恒定——相遇时，有些地方振动始终加强，有些地方始终减弱，形成稳定的强弱分布。</p>
 <p>两个相干波源 \(S_1, S_2\) 的振动为 \(A_1\cos(\omega t+\varphi_1)\)、\(A_2\cos(\omega t+\varphi_2)\)，到 \(P\) 点的距离为 \(r_1, r_2\) <a class="src" data-s="65"></a>–<a class="src" data-s="69"></a>。两列波在 \(P\) 引起的振动同频率、同方向，合振幅由相位差决定（上一章的同频率合成）：</p>
@@ -130,7 +146,7 @@
 <div class="reveal">
 <div class="rs"><b>已知：</b>\(B\) 为波峰时 \(C\) 为波谷，两源反相：\(\varphi_C-\varphi_B=\pi\)。\(\lambda=u/\nu=4\,\mathrm m\)。</div>
 <div class="rs"><b>静止条件：</b>\(P\) 到两源距离 \(r_B, r_C\)：\(\Delta\varphi=(\varphi_C-\varphi_B)-\dfrac{2\pi}\lambda(r_C-r_B)=(2k+1)\pi\)，化简得 \(r_B-r_C=k\lambda\)。</div>
-<div class="rs"><b>\(B\) 左侧、\(C\) 右侧：</b>\(r_B-r_C=\mp30\,\mathrm m\)，不是 \(4\,\mathrm{m}\) 的整数倍，没有静止点。（实际上 \(\Delta\varphi=\pi-15\pi=-14\pi\)，两侧都是加强。）</div>
+<div class="rs"><b>\(B\) 左侧、\(C\) 右侧：</b>\(r_B-r_C=\mp30\,\mathrm m\)，不是 \(4\,\mathrm{m}\) 的整数倍，没有静止点。（左侧相位差为 \(\pi-15\pi=-14\pi\)，右侧为 \(\pi+15\pi=16\pi\)，两侧都是加强。）</div>
 <div class="rs"><b>\(B\)、\(C\) 之间：</b>\(r_C=30-r_B\)，\(2r_B-30=4k\)，\(r_B=15+2k\)：距 \(B\) 为 1, 3, 5, …, \(29\,\mathrm{m}\) 的 15 个点静止。相邻静止点相距 \(\lambda/2=2\,\mathrm m\)——两源之间两列波相向传播，形成了驻波（下一节）。</div>
 </div>
 </div>
@@ -156,23 +172,38 @@
 <div class="q" data-a="0"><div class="qt">补充例题 <a class="src" data-s="81"></a>：某时刻驻波波形中，\(a\) 点在 \(x=\lambda/2\)（正最大），\(b\) 点在 \(x=9\lambda/8\)（在负方向）。则 \(a\)、\(b\) 两点的相位差是（　）。</div><div class="opts"><button>(A) \(\pi\)</button><button>(B) \(\pi/2\)</button><button>(C) \(5\pi/4\)</button><button>(D) \(0\)</button></div>
 <div class="qex">✓ 正确。\(3\lambda/4\) 处有一个波节，\(a\)、\(b\) 在它的两侧，相位相反。驻波中的相位只有“同相”和“反相”两种，不能用行波的 \(2\pi\Delta x/\lambda\) 去算。</div></div>
 
+<div class="ex" id="zero-amplitude">
+<div class="exh"><span class="tag">课件问答 23</span>等距点的振幅一直为零 <a class="src" data-s="82"></a></div>
+<p><b>往年 5 分题 · 第 34 段 23:12–26:48</b>　按老师的思路分两步答。先写能形成稳定干涉的条件，再把“减弱”收紧到“完全相消”。只写“相位差恒定”还不够。</p>
+<p>点 \(P\) 到两波源的距离相等，且振幅始终为零。两列简谐波分别在 \(P\) 引起的两个非零振动必须满足什么条件？</p>
+<div class="panel fig"><svg id="cancelAtP" class="wide" viewBox="0 0 540 154" role="img" aria-label="两波在同一点的振动曲线等幅反相，叠加后位移始终为零"></svg>
+<div class="cap">在同一点记录一个周期。取两振幅各为 1 cm，逐时刻相加，再判断合振幅。</div></div>
+<div class="reveal">
+<div class="rs"><b>读题</b>　振幅一直为零意味着每一时刻 \(y_2(t)=-y_1(t)\)。某一瞬间都经过平衡位置，不能说明两波相消。</div>
+<div class="rs"><b>列式</b>　同一直线方向的同频简谐振动满足 \(A^2=(A_1-A_2)^2+4A_1A_2\cos^2(\Delta\varphi/2)\)。两项均非负，要同时为零。</div>
+<div class="rs"><b>答题写全四点</b>　两振动方向相同、频率相等、振幅相等、相位相差 \((2k+1)\pi\)。同一均匀介质中等距只消去了传播造成的相位差，两个源还要反相。只要求一个点相消时，两列波不必反向传播。</div>
+</div></div>
+
 <h2 id="halfwave"><span class="n">14.6.4</span>半波损失与简正模式</h2>
+<p><b>课堂提示 · 第 34 段 35:44–36:12</b>　老师特别提醒介质交界处的反射。先在图上标出入射侧与另一侧，再判断反射有没有相位突变。把固定端、自由端当作两种全反射的特例来检查。</p>
 <p>驻波常由入射波和它的反射波叠加而成。反射端是波节还是波腹，取决于两种介质 <a class="src" data-s="84"></a>–<a class="src" data-s="88"></a>：介质的密度与波速之积 \(\rho u\) 叫波阻，\(\rho u\) 较大的叫波密介质。</p>
 <ul>
-<li><b>从波疏介质射向波密介质，在界面反射</b>：反射点是<b>波节</b>，反射波相对入射波有 \(\pi\) 的相位突变，相当于多走（或少走）了半个波长——叫<b>半波损失</b>。固定端反射属于这种情况。</li>
-<li><b>从波密射向波疏</b>：反射点是波腹，没有相位突变。自由端反射属于这种情况。</li>
-<li>透射波总是与入射波同相。</li>
+<li><b>从波疏介质射向波密介质，在界面反射</b>：反射波相对入射波有 \(\pi\) 的相位突变，相当于多走（或少走）了半个波长——叫<b>半波损失</b>。理想固定端全反射时，端点才是严格的波节。</li>
+<li><b>从波密射向波疏</b>：反射波没有相位突变。理想自由端全反射时，端点为波腹。</li>
+<li>这里讨论正入射的位移波。若有透射，界面处透射波与入射波同相，反射振幅一般小于入射振幅，不能直接按等振幅驻波求波节。</li>
 </ul>
 <div class="panel fig"><svg id="halfF" class="wide" viewBox="0 0 640 230" role="img" aria-label="固定端与自由端"></svg>
-<div class="cap">左：固定端（如弦的固定点、波密介质界面），端点是波节。右：自由端，端点是波腹。两图都是 \(\lambda=4\,\mathrm m\)，端点在 \(x=6\,\mathrm m\)：左边波节在 6, 4, \(2\,\mathrm{m}\)，右边波腹在 6, 4, \(2\,\mathrm{m}\)。</div></div>
+<div class="cap">左：固定端（如弦的固定点），端点是波节。右：自由端，端点是波腹。两图都是 \(\lambda=4\,\mathrm m\)，端点在 \(x=6\,\mathrm m\)：左边波节在 6, 4, \(2\,\mathrm{m}\)，右边波腹在 6, 4, \(2\,\mathrm{m}\)。</div></div>
 <p><b>弦线上的驻波：简正模式</b> <a class="src" data-s="89"></a>–<a class="src" data-s="91"></a>。两端固定的弦（长 \(L\)），两端都必须是波节，只有满足下式的波长才能形成稳定的驻波：</p>
 <div class="formula boxed">\[ \text{两端固定：}L=n\frac{\lambda_n}2,\quad \nu_n=n\frac{u}{2L}\quad(n=1,2,3,\dots);\qquad \text{一端固定一端自由：}L=(2n-1)\frac{\lambda_n}{4} \]</div>
 <p>每个允许的频率对应一种简正模式，\(n=1\) 叫基频，其余叫谐频。弦乐器的音高由基频决定，音色由各次谐频的组成决定。</p>
+<p><b>板书推法 · 第 35 段 20:00–23:25</b>　老师先数四分之一波长。两端都是节，最短的一段是“节—腹—节”，长 \(\lambda/2\)。一端是节、一端是腹，最短是 \(\lambda/4\)，往后每次加 \(\lambda/2\)，所以 \(4L/\lambda_n=1,3,5,\ldots\)。再用 \(\nu_n=u/\lambda_n=(2n-1)u/(4L)\)，不用另背一套频率表。</p>
 <div class="panel fig"><svg id="modeF" class="wide" viewBox="0 0 640 250" role="img" aria-label="简正模式"></svg>
 <div class="cap">\(L=0.6\,\mathrm m\)，\(u=240\,\mathrm{m/s}\)。左：两端固定，\(\nu=200, 400, 600\,\mathrm{Hz}\)。右：一端固定一端自由（如作业 6-3 的悬空细杆），最长的波长是 \(4L\)，\(\nu=100, 300, 500\,\mathrm{Hz}\)，只有奇数倍。</div></div>
 
 <div class="ex">
-<div class="exh"><span class="tag">例 14-5</span>固定端反射形成的驻波（考试常考） <a class="src" data-s="93"></a>–<a class="src" data-s="96"></a></div>
+<div class="exh"><span class="tag">例 14-5</span>固定端反射形成的驻波 <a class="src" data-s="93"></a>–<a class="src" data-s="96"></a></div>
+<p><b>课堂变式 · 第 35 段 27:20–28:17、40:20–41:16</b>　老师提醒，题目可以把“波节”改问“波腹”。先把驻波写成位置因子乘时间因子，再看位置因子的绝对值取零还是最大。</p>
 <p>沿 \(x\) 轴正向传播的平面简谐波方程为 \(y=0.2\cos\left[200\pi\left(t-\frac{x}{200}\right)\right]\)（SI）。两种介质的分界面 \(P\) 与坐标原点 \(O\) 相距 \(d=6.0\,\mathrm m\)，入射波在界面上反射后振幅不变，且反射处为固定端。求：（1）反射波方程；（2）驻波方程；（3）在 \(O\) 和 \(P\) 之间各个波节和波腹的坐标。</p>
 <details class="figfold"><summary>配图：\(O\) 到 \(P\) 之间的驻波包络（含解答数值）</summary><div class="fig"><svg id="ex5F" class="wide" viewBox="0 0 640 240" role="img" aria-label="例14-5"></svg></div></details>
 <div class="reveal">
@@ -181,13 +212,15 @@
 <div class="rs"><b>反射波在 \(P\) 点的振动：</b>固定端有 \(\pi\) 的相位突变：\(y_{\text{反}}=0.2\cos(200\pi t+\pi)\)。</div>
 <div class="rs"><b>(1) 反射波方程：</b>从 \(P\) 出发向 \(-x\) 传播，\(x\) 处比 \(P\) 晚 \(\frac{6-x}{200}\)：\[y_2=0.2\cos\left[200\pi\left(t+\frac{x-6}{200}\right)+\pi\right]=0.2\cos(200\pi t+\pi x+\pi)\]（\(-6\pi\) 是 \(2\pi\) 的整数倍，去掉。）</div>
 <div class="rs"><b>(2) 驻波方程：</b>\(y=y_1+y_2=0.2\cos(200\pi t-\pi x)+0.2\cos(200\pi t+\pi x+\pi)=0.4\cos\left(\pi x+\frac\pi2\right)\cos\left(200\pi t+\frac\pi2\right)\)。</div>
+<div class="rs"><b>对照投影</b>　利用 \(\cos(\alpha+\pi/2)=-\sin\alpha\)，两处负号相消，得 \(y=0.4\sin(\pi x)\sin(200\pi t)\)。振幅是 \(0.4|\sin(\pi x)|\)，负的空间因子只表示相位翻转。代入固定端 \(x=6\) 还应对任意时刻都有 \(y=0\)。</div>
 <div class="rs"><b>(3) 节点与腹点：</b>波节 \(\cos(\pi x+\frac\pi2)=0\)：\(x=0, 1, 2, \dots, 6\,\mathrm m\)（\(P\) 点是波节，与固定端一致）；波腹 \(x=0.5, 1.5, \dots, 5.5\,\mathrm m\)，振幅 \(0.4\,\mathrm{m}\)。</div>
 </div>
 </div>
 
 <h2 id="doppler"><span class="n">14.7</span>多普勒效应</h2>
+<p><b>板书取号法 · 第 36 段 17:40、28:40–29:40</b>　把波源和观察者分别与介质比较。各自朝向对方取正，背离对方取负。<b>练习</b>　波源在后，以 \(20\,\mathrm{m/s}\) 追赶同向以 \(10\,\mathrm{m/s}\) 运动的观察者。取 \(u=340\,\mathrm{m/s}\)，则 \(v_S=+20\)、\(v_R=-10\)，所以 \(\nu_R/\nu_S=(340-10)/(340-20)=33/32\)。两者距离缩短，频率升高，但两个速度的符号不同。</p>
 <p>波源或观察者相对介质运动时，观察者接收到的频率 \(\nu_R\) 与波源频率 \(\nu_S\) 不同 <a class="src" data-s="98"></a>。设波速 \(u\)，波源速度 \(v_S\)、观察者速度 \(v_R\)（都沿两者连线）<a class="src" data-s="99"></a>–<a class="src" data-s="104"></a>：</p>
-<div class="formula boxed">\[ \nu_R=\frac{u+v_R}{u-v_S}\nu_S\qquad(\text{相互靠近时 }v_R, v_S\text{ 取正，远离时取负}) \]</div>
+<div class="formula boxed">\[ \nu_R=\frac{u+v_R}{u-v_S}\nu_S\qquad(\text{各自朝向对方时 }v_R, v_S\text{ 取正，远离时取负}) \]</div>
 <ul>
 <li>观察者运动：单位时间多（或少）接收 \(v_R/\lambda\) 个波，\(\nu_R=\frac{u+v_R}{u}\nu_S\)；</li>
 <li>波源运动：前方的波被“挤短”，\(\lambda'=(u-v_S)T\)，\(\nu_R=\frac{u}{u-v_S}\nu_S\)。</li>
@@ -231,7 +264,7 @@
 </div>
 </div>
 
-<div class="ex">
+<div class="ex" id="wave-energy-q">
 <div class="exh"><span class="tag">作业 6-2</span>处于平衡位置的质元的能量</div>
 <p>一平面简谐波在弹性媒质中传播，在某一瞬时，媒质中某质元正处于平衡位置，此时它的能量是（　）。</p>
 <div class="q" data-a="2"><div class="opts"><button>(A) 动能为零，势能最大</button><button>(B) 动能为零，势能为零</button><button>(C) 动能最大，势能最大</button><button>(D) 动能最大，势能为零</button></div></div>
@@ -419,9 +452,9 @@
 
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/auto-render.min.js"></script>
-<script src="assets/common.js?v=20261217"></script>
-<script src="assets/ch14.js?v=20261129b"></script>
-<script src="assets/lessons.js?v=20261217"></script>
+<script src="assets/common.js?v=20261230"></script>
+<script src="assets/ch14.js?v=20261230"></script>
+<script src="assets/lessons.js?v=20261230"></script>
 <script src="assets/study.js?v=20261214c"></script>
 </body>
 </html>

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第17章 光的衍射 · 大学物理讲义</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261217">
-<link rel="stylesheet" href="assets/study.css?v=20261217">
+<link rel="stylesheet" href="assets/style.css?v=20261230">
+<link rel="stylesheet" href="assets/study.css?v=20261230">
 </head>
 <body>
 <div class="layout">
@@ -31,6 +31,7 @@
 <div class="cap">左：面元 \(\mathrm dS\) 在 \(P\) 点引起的振动，振幅正比于 \(K(\theta)/r\)。右：倾斜因子 \(K(0)=1\)，\(K(90^\circ)=0.5\)，\(K(180^\circ)=0\)，子波不向后传播。</div></div>
 
 <h2 id="slit"><span class="n">17.2.1</span>单缝夫琅禾费衍射：半波带法</h2>
+<p><b>老师强调 · 第 44 段 19:25–19:45、40:48–41:12</b>　这部分重点是半波带法和条纹明暗，振幅矢量推导可作拓展。先判断中央方向，再算缝两端的光程差相当于多少个半波长。</p>
 <p>单色线光源放在透镜 \(L_1\) 的焦点上，平行光垂直照射宽为 \(a\) 的单缝 \(AB\)，透镜 \(L_2\) 把衍射光会聚到焦平面上的屏上 <a class="src" data-s="12"></a>。屏上是平行于缝的直条纹：中央明纹又宽又亮，两侧对称地排着较窄、较暗的明纹。</p>
 <p>缝上每一点都向各个方向发出子波 <a class="src" data-s="13"></a>。取衍射角为 \(\theta\) 的一组平行光，它们经透镜会聚到屏上同一点 \(P\)。从 \(A\) 向这组光线作垂线 \(AC\)：\(AC\) 以后各光线到 \(P\) 的光程相等（透镜不引起附加光程差），所以 \(P\) 点的明暗只取决于两条边缘光线的光程差</p>
 <div class="formula boxed">\[ \delta=BC=a\sin\theta \]</div>
@@ -80,14 +81,16 @@
 </div>
 </div>
 
-<div class="ex">
+<div class="ex" id="three-zones">
 <div class="exh"><span class="tag">课件练习</span>三个半波带时 \(P\) 点是明纹 <a class="src" data-s="25"></a></div>
+<p><b>往年期末 5 分题 · 第 45 段 32:53、36:25–37:30</b>　老师按 2、2、1 分讲评。先说明哪些光线参与叠加，再写清谁与谁配对，最后解释剩余部分的作用。下面分值仅对应老师讲的那次考试。</p>
 <p>（回答问题 3745）图为单缝衍射装置示意图，对于会聚到 \(P\) 点的衍射光线，单缝宽度 \(a\) 的波阵面恰好可以分成三个半波带，图中光线 1 和 2、光线 3 和 4 在 \(P\) 点引起的光振动都是反相的，一对光线的作用恰好抵消。为什么在 \(P\) 点光强是极大而不是零呢？</p>
 <details class="figfold"><summary>配图：三个半波带与振幅矢量（含解答数值）</summary><div class="fig"><svg id="ex3F" class="wide" viewBox="0 0 640 230" role="img" aria-label="三个半波带"></svg></div></details>
 <div class="reveal">
-<div class="rs"><b>参与叠加的光线：</b>会聚到 \(P\) 点的不只是 1、2、3、4 四条光线，而是从缝上无数个点发出的衍射光，\(P\) 点的光强由它们全部相干叠加决定。</div>
-<div class="rs"><b>两带抵消：</b>按半波带法，缝分成 3 个半波带，相邻两带上对应点发出的光到 \(P\) 的光程差都是 \(\lambda/2\)。第 1、2 两个半波带的光全部两两抵消，对光强没有贡献。</div>
-<div class="rs"><b>剩下一带：</b>第 3 个半波带内各点发出的光到 \(P\) 的相位差不超过 \(\pi\)，叠加后的合振幅不为零。在振幅矢量图上，它是半个圆的弦，长 \(\dfrac2\pi\cdot\dfrac{E_0}3\)。与 \(P\) 附近的点相比这是极大值，所以 \(P\) 是第 1 级明纹，光强约为中央的 \(\left(\dfrac{2}{3\pi}\right)^2=4.5\%\)。</div>
+<div class="rs"><b>2 分 · 参与叠加的光线</b>　会聚到 \(P\) 点的不只是 1、2、3、4 四条光线，而是从缝上无数个点发出的衍射光，\(P\) 点的光强由它们全部相干叠加决定。</div>
+<div class="rs"><b>2 分 · 对应点抵消</b>　按半波带法，缝分成 3 个半波带，相邻两带上对应点发出的光到 \(P\) 的光程差都是 \(\lambda/2\)。第 1、2 两个半波带的光全部两两抵消，对光强没有贡献。</div>
+<div class="rs"><b>1 分 · 剩下一带</b>　第 3 个半波带内各点发出的光到 \(P\) 的相位差不超过 \(\pi\)，叠加后的合振幅不为零。因此按半波带法，\(P\) 在第 1 级明纹附近。</div>
+<div class="rs"><b>近似的范围</b>　此处 \(a\sin\theta=1.5\lambda\)，振幅矢量的合量为 \(2E_0/(3\pi)\)，光强约为中央的 \(4.5\%\)。精确光强曲线的第一个旁峰在约 \(1.43\lambda\)，所以“三带”能说明这里较亮，不能据此断定峰顶的精确位置。</div>
 </div>
 </div>
 
@@ -121,6 +124,7 @@
 <div class="cap">\(\lambda=600\,\mathrm{nm}\)，\(d=2.0\,\mathrm{mm}\)，\(f=1.0\,\mathrm m\)：\(\theta_1=3.66\times10^{-4}\,\mathrm{rad}\)，艾里斑半径 \(R=0.37\,\mathrm{mm}\)。右图是光强分布：暗环在 \(\sin\theta=1.22\lambda/d\)、\(2.23\lambda/d\)、\(3.24\lambda/d\)，第一亮环的光强只有中心的 1.7%（虚线放大 10 倍）。</div></div>
 
 <h2 id="resolve"><span class="n">17.3.2</span>光学仪器的分辨率</h2>
+<p><b>板书读图 · 第 46 段 09:30–10:55</b>　按瑞利判据看两斑是否恰能分辨，先找一个亮斑的中心，再找另一个的第一暗环。两中心相距一个艾里斑<b>半径</b>时恰好达标。若题目给的是光斑直径，记得先除以 2。</p>
 <p>在几何光学里，一个物点成一个像点；考虑透镜孔径的衍射，一个物点的像是一个艾里斑 <a class="src" data-s="29"></a>。两个物点靠得太近，两个艾里斑重叠得太多，就分不清是两个点了。瑞利给出的标准是 <a class="src" data-s="30"></a>：一个物点的艾里斑中心恰好落在另一个艾里斑的第一暗环上时，这两个物点<b>恰能分辨</b>，这叫<b>瑞利判据</b>。这时两个像斑中心的距离等于艾里斑的半径，两个物点对透镜的张角等于艾里斑的角半径 <a class="src" data-s="31"></a>：</p>
 <div class="formula boxed">\[ \theta_R=1.22\frac\lambda d\ \ \text{（最小分辨角）},\qquad R=\frac1{\theta_R}=\frac{d}{1.22\lambda}\ \ \text{（分辨本领）} \]</div>
 <div class="panel fig"><svg id="rayF" class="wide" viewBox="0 0 640 230" role="img" aria-label="瑞利判据"></svg>
@@ -143,6 +147,7 @@
 </div>
 
 <h2 id="grating"><span class="n">17.4.1</span>衍射光栅与光栅方程</h2>
+<p><b>老师强调 · 第 48 段 29:25–29:54、38:43–39:10</b>　光栅是重点，老师建议把课件里的变式都做一遍。求角度、最高级次或光栅常数，先用光栅方程。题目再给缝宽，就查<a href="#missing">缺级</a>。若问两条近邻谱线能否分开，转到<a href="#resolving">分辨本领</a>，这里用的是受光总缝数。</p>
 <p>由大量等宽、等间距的平行狭缝组成的光学元件叫<b>光栅</b> <a class="src" data-s="38"></a>。常用的透射光栅是在玻璃片上刻出大量平行刻痕，刻痕不透光，刻痕之间的光滑部分相当于狭缝。缝宽为 \(a\)，不透光部分宽为 \(b\)，<b>光栅常数</b> \(d=a+b\)，数量级为 \(10^{-5}\sim10^{-6}\,\mathrm m\)。例如每毫米 500 条刻痕，\(d=\frac1{500}\,\mathrm{mm}=2\,\mu\mathrm m\)。</p>
 <p>屏上的光栅衍射条纹是两种效应合成的结果 <a class="src" data-s="39"></a>：每一条缝自身的单缝衍射，以及各缝之间的干涉（多缝干涉）。结果是明纹又亮又窄，相邻明纹之间是很宽的暗区 <a class="src" data-s="40"></a>，比双缝条纹清楚得多，所以光栅能精确测量波长。</p>
 <p>平行光垂直入射时，任意相邻两缝发出的、衍射角为 \(\theta\) 的光，到达 \(P\) 点的光程差都相等，都是 \(d\sin\theta\) <a class="src" data-s="41"></a>。光程差是 \(\lambda\) 的整数倍时，\(N\) 条缝的光全部同相加强，形成明纹，叫<b>主极大</b>：</p>
@@ -174,6 +179,7 @@
 </div>
 
 <h2 id="nslit"><span class="n">17.4.2</span>多缝干涉的暗纹与次极大</h2>
+<p><b>复习范围 · 第 47 段 09:01–09:21</b>　老师说这里的多缝干涉暗纹条件不考，了解即可。要分清另一种暗纹。判断光栅缺级仍须用单缝暗纹条件 \(a\sin\theta=k'\lambda\)（正入射，\(k'\ne0\)）。</p>
 <p>两个主极大之间并不是一片明亮 <a class="src" data-s="43"></a>。\(N\) 条缝的光叠加，相当于 \(N\) 个振幅相同、相邻相位差为 \(\Delta\varphi=\dfrac{2\pi}{\lambda}d\sin\theta\) 的振动合成（第 13 章的多个振动合成）。这 \(N\) 个振幅矢量首尾相接后，只要围成一个闭合多边形，合振幅就为零。条件是 \(N\Delta\varphi=2\pi n\)，即</p>
 <div class="formula boxed">\[ N(a+b)\sin\theta=n\lambda,\qquad n=\pm1,\pm2,\dots,\pm(N-1),\pm(N+1),\dots\quad(n\neq kN) \]</div>
 <p>\(n=kN\) 时 \(\Delta\varphi=2\pi k\)，矢量全部同向，那是主极大，所以要除去。结论 <a class="src" data-s="44"></a>：<b>相邻两个主极大之间有 \(N-1\) 条暗纹、\(N-2\) 个次极大</b>。\(N\) 越大，主极大越尖锐，次极大越弱。实际光栅有成千上万条缝，次极大完全看不出来，屏上只剩又细又亮的主极大。</p>
@@ -181,11 +187,12 @@
 <div class="cap">\(N=4\)。在第 0 级与第 1 级主极大之间（\(d\sin\theta\) 从 0 到 \(\lambda\)），暗纹在 \(d\sin\theta=\frac14\lambda,\ \frac24\lambda,\ \frac34\lambda\)，共 \(N-1=3\) 条；两个次极大的光强约为主极大的 7%。下排是对应位置的 4 个振幅矢量：相位差 \(\pi/2\)、\(\pi\)、\(3\pi/2\) 时围成闭合图形，\(2\pi\) 时又排成一条直线。</div></div>
 
 <h2 id="missing"><span class="n">17.4.3</span>单缝衍射的调制与缺级</h2>
+<p><b>解题顺序 · 第 47 段 22:00、第 48 段 29:25</b>　先列出屏上可能出现的整数级次，再删去缺级。若 \(d/a=p/q\) 已约为最简分数，只有 \(k'=q,2q,\ldots\) 才使 \(k\) 为正整数，因此应删去 \(p\) 的非零整数倍。例 \(d/a=3/2\) 时缺 \(\pm3,\pm6,\ldots\)，零级保留。</p>
 <p>上一节把每条缝当成一个点光源，得到的多缝干涉中各主极大一样亮。实际上每条缝有宽度 \(a\)，它在 \(\theta\) 方向发出的光本身还要乘上单缝衍射的因子。所以光栅的光强是两者的乘积 <a class="src" data-s="45"></a>：</p>
 <div class="formula">\[ I=I_0\left(\frac{\sin\beta}{\beta}\right)^2\left(\frac{\sin N\gamma}{N\sin\gamma}\right)^2,\qquad \beta=\frac{\pi a\sin\theta}\lambda\ \ \text{（单缝衍射）},\quad \gamma=\frac{\pi d\sin\theta}\lambda\ \ \text{（多缝干涉）} \]</div>
 <p>单缝衍射因子像一条包络：主极大的位置由光栅方程决定，高度由包络决定。如果某一级主极大恰好落在单缝衍射的暗纹上，它就消失了，这叫<b>缺级</b> <a class="src" data-s="46"></a>。缺级的方向同时满足</p>
 <div class="formula boxed">\[ (a+b)\sin\theta=k\lambda\ \ \text{且}\ \ a\sin\theta=k'\lambda\quad\Rightarrow\quad k=\frac{a+b}{a}k'=\frac dak',\qquad k'=\pm1,\pm2,\dots \]</div>
-<p>\(d/a\) 是整数或整数比时才会缺级。例如 \(d/a=4\) 时缺 \(\pm4,\pm8,\pm12,\dots\) 级。单缝衍射中央明纹（\(|a\sin\theta|\lt\lambda\)）内的主极大满足 \(|k|\lt d/a\)，\(d/a\) 为整数时共有 \(2d/a-1\) 条。</p>
+<p>\(d/a\) 是整数或整数比时才会缺级。例如 \(d/a=4\) 时缺 \(\pm4,\pm8,\pm12,\dots\) 级。单缝衍射中央明纹（\(|a\sin\theta|\lt\lambda\)）内的主极大满足 \(|k|\lt d/a\)，\(d/a\) 为整数且这些级次都能到达屏上时共有 \(2d/a-1\) 条。</p>
 <div class="panel fig"><svg id="prodF" class="wide" viewBox="0 0 640 310" role="img" aria-label="单缝衍射调制多缝干涉"></svg>
 <div class="cap">\(N=5\)，\(d=3a\)（\(a=1\,\mu\mathrm m\)，\(d=3\,\mu\mathrm m\)）。上：多缝干涉，主极大一样高，相邻主极大之间有 4 条暗纹。中：单缝衍射，暗纹在 \(\sin\theta=\pm\lambda/a=\pm3\lambda/d\)。下：两者相乘，第 \(\pm3\) 级正好落在单缝暗纹上而缺级，中央包络内只剩 \(0,\pm1,\pm2\) 共 5 条。</div></div>
 <details class="figfold demo"><summary>交互演示：改变缝数 \(N\) 和 \(d/a\)，观察主极大与缺级</summary>
@@ -332,9 +339,9 @@
 
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/auto-render.min.js"></script>
-<script src="assets/common.js?v=20261217"></script>
+<script src="assets/common.js?v=20261230"></script>
 <script src="assets/ch17.js?v=20261217"></script>
-<script src="assets/lessons.js?v=20261217"></script>
+<script src="assets/lessons.js?v=20261230"></script>
 <script src="assets/study.js?v=20261217"></script>
 </body>
 </html>

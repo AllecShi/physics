@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第16章 光的干涉 · 大学物理讲义</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261129b">
-<link rel="stylesheet" href="assets/study.css?v=20261214c">
+<link rel="stylesheet" href="assets/style.css?v=20261230">
+<link rel="stylesheet" href="assets/study.css?v=20261230">
 </head>
 <body>
 <div class="layout">
@@ -29,6 +29,7 @@
 <p><b>获得相干光的方法</b> <a class="src" data-s="11"></a>：把同一点光源发出的同一个波列分成两部分，再让它们相遇。① <b>分波阵面法</b>：从同一波面上取两部分（杨氏双缝、劳埃德镜）；② <b>分振幅法</b>：利用薄膜上下表面的反射，把同一束光的振幅分成两份（薄膜、劈尖、牛顿环、迈克耳孙干涉仪）。单色光是只有单一频率的光，实际光源总有一定谱线宽度 <a class="src" data-s="8"></a>。</p>
 
 <h2 id="young"><span class="n">16.2</span>杨氏双缝干涉</h2>
+<p><b>板书起点 · 第 37 段 39:46–40:16</b>　先在图上检查光源到两缝是否等距，再检查屏上观察点是否靠近中轴。前者使缝前光程差为零，后者允许用 \(\sin\theta\approx\tan\theta=x/D\)。两个条件各有用途。</p>
 <p>单色光照射狭缝 \(S\)，再照到相距 \(d\) 的双缝 \(S_1, S_2\)，两缝是同一波面上的两部分，是相干光源。在距双缝 \(D\) 处的屏上观察，\(D\gg d\) <a class="src" data-s="13"></a>–<a class="src" data-s="15"></a>：</p>
 <div class="formula boxed">\[ \delta=r_2-r_1\approx d\sin\theta\approx d\frac xD;\qquad \text{明纹 }x=\pm k\frac{D}{d}\lambda,\quad \text{暗纹 }x=\pm(2k+1)\frac{D}{2d}\lambda,\quad \Delta x=\frac Dd\lambda \]</div>
 <div class="panel fig"><svg id="youngF" class="wide" viewBox="0 0 640 260" role="img" aria-label="杨氏双缝"></svg>
@@ -44,14 +45,16 @@
 <div class="panel fig"><svg id="lloydF" class="wide" viewBox="0 0 640 220" role="img" aria-label="劳埃德镜"></svg>
 <div class="cap">镜面反射光等效于来自虚光源 \(S_2\)。屏与镜面接触处 \(L\)：两束光几何路程相等，但反射光有半波损失，光程差为 \(\lambda/2\)，是暗纹。</div></div>
 
-<div class="ex">
+<div class="ex" id="offset-source">
 <div class="exh"><span class="tag">例 16-1</span>光源不在对称轴上的双缝干涉 <a class="src" data-s="19"></a></div>
+<p><b>老师提醒的变式 · 第 38 段 24:21、30:16</b>　把光源移出中垂线后，别从双缝才开始算。按同一个顺序写两条完整光路的差，先令它等于零找零级，再求间距。</p>
 <p>在双缝干涉实验中，单色光源 \(S_0\) 到两缝 \(S_1\) 和 \(S_2\) 的距离分别为 \(l_1\) 和 \(l_2\)，并且 \(l_1-l_2=3\lambda\)，\(\lambda\) 为入射光的波长，双缝之间的距离为 \(d\)，双缝到屏幕的距离为 \(D\ (D\gg d)\)。求：（1）零级明纹到屏幕中央 \(O\) 点的距离；（2）相邻明条纹间的距离。</p>
 <details class="figfold"><summary>配图：零级明纹偏离中央（含解答数值）</summary><div class="fig"><svg id="ex1F" class="wide" viewBox="0 0 640 240" role="img" aria-label="例16-1"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>总光程差：</b>两束光分别走 \(S_0S_1P\) 和 \(S_0S_2P\)：\(\delta=(l_2+r_2)-(l_1+r_1)=(r_2-r_1)-(l_1-l_2)=\dfrac{xd}D-3\lambda\)。</div>
 <div class="rs"><b>(1) 零级明纹：</b>\(\delta=0\)：\(x_0=\dfrac{3\lambda D}{d}\)。这里 \(r_2-r_1=3\lambda\gt0\)，\(P\) 离 \(S_1\) 较近：零级明纹从 \(O\) 点移到了 \(S_1\) 一侧，正好是原来 3 级明纹的位置——\(S_0S_1\) 多走的路，要靠屏前少走的路来补。</div>
 <div class="rs"><b>(2) 间距：</b>\(k\) 级明纹 \(\dfrac{x_kd}D-3\lambda=k\lambda\)，\(x_k=(k+3)\dfrac{\lambda D}d\)，\(\Delta x=\dfrac{\lambda D}d\)，不变——整组条纹平移。</div>
+<div class="rs"><b>反查屏心</b>　取 \(x=0\) 得 \(\delta=-3\lambda\)。屏心仍亮，却是负三级。零级的位置只看两路光程是否相等，不能光凭亮暗来认。</div>
 <div class="rs"><b>数值：</b>\(\lambda=600\,\mathrm{nm}\)，\(d=0.2\,\mathrm{mm}\)，\(D=1\,\mathrm m\)：零级明纹在 \(x_0=9\,\mathrm{mm}\) 处，间距仍为 \(3\,\mathrm{mm}\)。</div>
 </div>
 </div>
@@ -63,6 +66,7 @@
 <div class="panel fig"><svg id="opF" class="wide" viewBox="0 0 640 200" role="img" aria-label="光程"></svg>
 <div class="cap">两束光都走 \(3\,\mathrm{mm}\) 的几何路程，下面一束穿过 \(1\,\mathrm{mm}\) 厚、\(n=1.5\) 的玻璃。光程多出 \((n-1)t=0.5\,\mathrm{mm}\)，对 \(\lambda=600\,\mathrm{nm}\) 是 833 个波长。</div></div>
 <h3>反射光的相位突变 <a class="src" data-s="25"></a></h3>
+<p><b>老师强调 · 第 40 段 21:36–22:15、第 41 段 09:40–10:40</b>　半波损失常考。按传播次序写 \(n_1\to n\to n_2\)，分别给两次反射标上 \(0\) 或 \(\pi\)，再相减。例如 \(1.00\to1.38\to1.52\)，两次反射的相位都突变 \(\pi\)，相对相位不变。换成 \(1.52\to1.00\to1.52\)，只有第二次反射发生相位突变，光程差中才要补半个波长。这两个例子均取正入射。</p>
 <div class="key">光从<b>光疏介质</b>（\(n\) 小）射向<b>光密介质</b>（\(n\) 大）的界面<b>反射</b>时，反射光有 \(\pi\) 的相位突变，光程附加 \(\lambda/2\)（半波损失）。折射光和从光密到光疏的反射光都没有。<br>薄膜问题判断办法：看上下两个表面的反射，<b>一个有、一个没有</b>半波损失 → 光程差加 \(\lambda/2\)；<b>两个都有或都没有</b> → 不加。</div>
 <h3>薄膜的光程差 <a class="src" data-s="26"></a> <a class="src" data-s="27"></a></h3>
 <p>厚度 \(d\)、折射率 \(n\) 的均匀薄膜，上下介质折射率为 \(n_1, n_2\)，光以入射角 \(i\) 射入，在上表面反射的光 1 和在下表面反射后折出的光 2 的光程差：</p>
@@ -110,6 +114,7 @@
 </div>
 
 <h2 id="wedge"><span class="n">16.5.1</span>劈尖干涉</h2>
+<p><b>板书 · 第 41 段 43:44–44:12</b>　先求相邻两条<b>同类</b>条纹的厚度差，再由三角形换成沿板面的距离。相邻两暗纹对应的光程差相差 \(\lambda\)，所以 \(2n\Delta d=\lambda\)，再用 \(\Delta d=l\sin\theta\)。若题目问一明一暗且相邻，厚度差只有 \(\lambda/(4n)\)。</p>
 <p>两块平玻璃片一端接触、另一端夹一细丝，中间形成楔形空气薄层，就是空气劈尖 <a class="src" data-s="42"></a>。平行光垂直照射，劈尖上下表面反射的光相干，光程差只由该处的厚度 \(d\) 决定，同一厚度对应同一级条纹——<b>等厚干涉</b> <a class="src" data-s="43"></a>：</p>
 <div class="formula boxed">\[ \delta=2nd+\frac\lambda2=\begin{cases}k\lambda&\text{明纹}\\(2k+1)\frac\lambda2&\text{暗纹}\end{cases},\qquad \Delta d=\frac{\lambda}{2n},\qquad l=\frac{\lambda}{2n\sin\theta}\approx\frac{\lambda}{2n\theta} \]</div>
 <ul>
@@ -137,8 +142,9 @@
 </div>
 </div>
 
-<div class="ex">
+<div class="ex" id="wedge-test">
 <div class="exh"><span class="tag">课件例题</span>用空气劈尖检测工件表面 <a class="src" data-s="49"></a> <a class="src" data-s="50"></a></div>
+<p><b>读图 · 第 42 段 10:53–11:49</b>　老师把装置转了 90° 来问。先标出薄端（棱边）与厚端。条纹弯向薄端，工件下凹。弯向厚端，工件凸起。理由是同一条纹对应同一厚度，局部凹陷使空气层加厚，要向薄端移动才能抵消。</p>
 <p>把标准平玻璃放在精密加工的工件表面上形成空气劈尖，单色光垂直照射，观察到干涉条纹在某处弯向空气膜的棱边（左端），最大弯曲量为 \(a\)，相邻条纹间距为 \(b\)。判断工件表面是凸还是凹，并求纹路的深度 \(\Delta h\)。</p>
 <details class="figfold"><summary>配图：条纹弯曲与厚度（含解答数值）</summary><div class="fig"><svg id="flatF" class="wide" viewBox="0 0 640 230" role="img" aria-label="检测平整度"></svg></div></details>
 <div class="reveal">
@@ -149,8 +155,9 @@
 </div>
 
 <h2 id="newton"><span class="n">16.5.2</span>牛顿环</h2>
+<p><b>往年期末题 · 第 43 段 36:48–38:18</b>　老师用三步串起明环和暗环。先用直角三角形算膜厚，再写两束反射光的光程差，最后按题意选明暗条件。若透镜上移，第一步算出的只是球面引起的厚度差，别漏掉中心间隙。</p>
 <p>曲率半径很大的平凸透镜放在平板玻璃上，两者之间形成上表面为球面的空气薄层。单色光垂直照射，反射光形成以接触点为中心的同心圆环——牛顿环，也是等厚干涉 <a class="src" data-s="51"></a>–<a class="src" data-s="54"></a>：</p>
-<div class="formula boxed">\[ d=\frac{r^2}{2R};\qquad \text{明环 }r_k=\sqrt{\frac{(2k-1)R\lambda}{2}}\ (k=1,2,\dots),\qquad \text{暗环 }r_k=\sqrt{kR\lambda}\ (k=0,1,2,\dots) \]</div>
+<div class="formula boxed">\[ d\approx\frac{r^2}{2R};\qquad \text{明环 }r_k=\sqrt{\frac{(2k-1)R\lambda}{2}}\ (k=1,2,\dots),\qquad \text{暗环 }r_k=\sqrt{kR\lambda}\ (k=0,1,2,\dots) \]</div>
 <ul>
 <li>中心 \(d=0\)，\(\delta=\lambda/2\)，是<b>暗斑</b>；</li>
 <li>\(r\propto\sqrt k\)，环<b>内疏外密</b>；与等倾环不同，牛顿环中心级次最低；</li>
@@ -176,10 +183,12 @@
 <div class="rs"><b>暗环：</b>\(2d+\frac\lambda2=(2k+1)\frac\lambda2\)：\(2d_0+\dfrac{r^2}{R}=k\lambda\)，\(r=\sqrt{R(k\lambda-2d_0)}\)，\(k\) 取整数且 \(k\gt\dfrac{2d_0}{\lambda}\)。</div>
 <div class="rs"><b>明环：</b>\(2d+\frac\lambda2=k\lambda\)：\(r=\sqrt{R\left(\frac{2k-1}2\lambda-2d_0\right)}\)，\(k\gt\dfrac{2d_0}\lambda+\dfrac12\)。</div>
 <div class="rs"><b>数值：</b>\(R=1\,\mathrm m\)，\(\lambda=589\,\mathrm{nm}\)，\(d_0=\lambda/2\)：\(k\gt1\)，最内暗环 \(k=2\)：\(r=\sqrt{1\times589\times10^{-9}}=0.77\,\mathrm{mm}\)，就是原来 \(k=1\) 的位置——每个暗环都向内移了一级。</div>
+<div class="rs"><b>再查中心</b>　上面的严格不等式只数半径大于零的环。根号内等于零时，该级恰好缩到中心。例如 \(d_0=\lambda/2\) 时，中心光程差 \(3\lambda/2\)，仍是暗斑。</div>
 </div>
 </div>
 
 <h2 id="mich"><span class="n">16.6</span>迈克耳孙干涉仪</h2>
+<p><b>板书 · 第 43 段 31:20–33:40</b>　比较插片前后同一段路。光在一臂往返各穿过一次薄片，原来在空气中走 \(2t\)，现在的光程是 \(2nt\)，增量为 \(2nt-2t=2(n-1)t\)。对照<a href="#path">双缝贴片</a>，那里只穿过一次。若 \(n=1.5\)、\(t=6\,\mu\mathrm m\)、\(\lambda=600\,\mathrm{nm}\)，双缝移动 5 条，这里移过 10 条。</p>
 <p>光源 \(S\) 的光经分光板 \(G_1\) 分成两束：一束射向可动镜 \(M_1\)，一束透过补偿板 \(G_2\) 射向固定镜 \(M_2\)，反射回来后在观察处 \(E\) 相遇干涉 <a class="src" data-s="60"></a> <a class="src" data-s="61"></a>。\(M_2\) 经 \(G_1\) 成虚像 \(M_2'\)，干涉相当于 \(M_1\) 与 \(M_2'\) 之间的空气薄膜的干涉：\(M_1\perp M_2\) 时是等倾圆环，稍不垂直时是等厚直条纹。</p>
 <div class="panel fig"><svg id="michF" class="wide" viewBox="0 0 640 260" role="img" aria-label="迈克耳孙干涉仪"></svg>
 <div class="cap">\(M_1\) 平移 \(\Delta d\)，两臂的光程差改变 \(2\Delta d\)，视场中移过的条纹数 \(N=2\Delta d/\lambda\)。数值：\(\lambda=628.9\,\mathrm{nm}\)，数得 2048 条，\(\Delta d=0.644\,\mathrm{mm}\)。</div></div>
@@ -212,9 +221,9 @@
 
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/auto-render.min.js"></script>
-<script src="assets/common.js?v=20261217"></script>
+<script src="assets/common.js?v=20261230"></script>
 <script src="assets/ch16.js?v=20261129b"></script>
-<script src="assets/lessons.js?v=20261217"></script>
+<script src="assets/lessons.js?v=20261230"></script>
 <script src="assets/study.js?v=20261214c"></script>
 </body>
 </html>

@@ -7,9 +7,9 @@
   --elec:#2459d6; --hole:#d0402a; --field:#a95606;
   --p-tint:#fbe8e4; --n-tint:#e4ecfb; --dep:#ffffff;
   --ok:#17803d; --bad:#c2362b; --warn-soft:#fff4dc; --green:#1d7f3a;
-  --f-body:"Microsoft YaHei","PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
-  --f-serif:"Noto Serif SC","Source Han Serif SC","Source Han Serif CN","Songti SC","STSong","SimSun",serif;
-  --f-mono:Consolas,"JetBrains Mono",ui-monospace,monospace;
+  --f-body:"Microsoft YaHei",SimHei,SimSun;
+  --f-serif:"Microsoft YaHei",SimHei,SimSun;
+  --f-mono:Consolas,"Microsoft YaHei",SimHei,SimSun;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#1b1a18; --bg-side:#222120; --surface:#232220; --surface2:#2a2826; --ink:#e9e5dc; --ink2:#bdb7ab; --muted:#8c867b; --line:#3a3733;

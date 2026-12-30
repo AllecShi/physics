@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第11章 稳恒电流的磁场 · 大学物理讲义</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=20261129b">
-<link rel="stylesheet" href="assets/study.css?v=20261214c">
+<link rel="stylesheet" href="assets/style.css?v=20261230">
+<link rel="stylesheet" href="assets/study.css?v=20261230">
 </head>
 <body>
 <div class="layout">
@@ -24,6 +24,11 @@
 <li><b>电流密度</b> \(\vec j\)：矢量，方向是该点正电荷运动的方向，大小等于垂直于电流方向的单位面积上通过的电流，\(j=\dfrac{\mathrm dI}{\mathrm dS_\perp}\)。通过任意曲面的电流 \(I=\int_S\vec j\cdot\mathrm d\vec S\)。</li>
 </ul>
 <p>本章反复用到一个转换：<b>转动的电荷等效于圆电流</b>。电荷 \(q\) 以角速度 \(\omega\) 转圈，每个周期 \(T=2\pi/\omega\) 通过轨道上某截面一次，所以等效电流 \(I=\dfrac{q}{T}=\dfrac{q\omega}{2\pi}\)。</p>
+<details class="deriv" id="turn-current"><summary>课堂板书 · 第 01 段 36:40–37:40　给的是线速度，怎么写电流？</summary>
+<p>在圆轨道上选一个截面。老师从电流的定义出发，计时恰好一周，这样就知道通过截面的电荷量。对于一个匀速绕行的粒子，电流大小为</p>
+<div class="formula">\[ T=\frac{2\pi r}{v},\quad I=\frac{|q|}{T}=\frac{|q|v}{2\pi r}=\frac{|q|\omega}{2\pi}. \]</div>
+<p><b>讲义补充</b>　电子运动方向与电流方向相反。若把单个电荷换成带电圆盘，先切成半径为 \(r\)、宽度为 \(\mathrm dr\) 的同心窄环。每环的电荷量为 \(\mathrm dq=\sigma\,2\pi r\,\mathrm dr\)，刚性转动时共用角速度，故 \(\mathrm dI=|\sigma|\omega r\,\mathrm dr\)。不要给每个环都代入整个圆盘的电荷量。</p>
+</details>
 <div class="panel fig"><svg id="jF" class="wide" viewBox="0 0 640 210" role="img" aria-label="电流密度与等效圆电流"></svg>
 <div class="cap">左：电流密度 \(\vec j\) 穿过截面 \(\mathrm dS_\perp\)。右：转动电荷等效为圆电流，后面求转动圆盘、转动圆环、电子轨道的磁场都靠这一步。</div></div>
 <p>磁现象的认识过程 <a class="src" data-s="6"></a>–<a class="src" data-s="12"></a>：磁铁有 N、S 两极，至今没有发现单独的磁极（磁单极子）；1820 年奥斯特发现电流使小磁针偏转；安培随即发现电流与电流之间、磁铁与电流之间都有力。安培据此提出<b>分子电流假说</b> <a class="src" data-s="13"></a>：物质分子中存在环形电流，每个分子电流相当于一根小磁针。这样一切磁现象都归结为<b>运动电荷之间的相互作用</b>，磁铁的两极也就分不开——环形电流本来就同时有“两个面”。</p>
@@ -71,6 +76,9 @@
 </details>
 
 <h2 id="bsapp"><span class="n">11.3.2</span>毕奥-萨伐尔定律的应用</h2>
+<div class="key" id="wire-method"><b>课堂答题法 · 第 03 段 30:25–30:45，第 04 段 21:20–23:40</b>
+<p>先写大小，再用文字或图标写方向。电流元的大小式带 \(\sin\alpha\)，其中 \(\alpha\) 是电流元与从电流元指向场点的矢径的夹角。用右手定方向。若不同电流元给出的方向不同，先投影再积分。</p>
+<p><b>板书对照 · 第 05 段 29:30</b>　直导线公式改用从垂线量起的两个有向角 \(\beta_1,\beta_2\)。先沿电流标起点、终点，再做终点正弦减起点正弦。场点在导线延长线上时，直接回到电流元公式判断。</p></div>
 <p>解题三步 <a class="src" data-s="29"></a>：① 在导线上取电流元，写出 \(\mathrm dB\) 并按右手定则判断方向；② 方向都相同时直接对大小积分，方向不同时先分解到坐标轴再积分（常用对称性消去一部分）；③ 多段导线分别求再矢量叠加。</p>
 <h3>1. 载流直导线 <a class="src" data-s="30"></a>–<a class="src" data-s="32"></a></h3>
 <p>场点 \(P\) 到直导线的垂直距离为 \(a\)，垂足为 \(O\)。从 \(P\) 看导线两端，与垂线 \(PO\) 的夹角分别为 \(\beta_1\)（电流起点）、\(\beta_2\)（电流终点），<b>沿电流方向偏转为正，反之为负</b>：</p>
@@ -86,6 +94,8 @@
 <div class="step"><b>⑤</b><div>数值：\(\dfrac{\mu_0I}{4\pi a}=\dfrac{10^{-7}\times10}{0.1}=1.0\times10^{-5}\,\mathrm T\)，括号里 \(\sin45°-\sin(-30°)=0.707+0.5=1.207\)，\(B=1.21\times10^{-5}\,\mathrm T\)。</div></div>
 </details>
 <p>三种常用的极限情况 <a class="src" data-s="32"></a>：</p>
+<details class="deriv"><summary>讲义自检 · 垂足在导线外时，两项还相加吗？</summary>
+<p>若沿电流从 \(\beta_1=30^\circ\) 到 \(\beta_2=60^\circ\)，两端在垂足同侧，括号里是 \((\sqrt3-1)/2\)。把起点移到另一侧的 \(-30^\circ\)，才变成 \((\sqrt3+1)/2\)。导线加长，各段磁场同向，结果应增大。</p></details>
 <div class="panel fig"><svg id="wireCases" class="wide" viewBox="0 0 640 230" role="img" aria-label="直导线三种特例"></svg>
 <div class="cap">数值都取 \(I=10\,\mathrm A\)，\(a=10\,\mathrm{cm}\)。半无限长导线在端点正侧方的磁场恰好是无限长导线的一半；场点在导线延长线上时每个电流元的 \(\sin\alpha=0\)，磁场为零。</div></div>
 <div class="formula">\[ \text{无限长：}B=\frac{\mu_0I}{2\pi a}\qquad \text{半无限长（端点正侧方）：}B=\frac{\mu_0I}{4\pi a}\qquad \text{延长线上：}B=0 \]</div>
@@ -110,6 +120,7 @@
 <h3>3. 载流直螺线管轴线上的磁场 <a class="src" data-s="39"></a>–<a class="src" data-s="42"></a></h3>
 <p>单位长度绕 \(n\) 匝的密绕螺线管，可以看成一排紧挨着的圆电流。从 \(P\) 看两端 \(A_1, A_2\)，连线与轴线（\(\vec B\) 的方向）的夹角为 \(\beta_1, \beta_2\)：</p>
 <div class="panel fig"><svg id="solF" class="wide" viewBox="0 0 640 230" role="img" aria-label="螺线管轴线上的磁场"></svg></div>
+<p><b>课堂提示 · 第 05 段 44:14–44:33</b>　老师讲螺线管时建议先记牢结论，能直接用来做题。先在图上判断场点在长管深处还是端面中心，再决定是否有 \(1/2\)。有限管或轴外点不能直接套长管内部的结果。</p>
 <div class="formula boxed">\[ B=\frac{\mu_0nI}{2}(\cos\beta_2-\cos\beta_1);\qquad \text{无限长：}B=\mu_0nI;\qquad \text{端点：}B=\tfrac12\mu_0nI \]</div>
 <details class="deriv" data-fig="solF" data-draw="dvSol" data-vb="0 0 640 230"><summary>推导过程：把螺线管切成一个个圆电流</summary>
 <div class="fig"><svg id="solPlot" viewBox="0 0 420 220" role="img" aria-label="螺线管轴线磁场分布"></svg><div class="cap">数值示例：长 \(24\,\mathrm{cm}\)、半径 \(3\,\mathrm{cm}\)，\(n=1000\,\mathrm{匝/m}\)，\(I=2\,\mathrm A\)，\(P\) 离左端 \(11\,\mathrm{cm}\)。管内中段几乎是 \(\mu_0nI\)，到两端降到一半。</div></div>
@@ -167,6 +178,7 @@
 </tbody></table></div>
 
 <h2 id="ampapp"><span class="n">11.4.3</span>安培环路定理的应用</h2>
+<p><b>讲评 · 第 43 段 07:00–08:00</b>　写出真空中稳恒电流的环路定理时，先写完整的 \(\oint_L\vec B\cdot\mathrm d\vec l=\mu_0 I_{\rm 内}\)，再利用对称性化简。无限长载流圆柱外，若导体半径为 \(R\)，场点到轴线的距离为 \(r\)，则 \(B(2\pi r)=\mu_0 I\)。这里走一圈的长度是 \(2\pi r\)，用 \(R\) 代入只得到表面场强。</p>
 <p>和用高斯定理求电场一样，安培环路定理只在电流分布<b>高度对称</b>时才能直接求出 \(B\)。关键是选回路：让回路上各点 \(B\) 大小相等且与 \(\mathrm d\vec l\) 平行，或者在某几段上 \(\vec B\perp\mathrm d\vec l\)（贡献为零），这样 \(B\) 才能提到积分号外面。</p>
 <h3>1. 无限长载流圆柱体 <a class="src" data-s="55"></a>–<a class="src" data-s="57"></a></h3>
 <div class="grid2">
@@ -213,19 +225,22 @@
 <div class="step"><b>磁通量</b><div>矩形截面上 \(B\) 不均匀，切成宽 \(\mathrm dr\)、高 \(h\) 的细条：\(\Phi=\displaystyle\int_{R_1}^{R_2}\frac{\mu_0NI}{2\pi r}h\,\mathrm dr=\frac{\mu_0NIh}{2\pi}\ln\frac{R_2}{R_1}\)。数值：\(2\times10^{-7}\times500\times2\times0.04\times\ln1.5=3.2\times10^{-6}\,\mathrm{Wb}\)。</div></div>
 </details>
 
-<div class="ex">
+<div class="ex" id="current-sheet">
 <div class="exh"><span class="tag">例 11-2</span>无限大平面电流的磁场 <a class="src" data-s="65"></a> <a class="src" data-s="66"></a></div>
+<p><b>往年题型 · 第 08 段 11:00–11:16</b>　老师指出这是往年考过的作业题。作答时先画跨过平面的矩形回路，再解释两条长边为何相加。</p>
 <p>无限大导体薄平板上流有均匀电流，面电流密度（垂直于电流方向单位长度上的电流）为 \(j\)，求其磁场分布。</p>
 <details class="figfold"><summary>配图：对称性与矩形回路（含解答数值）</summary><div class="fig"><svg id="exPlane" class="wide" viewBox="0 0 640 260" role="img" aria-label="平面电流"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>对称性：</b>把平面看成无数根平行长直电流。\(P\) 点两侧对称位置的一对 \(\mathrm dI_1=\mathrm dI_2\)，产生的 \(\mathrm d\vec B_1, \mathrm d\vec B_2\) 的垂直分量抵消，只剩平行于平面的分量。所以平面上方 \(\vec B\) 平行于平面向左，下方向右；与平面等距的点 \(B\) 相同。</div>
 <div class="rs"><b>选回路：</b>矩形 \(abcd\) 跨过平面，\(ab\)、\(cd\) 平行于平面、长 \(l\)，到平面距离相等。\(bc\)、\(da\) 与 \(\vec B\) 垂直，不贡献。\(\oint\vec B\cdot\mathrm d\vec l=Bl+Bl=2Bl\)。</div>
 <div class="rs"><b>环路定理：</b>穿过回路的电流 \(jl\)：\(2Bl=\mu_0jl\)，\[B=\frac{\mu_0j}{2}\]与到平面的距离无关，两侧都是匀强场。</div>
+<div class="rs"><b>课堂变式 · 第 08 段 18:36–18:55</b>　均匀电流 \(I\) 分布在垂直于电流方向的宽度 \(b\) 上，先写 \(j=I/b\)，单位是 \(\mathrm{A/m}\)。<b>适用条件补充</b>　算有限宽薄板时，只有场点靠近板面且远离各边缘，才可作无限大板近似，得 \(B\simeq\mu_0 I/(2b)\)。靠近边缘时，两侧的电流元不再对称。</div>
 <div class="rs"><b>数值：</b>\(j=100\,\mathrm{A/m}\)：\(B=\dfrac{4\pi\times10^{-7}\times100}{2}=6.3\times10^{-5}\,\mathrm T\)。</div>
 </div>
 </div>
 
 <h2 id="lorentz"><span class="n">11.5</span>带电粒子在磁场中的运动</h2>
+<div class="key"><b>老师明确的考点 · 第 08 段 39:18–39:36</b>　匀强磁场中的带电粒子运动是考点，非匀强磁场中的运动作了解。<b>讲义建议</b>　斜入射时在图上分别标出 \(v_\perp\) 和 \(v_\parallel\)，前者决定半径，后者乘周期得到螺距。最后按电荷正负核对偏转方向。</div>
 <h3>洛伦兹力不做功 <a class="src" data-s="68"></a> <a class="src" data-s="69"></a></h3>
 <p>\(\vec F=q\vec v\times\vec B\) 永远垂直于速度，所以<b>只改变速度方向，不改变速率</b>，对粒子做功恒为零。按 \(\vec v\) 与 \(\vec B\) 的夹角分三种情况 <a class="src" data-s="70"></a>–<a class="src" data-s="72"></a>：</p>
 <ul>
@@ -279,6 +294,13 @@
 <div class="step"><b>③</b><div>匀强场中的直导线：\(F=BIL\sin\theta=0.5\times3\times0.2=0.30\,\mathrm N\)。</div></div>
 </details>
 <p><b>重要推论</b> <a class="src" data-s="87"></a> <a class="src" data-s="88"></a>：在<b>匀强</b>磁场中，任意形状的导线 \(ab\) 所受安培力，等于从起点 \(a\) 到终点 \(b\) 连一根直导线、通以同样电流时受的力：\(\vec F=I\,\overrightarrow{ab}\times\vec B\)。因为 \(\vec B\) 是常矢量，可以提出积分号：\(\int I\,\mathrm d\vec l\times\vec B=I\left(\int\mathrm d\vec l\right)\times\vec B\)，而 \(\int_a^b\mathrm d\vec l=\overrightarrow{ab}\)。由此，<b>闭合线圈在匀强磁场中所受合力为零</b>。</p>
+<details class="deriv" id="curve-proof"><summary>往年证明题 · 第 10 段 16:10–16:48　任意形状导线的合力</summary>
+<p>老师提到上一年这道小证明题为 5 分，并在投影上用 \(A,C\) 标出电流的起点与终点。按图把证明写成三行。</p>
+<div class="step"><b>①</b><div>取电流元，先把各段的力作矢量和，\(\displaystyle\vec F=\int_A^C I\,\mathrm d\vec l\times\vec B\)。</div></div>
+<div class="step"><b>②</b><div>说明电流相同、磁场均匀，故 \(\displaystyle\vec F=I\left(\int_A^C\mathrm d\vec l\right)\times\vec B\)。保留叉乘次序。</div></div>
+<div class="step"><b>③</b><div>首尾相接的小位移相加，得到 \(\vec F=I\overrightarrow{AC}\times\vec B\)。这与从 \(A\) 流到 \(C\) 的直导线受力相同。</div></div>
+<p><b>自检</b>　半圆弧长是 \(\pi R\)，端点位移的大小是 \(2R\)。若磁场随位置变化，第二步不能照用。若导线闭合，合力为零，力矩仍可能不为零。</p>
+</details>
 
 <div class="ex">
 <div class="exh"><span class="tag">例 11-3</span>半圆形导线受的安培力 <a class="src" data-s="87"></a></div>
@@ -336,8 +358,9 @@
 </div>
 </div>
 
-<div class="ex">
+<div class="ex" id="cylinder-balance">
 <div class="exh"><span class="tag">例 11-6</span>斜面上绕线圆柱的平衡（同作业 2-7） <a class="src" data-s="99"></a> <a class="src" data-s="100"></a></div>
+<p><b>往年题型 · 第 11 段 23:23–23:36、34:05–34:22</b>　老师说这道题曾以选择或填空形式出现。先列出哪两个合量要为零，再找出两对相互抵消的项。只记最后的电流式，换一下磁场方向就容易出错。</p>
 <p>粗糙斜面上放一长为 \(l\)、质量为 \(m\) 的木制圆柱，上面沿轴向绕有 \(N\) 匝导线，圆柱的轴线位于导线回路平面内。整个装置处于磁感应强度为 \(B\)、方向竖直向上的匀强磁场中。若绕组平面与斜面平行，求电流 \(I\) 为多少时圆柱可以稳定在斜面上不滚动。</p>
 <details class="figfold"><summary>配图：受力与力矩（含解答数值）</summary><div class="fig"><svg id="exCyl" class="wide" viewBox="0 0 640 280" role="img" aria-label="斜面上的圆柱"></svg></div></details>
 <div class="reveal">
@@ -345,6 +368,7 @@
 <div class="rs"><b>对轴线取力矩：</b>重力、支持力都通过轴线，力矩为零。摩擦力作用在接触点，力臂 \(R\)：\(M_f=Rf=Rmg\sin\theta\)。</div>
 <div class="rs"><b>磁力矩：</b>线圈面积 \(S=2Rl\)，法线垂直于斜面，与竖直的 \(\vec B\) 夹角恰好等于斜面倾角 \(\theta\)：\(M=NIS\,B\sin\theta=2RlNIB\sin\theta\)。</div>
 <div class="rs"><b>力矩平衡：</b>\(Rmg\sin\theta=2RlNIB\sin\theta\)，\[I=\frac{mg}{2NlB}\]与 \(R\)、\(\theta\) 都无关。数值：\(m=0.25\,\mathrm{kg}\)，\(N=10\)，\(l=0.10\,\mathrm m\)，\(B=0.50\,\mathrm T\)：\(I=\dfrac{0.25\times9.8}{2\times10\times0.1\times0.5}=2.45\,\mathrm A\)。</div>
+<div class="rs"><b>讲义补充</b>　上式约去了 \(\sin\theta\)，适用于非水平斜面，并假设静摩擦足够大。还要选取使磁力矩抵消摩擦力矩的电流方向。若磁场反向，电流也应反向。</div>
 </div>
 </div>
 
@@ -367,13 +391,15 @@
 </details>
 <div class="myth"><b>常见误区：</b>“洛伦兹力不做功，那磁力的功从哪里来？”——功来自<b>维持电流不变的电源</b>。导线一动就会产生感应电动势（下一章），电源必须额外做功才能保持 \(I\) 不变。所以磁场不是保守场，磁力的功不等于某种“磁势能”的减少 <a class="src" data-s="103"></a>。</div>
 
-<div class="ex">
+<div class="ex" id="loop-work">
 <div class="exh"><span class="tag">例 11-7</span>长直电流旁矩形线圈移动时磁力做的功 <a class="src" data-s="104"></a> <a class="src" data-s="105"></a></div>
+<p><b>往年易错点 · 第 12 段 12:02–12:25、13:09–13:30</b>　老师提醒，长直电流的磁场随距离变化，不能直接套 \(IB\Delta S\)。先沿平行于长直导线的方向切窄条。再按线圈电流定面法向，写出带符号的磁通量。</p>
 <p>通有电流 \(I_1\) 的长直导线旁有一与它共面、通有电流 \(I_2\) 的矩形线圈，宽 \(a\)、长 \(b\)，长边与导线平行，近边到导线的距离为 \(x\)。\(I_1, I_2\) 不变，当 \(x\) 从 \(a\) 变为 \(2a\) 时，求磁场对线圈做的功。</p>
 <details class="figfold"><summary>配图：用细条积分磁通量（含解答数值）</summary><div class="fig"><svg id="exWork" class="wide" viewBox="0 0 640 250" role="img" aria-label="矩形线圈移动"></svg></div></details>
 <div class="reveal">
 <div class="rs"><b>磁通量：</b>在距导线 \(r\) 处取宽 \(\mathrm dr\) 的细条，\(\mathrm d\Phi=\dfrac{\mu_0I_1}{2\pi r}b\,\mathrm dr\)。\(\Phi(x)=\displaystyle\int_x^{x+a}\frac{\mu_0I_1b}{2\pi r}\mathrm dr=\frac{\mu_0I_1b}{2\pi}\ln\frac{x+a}{x}\)。</div>
 <div class="rs"><b>增量：</b>\(\Phi(a)=\dfrac{\mu_0I_1b}{2\pi}\ln2\)，\(\Phi(2a)=\dfrac{\mu_0I_1b}{2\pi}\ln\dfrac32\)，\(\Delta\Phi=\dfrac{\mu_0I_1b}{2\pi}\ln\dfrac34\lt0\)。</div>
+<div class="rs"><b>反向再算</b>　只把线圈电流改成逆时针，按电流定的面法向翻转，\(I_2\) 仍取正的大小。两位置的磁通量都变号，磁力做功改为正。若改用固定法向，就让带符号的电流变号。两种约定任选一种，不能同时翻两次。</div>
 <div class="rs"><b>功：</b>\(A=I_2\Delta\Phi=\dfrac{\mu_0I_1I_2b}{2\pi}\ln\dfrac34\lt0\)，磁力做负功（线圈被导线吸引，向外拉要克服磁力）。</div>
 <div class="rs"><b>数值：</b>\(I_1=I_2=10\,\mathrm A\)，\(b=0.2\,\mathrm m\)：\(A=2\times10^{-7}\times100\times0.2\times(-0.288)=-1.15\times10^{-6}\,\mathrm J\)。</div>
 </div>
@@ -812,9 +838,9 @@
 
 <script src="assets/katex/katex.min.js"></script>
 <script src="assets/katex/auto-render.min.js"></script>
-<script src="assets/common.js?v=20261217"></script>
+<script src="assets/common.js?v=20261230"></script>
 <script src="assets/ch11.js?v=20261129b"></script>
-<script src="assets/lessons.js?v=20261217"></script>
+<script src="assets/lessons.js?v=20261230"></script>
 <script src="assets/study.js?v=20261214c"></script>
 </body>
 </html>
